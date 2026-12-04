@@ -1,0 +1,66 @@
+%================== CHAPTER 4 ==================
+\Chap{4}{Design Specifications}
+\Sec{4.1}{System Architecture}
+The system comprises two components which connect via one file; the exported model (Figure 4). Analysis is undertaken on Kaggle notebooks. This analyses and produces validated models and a model file from publicly available data. The desktop application is made up of layers. The display layer (Qt screens) communicates solely with the application core. The core holds all modelling and interpretation functionality and does not have display related code. The core then accesses three sub-systems (storage, reporting and graphing) and the data layer (model file, SQLite database together with user files). The core can therefore be tested independently of the display layer and could subsequently be positioned behind a web API or mobile application with no modifications required.
+
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_04}\end{adjustbox}
+\caption{Architecture of the system comprising back-end and multi-tier application}\label{fig:4}
+\end{figure}
+\textbf{Software architecture.} As shown in Figure 5, figure 5 displays the software elements and their inter-connections. main.py links the software together. It identifies the resources directory (this also functions within the installed application), then loads the model(s), accesses the history database and generates the main application window. Each application page is an individual software element which sends Qt signals (status, history changed, open record). The main window manages these signals. The central element provides four functions (prepare, score, explain and assess). It outputs simple data structures (PreparedInput and Result). As a result, the application pages never interact directly with the models
+
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_05}\end{adjustbox}
+\caption{PTB Risk Assist component diagram}\label{fig:5}
+\end{figure}
+\Sec{4.2}{Design Level Diagrams}
+\textbf{Data flow diagram.} The level 0 (context) diagram (Figure 6) represents the application as one process that receives and provides information to two external elements; the user and model export process. The level 1 diagram sub-divides this into 5 processes. Data, in the form of manually entered information, example patients or CSV file, is checked and formatted (P1). It is then analysed by the ensemble (P2) and explained (P3). Outputs are saved (P4) and displayed or exported (P5).
+
+\textbf{Use case diagram.} Figure 7 demonstrates the functionality available to the main user type – a researcher or lab member. The ‘Assess risk’ use case always incorporates ‘Explain prediction’ and ‘Save to history’. Both ‘Import CSV’ and ‘Batch screening’ provide additional data input functionality.
+
+\textbf{Sequence diagram.} Figure 8 depicts the communication that occurs when a user selects the Assess risk option. The screen analyses and checks data within a table. The centre then formats, analyses and derives SHAP values for the data. Output is then visualised and saved to a history. This occurs in less than one second.
+
+\textbf{Class diagram.} Figure 9 displays the key classes within the application together with their inter-connections. MainWindow contains 4 pages. All pages access the same PTBModel and HistoryStore. PTBModel contains two TreeEnsembleExplainer classes (one for each tree model). It also provides access to PreparedInput and Result data classes.
+
+\textbf{Database design.} As each risk assessment is discrete, just one table is used to hold history information (Figure 10). Fifty input data items are held within a JSON array. Consequently, even if the model is subsequently modified, previous outputs can still be reanalysed, reexplained and re-exported.
+
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_06}\end{adjustbox}
+\caption{Data flow diagrams: level 0 (context) and level 1}\label{fig:6}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_07}\end{adjustbox}
+\caption{Use case diagram}\label{fig:7}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_08}\end{adjustbox}
+\caption{Sequence diagram of the “Assess risk” operation}\label{fig:8}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_09}\end{adjustbox}
+\caption{Class diagram of the main application classes}\label{fig:9}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_10}\end{adjustbox}
+\caption{Database schema of the patient-history store (SQLite)}\label{fig:10}
+\end{figure}
+\Sec{4.3}{User Interface Diagrams}
+The interface adopts a common ‘side bar’, ‘workspace’ structure. There is a static left hand side bar which provides single click navigation between the four screens (this can also be achieved via the menu and using Ctrl/Cmd + 1-4). The right hand side is the workspace and displays the currently selected screen. Figure 11 demonstrates the relationship between the screens and functions. Figure 12 depicts the wireframe for the main screen. Information is entered into the left hand card and the outcome is displayed upon the right hand card, therefore allowing users to amend information and instantly view the updated outcome.
+
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_11}\end{adjustbox}
+\caption{Screen navigation map}\label{fig:11}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_12}\end{adjustbox}
+\caption{Wireframe of the New assessment screen}\label{fig:12}
+\end{figure}

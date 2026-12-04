@@ -1,0 +1,234 @@
+%================== CHAPTER 1 ==================
+\Chap{1}{Introduction}
+\Sec{1.1}{Project Overview}
+PTB is not just one condition. There are many contributory factors including infection/ inflammation, placenta and stress amongst others, and over-distended womb [4, 5]. Currently, limited women at risk of preterm labour are recognised by standard methods of assessment, obstetric history and cervical length ultrasound [6]. In fact most women who give birth preterm do not have any recognised risk factor. Ideally, a screening blood or urine test could be performed early in pregnancy which would recognise those women at greater risk. Women could then be intensively monitored, referred and/or treated where appropriate.
+
+During the past 10 years ‘omics’ has enabled high throughput analyses of proteins (proteomics); cell free RNA (transcriptomics); small chemicals (metabolomics) and lipids (lipidomics) within a woman’s sample. It has been demonstrated that there are consistent changes in these molecular data throughout pregnancy and that there are also differences in such data between those women who subsequently give birth preterm [8-15]. In addition, a proprietary screening assay has been created which assesses the ratio of two proteins within a woman’s serum [7]. Machine learning (ML) is ideal in analysing these complex data as it can amalgamate numerous, subtle inputs to produce an outcome.
+
+However, the data are hard to analyse using ML. Although there are thousands of variables (p), there are typically only tens to a few hundred women (n). Thus when p >{}> n, spurious models can easily be produced which appear good on paper. Furthermore, there are other issues to overcome before research findings can be translated into a real world application:
+
+\begin{itemize}
+\item Models usually provide just one overall measure of performance (typically AUROC) and do not show sensitivity, specificity or cut off point;
+\item Few studies analyse data in a comparable manner using the same data and train/test data division;
+\item Models do not provide insight into how they reach their output meaning a health professional is unaware of the reason for a woman being highlighted as being at risk; and
+\item Models remain within a notebook and are never converted into software.
+\end{itemize}
+This project addresses these gaps in four steps.
+
+\begin{enumerate}
+\item \textbf{Benchmark replication.} We obtained the public data of three peer-reviewed studies: Jehan et al. 2020 [8], Espinosa et al. 2023 [9] and Tarca et al. 2021 [10]. We re-ran each study’s evaluation protocol exactly: leave-one-out, repeated 5-fold cross-validation, and the DREAM challenge’s 100 train/test splits.
+\item \textbf{Model development.} Within each benchmark we developed and compared a broad set of models: regularised logistic and linear regression, support vector machines, random forests, extra trees, XGBoost, stacking ensembles and two deep sequence models (GRU and LSTM). Every model was evaluated with fully nested validation. We documented all 24 experiments, including the ones that failed.
+\item \textbf{Explainability.} We explained the final models with SHAP (SHapley Additive exPlanations) [24, 25], both globally (which proteins matter overall) and for each individual woman.
+\item \textbf{Application.} We packaged the best single-assay model into \emph{PTB Risk Assist}, a cross-platform desktop application. A user can enter or import protein values, get a risk assessment with an explanation, keep a patient history and export a PDF report.
+\end{enumerate}
+Our final models matched or exceeded all three published benchmarks. AUROC rose from 0.83 to 0.864 for multi-omics classification. The correlation for predicting time to delivery rose from 0.65 to 0.686. On the DREAM proteomics task, AUROC rose from 0.76 to 0.784 using the same 50-protein limit as the challenge. The rest of this report describes the requirements, methodology, design, implementation, testing and results of the project.
+
+\SubSec{1.1.1}{Technical terminology}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-24.0pt-1.2pt-0pt\relax)*10335/37942\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-24.0pt-1.2pt-0pt\relax)*27607/37942\relax}|}
+\caption{Technical terms used in this report}\label{tab:1}\\
+\hline
+\textbf{Term} & \textbf{Meaning} \\
+\hline
+\endfirsthead
+\multicolumn{2}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{Term} & \textbf{Meaning} \\
+\hline
+\endhead
+\endlastfoot
+Preterm birth (PTB) & Live birth before 37 completed weeks of gestation. \emph{Spontaneous} PTB (sPTB/sPTD) starts with labour or rupture of membranes, as opposed to a medically indicated early delivery. \\ \hline
+PPROM & Preterm prelabour rupture of membranes: the waters break before 37 weeks and before labour. \\ \hline
+Gestational age (GA) & Weeks of pregnancy, counted from the first day of the last menstrual period or dated by ultrasound. \\ \hline
+Omics & High-throughput measurement of one class of molecules: proteomics (proteins), transcriptomics (RNA), metabolomics (small molecules), lipidomics (lipids). \\ \hline
+Cell-free RNA (cfRNA) & RNA fragments circulating in maternal plasma, partly released by the placenta and fetus. \\ \hline
+SomaLogic / Olink & Two commercial technologies that measure about 1,000 or more proteins from a small plasma sample, using DNA aptamers [34] or antibody pairs (proximity extension assay) [35]. \\ \hline
+Feature & One measured variable used by a model, such as the level of one protein. \\ \hline
+Nested cross-validation & Evaluation in which every learned step (feature selection, model fitting, ensemble weights, decision threshold) is done only on the training part of each split, so the test part stays unseen [28]. \\ \hline
+AUROC & Area under the ROC curve: the probability that the model scores a random preterm woman above a random term woman (0.5 = chance, 1.0 = perfect). \\ \hline
+Ensemble / stacking & Combining several models: by averaging their outputs (ensemble), or with a second model that learns how much to trust each one (stacking) [22]. \\ \hline
+SHAP & A method from cooperative game theory that splits one prediction into additive contributions from each feature [24]. \\ \hline
+TreeSHAP & An exact, fast algorithm for computing SHAP values of decision-tree models [25]. \\ \hline
+GRU / LSTM & Recurrent neural network units that read a sequence step by step and keep a memory of what they have seen [26, 27]. \\ \hline
+Batch effect & Technical differences between samples measured at different sites, times or runs, which can be mistaken for biology [29]. \\ \hline
+\end{longtable}}
+\SubSec{1.1.2}{Problem statement}
+It is currently not possible to identify high-PTB-risk pregnant women using existing methods. Published multi-omics predictive models show potential but are based on limited numbers of people and assessed in variable ways. These also only provide aggregate results and lack patient-level interpretability. Moreover, they are not provided in suitable application form. This work aims to:
+
+Develop predictive models for PTB (or gestational age at delivery) using early pregnancy maternal omics data. Thoroughly assess these models following a common approach to comparison with existing literature models. Provide interpretable outputs and provide the optimal model in accessible application format.
+
+\SubSec{1.1.3}{Goal}
+To produce an application which can successfully, and preferably better than existing literature, predict PTB risk. It should: (a) be validated and (b) output not just AUROC but also clinically relevant information including sensitivity, specificity and a set decision point. Further, for each woman it should detail the key molecules affecting her risk prediction. Finally, it should be a self-contained computer application that does not require specialist computer skills.
+
+\SubSec{1.1.4}{Solution}
+Two key aspects make up the approach.
+
+\textbf{Analytical.} Four separate analytical approaches are undertaken for each data-set. Each is realised as a replicable Kaggle notebook:
+
+\textbf{Track 2 (Espinosa 2023 – n = 231, 3 omics):} 5 individuals per omic. A gestational age ‘layer’ was also trained on gestational age at time of sampling. These were then combined using a non-negative stacker. Correlation = 0.686 compared to 0.65. MAE = 2.74 weeks compared to 3.0.
+
+\textbf{Track 3 (Tarca 2021 / DREAM – n = 101, 1125 proteins):} Consistent list of the top 50 proteins and an ensemble of Random Forest and Extra Trees, with scaling applied. AUROC = 0.784 compared to 0.76.
+
+\textbf{Track 4 (n=302 pooled).} An investigation into the integration of two studies. Batch effects limited the best AUROC to 0.65.
+
+\SubHead{Application}
+PTB Risk Assist is a PySide6 (Qt) desktop application, based on Track 3. It utilises existing, validated Python prediction code. It contains specific TreeSHAP code and has a SQLite database for patients. PDF reports are generated. The application is compiled via PyInstaller to create a drag and drop format for both Mac and Windows.
+
+\Sec{1.2}{Need Analysis}
+\textbf{Extent of the issue.} There are 13.4 million preterm births globally each year [1]. Preterm complications are the leading cause of death for children under 5 [2]. Therefore, even slight enhancements in preterm prediction will impact many families. Developing nations including India, Pakistan and Bangladesh are particularly affected since they have not only the largest numbers, but also some of the highest rates of PTB [1, 3]. Indeed, two out of our 3 benchmark data sets originate from these countries (Bangladesh, Pakistan, Tanzania, Zambia).
+
+\textbf{Current screening shortcomings.} Clinical features and cervical length [6] fail to detect the majority of spontaneous PTB. This is largely due to the fact that most cases arise in nulliparous women. Fetal fibronectin and cervical length are primarily informative for symptomatic women. Ideally, a simple, non-invasive blood-based test could be used for asymptomatic women. Although proteomic approaches such as analysis of the IBP4/SHBG ratio [7] demonstrate the potential for such a test, only 2 proteins are analysed, the test is restricted to a specific period of gestation and there is no information given to clinicians about the model.
+
+\textbf{Requirement for reliable and consistent analysis.} Most multi-omic PTB analyses are performed on between 50 and 250 women and involve thousands of features. Within this context, AUROC values can readily differ by 0.05-0.10 according to modelling and analysis decisions. Further, Varma and Simon [28] found that feature selection and/or model optimisation conducted on the entire dataset rather than within cross-validation greatly enhances model performance. Thus, to assess if a novel model is genuinely superior it is essential to apply previously described analysis techniques to the same data partitions and to provide confidence intervals.
+
+\textbf{Importance of explainability.} Healthcare professionals and regulators are wary of ‘black box’ models. TRIPOD+AI [36] stipulates that clinical prediction models should be clearly described with respect to their components and functioning. Patient-level SHAP values [24, 25] indicate which proteins increased or reduced a woman’s PTB risk. Biologists can then verify that the Need for usable software. A model that exists only in a notebook cannot be tried by a Software. A pure notebook model cannot be tested by a practitioner or laboratory. Our desktop programme enables off-line analysis, stores patient information locally and analyses CSV outputs produced by proteomic tools. Results can then be disseminated.
+
+\Sec{1.3}{Research Gaps}
+Based on findings presented in Chapter 2, these research gaps were highlighted. The project partially or fully resolves each of them.
+
+\begin{enumerate}
+\item \textbf{Small sample sizes and/or naïve/unequal benchmarking.} Published multi-omics PTB models have typically been developed using 81 [8], 231 [9] or \textasciitilde{}100 female patients’ data [10]. Novel approaches are seldom benchmarked alongside their predecessors using the same train, validate and test divisions. Moreover, feature selection is occasionally performed separately to the validation process leading to over-optimistic results [28]. We performed the published approaches on the same divisions and applied completely nested validation.
+\item \textbf{Lack of comprehensive results.} While Jehan et al. [8] and numerous other investigations provide an AUROC statistic for the combined model, they do not give accompanying sensitivity, specificity and classification cut-off values. Nor are confidence intervals provided. Practitioners require information regarding true and false detection rates. Our programme and notebooks display accuracy, sensitivity and specificity together with AUPRC. Bootstrap and/or DeLong confidence intervals are also given. Classification cut-offs are solely determined from the training set.
+\item \textbf{Low personal interpretability.} Although most PTB omics studies present global information (e.g. correlations and model weights) [8-10], they rarely explain why specific predictions are generated. We have developed precise, linear SHAP interpretations for all predictions, for use within the notebooks and programme.
+\item \textbf{Limited cross-cohort and batch transferability.} Multi-centre omics data frequently exhibit marked inter-centre and inter-platform variation [29]. Even if a model performs well on randomly assigned divisions, it can struggle when deployed in a new centre – there are significant inter-centre differences [9]. We assessed cross-centre and cross-study transferability and noted that combining studies employing differing assay types does not work (Track 4).
+\item \textbf{Insufficient South Asian and Indian female representation.} European ancestral populations dominate omics. Although initiatives such as iMOMdb [18] and Indian cohorts including GARBH-Ini [3] are now partially addressing this, there currently lacks a freely accessible PTB predictive model that has been validated in Indian females. South Asian centres (Bangladesh, Pakistan) are included in our LMIC benchmarking. Further key work is to validate our approach on the GARBH-Ini cohort.
+\item \textbf{Uncertain efficacy of deep learning for low-sample-size omics data.} Although some omics PTB prediction roadmaps suggest applying multi-modal deep learning, tree-based ensemble techniques perform well for tabular, low-sample data. Furthermore, published PTB works infrequently directly compare deep learning to high-performing conventional techniques on the same divisions. Using the same nested validation framework, we evaluated GRU and LSTM models alongside tree ensembles (but the former did not outperform the latter).
+\item \textbf{No path from model to tool.} None of the three benchmark studies provides software that a clinician or laboratory could use. \emph{We built and tested a stand-alone desktop application.}
+\end{enumerate}
+\Sec{1.4}{Problem Definition and Scope}
+\textbf{Problem definition.} Given a vector \(\mathbf{x} \in \mathbb{R}^p\) of maternal molecular measurements taken early in pregnancy, learn a function \(f\) that outputs either (i) a risk score for \emph{preterm birth} (binary outcome \(y \in \{0, 1\}\), with \(y = 1\) for delivery before 37 weeks or spontaneous preterm delivery), or (ii) the expected number of weeks from blood draw to delivery (continuous outcome). The model must be evaluated so that its estimated performance reflects women it has not seen, and each prediction must be explainable in terms of the input features.
+
+\SubHead{In scope.}
+\begin{itemize}
+\item Three public datasets (Jehan 2020, Espinosa 2023, Detroit GSE150167) and one pooled table built from two of them.
+\item Binary PTB / sPTD classification and time-to-delivery regression; gestational age at sampling as a secondary task.
+\item Classical ML (linear, kernel, tree ensembles, boosting, stacking) and small deep sequence models (GRU, LSTM).
+\item Global and per-patient SHAP explanations.
+\item A desktop application for the Detroit proteomics model: single and batch assessment, explanations, patient history and PDF reports.
+\end{itemize}
+\SubHead{Out of scope.}
+\begin{itemize}
+\item Collecting new patient samples or running laboratory assays.
+\item Clinical validation, regulatory approval or use for clinical decisions. The application is a research prototype.
+\item Indian cohort validation (GARBH-Ini) and Asian priors (iMOMdb), which need data-access agreements; these are planned future work.
+\item Large multimodal deep networks (autoencoders, graph neural networks, transformers), which the available sample sizes cannot support.
+\end{itemize}
+\Sec{1.5}{Assumptions and Constraints}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-24.0pt-1.2pt-30pt\relax)*36207/36207\relax}|}
+\caption{Assumptions}\label{tab:2}\\
+\hline
+\textbf{S. No.} & \textbf{Assumptions} \\
+\hline
+\endfirsthead
+\multicolumn{2}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{S. No.} & \textbf{Assumptions} \\
+\hline
+\endhead
+\endlastfoot
+\B{1} & The public datasets are correctly labelled: outcome (term, preterm, sPTD), gestational age at sampling and gestational age at delivery are as published by the original authors. \\ \hline
+\B{2} & Protein, RNA and metabolite values have already been quality-controlled by the original laboratories. We apply only documented transformations (log scaling, CPM for counts, filtering of constant features). \\ \hline
+\B{3} & The published numbers we compare against (for example AUROC 0.83 [8], r 0.65 [9], AUROC 0.76 [10]) are the authors' reported results for the same data and protocol. Where we could re-run the published method ourselves (Jehan, Detroit), we did, and the re-run reproduced the published values closely. \\ \hline
+\B{4} & Users of the application enter protein values measured on the same platform and in the same units as the training data (SomaLogic, log2 scale) from a blood sample drawn at 27--33 weeks. \\ \hline
+\B{5} & Users are familiar with basic desktop use: opening an application, choosing a file and saving a PDF. No programming knowledge is assumed. \\ \hline
+\B{6} & The computer running the application has a 64-bit operating system (macOS, Windows or Linux) and at least 4 GB of RAM; no internet connection is needed. \\ \hline
+\end{longtable}}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-24.0pt-1.2pt-30pt\relax)*36207/36207\relax}|}
+\caption{Constraints}\label{tab:3}\\
+\hline
+\textbf{S. No.} & \textbf{Constraints} \\
+\hline
+\endfirsthead
+\multicolumn{2}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{S. No.} & \textbf{Constraints} \\
+\hline
+\endhead
+\endlastfoot
+\B{1} & \B{Sample size.} The datasets contain 81--231 women, while the number of features ranges from about 1,000 to over 20,000. This limits model complexity and makes confidence intervals wide (about \(\pm\)0.07 to \(\pm\)0.10 AUROC). \\ \hline
+\B{2} & \B{Compute.} All modelling ran on free Kaggle notebooks (4 CPU cores, no GPU required). Long jobs such as nested leave-one-out with GRU training (about 45 minutes per run) limited how many variants could be tried. \\ \hline
+\B{3} & \B{Platform dependence.} The deployed model accepts only SomaLogic plasma protein values on the scale of the Detroit cohort. Values from other platforms (for example Olink) are not interchangeable. \\ \hline
+\B{4} & \B{Data access.} Indian (GARBH-Ini) and Asian (iMOMdb) data require formal access requests that could not be completed within the project timeline. \\ \hline
+\B{5} & \B{Cohort composition.} The cohorts are deliberately enriched for preterm cases (about 50--60\% preterm, compared with about 10\% in the general population), so predicted probabilities are relative to these cohorts and are not population risks. \\ \hline
+\B{6} & \B{Timeline.} The final application had to be built, tested and documented within the last weeks before the final evaluation (5 December 2026). \\ \hline
+\end{longtable}}
+\Sec{1.6}{Standards}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-24.0pt-1.2pt-0pt\relax)*11997/37942\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-24.0pt-1.2pt-0pt\relax)*25945/37942\relax}|}
+\caption{Standards and guidelines followed}\label{tab:4}\\
+\hline
+\textbf{Standard / guideline} & \textbf{How it is used in this project} \\
+\hline
+\endfirsthead
+\multicolumn{2}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{Standard / guideline} & \textbf{How it is used in this project} \\
+\hline
+\endhead
+\endlastfoot
+WHO definition of preterm birth & Outcome definition: live birth before 37 completed weeks; spontaneous versus indicated PTB as defined in the source studies [2]. \\ \hline
+TRIPOD+AI (2024) [36] & Reporting of the prediction models: data sources, outcome, predictors, sample size, handling of missing data, validation method, performance measures with uncertainty, and limitations. \\ \hline
+ISO/IEC/IEEE 29148:2018 [43] & Structure and wording of the Software Requirements Specification (Section 2.3). \\ \hline
+ISO/IEC 25010:2011 [44] & Quality attributes considered for the application: functional suitability, performance efficiency, usability, reliability, security and portability. \\ \hline
+ISO/IEC/IEEE 29119 [45] & Organisation of the test plan, test cases and test results (Section 5.4). \\ \hline
+PEP 8 & Python coding style for all scripts and the application. \\ \hline
+FAIR data principles & Use of public, citable data sources (GEO accession GSE150167, Dryad, Stanford NALab) and fixed random seeds, so that every result can be reproduced. \\ \hline
+\end{longtable}}
+\Sec{1.7}{Objectives}
+\begin{enumerate}
+\item Obtain, process and integrate 3 publicly available maternal omics data-sets for preterm birth prediction. Analyse data-structure, -balance and investigate potential biases (leakage and batch effects).
+\item Re-produce the previously published results of Jehan et al. (2020), Espinosa et al. (2023) and Tarca et al. (2021) using their original assessment method.
+\item Build machine learning (and deep learning) models that at least match (and ideally out-perform) these results, using fully nested, non-leaky validation. Present clinically relevant model outputs with associated confidence intervals.
+\item Provide global and personal model interpretation using SHAP. Associate key model features with established knowledge of pregnancy.
+\item Create, deploy and assess a desktop software application which enables non-expert users to access the optimal model. This should allow both single and batch analysis together with model interpretation, patient history and PDF output.
+\end{enumerate}
+\Sec{1.8}{Methodology Used}
+An overview of the research approach used is shown in Figure 1. Further details can be found in Chapter 3.
+
+\begin{enumerate}
+\item \textbf{Data collection and assessment.} Download data. Confirm that the dependent variable, subject identifiers and omics data are consistent. Identify and exclude leaky variables (such as gestational age at birth which is used to determine the dependent variable).
+\item \textbf{Data processing.} Log transform (metabolome/lipidome), normalise (CPM) and filter (cfRNA) data. Exclude non-varying variables. Batch normalisation may also be performed (between, rather than assuming) batches.
+\item \textbf{Benchmark re-creation.} Re-produce the previously described methodology and ensure that the original result can be replicated.
+\item \textbf{Model construction.} Construct multiple models for each omic. Merge these models (for example, through averaging and scaling) and include expert-derived components (such as gestational clock). Deep sequence models are also assessed using the same methodology.
+\item \textbf{Nested validation.} Conduct leave-one-out, or re-peated k-fold and/or 50/50 division(s). All model construction processes must occur within the training subsets. Include confidence intervals and perform paired validation and permutation tests.
+\item \textbf{Explanation.} Compute TreeSHAP and other SHAP explainers for the final models and check their additivity.
+\item \textbf{Application.} Export the final Detroit model, build the desktop application, test it end to end and package it.
+\end{enumerate}
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_01}\end{adjustbox}
+\caption{Overall project methodology, from public data to the desktop application}\label{fig:1}
+\end{figure}
+\Sec{1.9}{Project Outcomes and Deliverables}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-30pt\relax)*13298/35268\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-30pt\relax)*21970/35268\relax}|}
+\caption{Project deliverables}\label{tab:5}\\
+\hline
+\textbf{No.} & \textbf{Deliverable} & \textbf{Description / outcome} \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{No.} & \textbf{Deliverable} & \textbf{Description / outcome} \\
+\hline
+\endhead
+\endlastfoot
+1 & Analysis notebooks (7 scripts) & Reproducible Kaggle notebooks for the four tracks, including the failed and superseded versions, each with saved result tables and figures. \\ \hline
+2 & Benchmark results & Jehan AUROC 0.864 (vs 0.83); Espinosa r 0.686, MAE 2.74 weeks (vs 0.65, 3.0); Detroit AUROC 0.784 (vs 0.76), with full metrics and confidence intervals. \\ \hline
+3 & Experiment log & 24 documented experiments with outcomes (Section 5.5, Table~\ref{tab:18}). \\ \hline
+4 & Explainability outputs & Global and per-patient SHAP plots for the final models; biological interpretation of the top proteins. \\ \hline
+5 & Desktop application & \emph{PTB Risk Assist} (PySide6/Qt): single and batch assessment, SHAP explanations, SQLite patient history, PDF reports; packaged as a macOS/Windows application. \\ \hline
+6 & Test suite and test data & 20-check automated end-to-end test, a built-in self-test, and seven test CSV files covering normal and error cases. \\ \hline
+7 & Documentation & This report, a handover document, README with installation and demo script, poster, presentation and demonstration video. \\ \hline
+\end{longtable}}
+\Sec{1.10}{Novelty of Work}
+\begin{enumerate}
+\item \textbf{Three studies replicated.} We are not aware of any previous research which has replicated, using the same sample divisions, all three studies’ original methodology and then provided both the combined and individual results along with their confidence intervals. Instead, previous research has tended to compare results with those presented in the original papers.
+\item \textbf{Scale normalised ensembling.} We noted that simple ensemble averaging of Random Forest and Extra Trees results is heavily influenced by whichever model has the greater variance. Normalising each model’s results by its mean and standard deviation from out-of-fold training data and then averaging produced the sole improvement in the project (95\% CI +0.020 AUROC, Track 1). It was also our best performing Detroit result.
+\item \textbf{Gestational age module.} To predict date of delivery, modules were trained to estimate gestational age at sampling; this is highly accurately predicted from omics (r \textasciitilde{}0.85). Modules were then passed to the stacker. Again, gestational age is solely used during training and so predictions are still based purely on omics.
+\item \textbf{Clinically focussed analysis.} In addition to AUROC, we included accuracy, sensitivity, specificity and F1 along with AUPRC in our evaluation. Thresholds were learnt exclusively from training data.
+\item \textbf{Transparently poor results.} We noted that GRU/LSTM modules, per-centre normalisation and simple meta-analysis all lead to poorer performance on our data. Such information is valuable for others wishing to conduct deep learning analyses on small omics data-sets.
+\item \textbf{Low-dependency interpretable tool.} We created a TreeSHAP implementation in pure Python and NumPy. This agrees with the reference shap library to around \(10^{-16}\). Consequently, our packaged tool does not require additional, complex interpretation software. Patient history and PDF reporting functionality are also included.
+\end{enumerate}

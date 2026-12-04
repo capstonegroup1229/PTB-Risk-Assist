@@ -1,0 +1,45 @@
+%================== CHAPTER 6 ==================
+\Chap{6}{Conclusions and Future Directions}
+\Sec{6.1}{Conclusions}
+We aimed to develop an accessible, machine learning solution to predict preterm birth based on a mother’s multi-omic profile, and to achieve at least the current state-of-the-art. Based on three open-access datasets from five countries, and employing a fully-nested, non-leaky validation process, we met or exceeded the current state-of-the-art in these areas:
+
+Preterm vs term – Proteome, cfRNA and urine metabolome (Jehan, n=81): AUROC 0.864 vs 0.83;
+
+Days from blood sample to birth (Espinosa, n=231): r 0.686 vs 0.65. The mean absolute error was 2.74 vs 3.0 days;
+
+Spontaneous preterm birth – 50 protein profile (Detroit, n=101): AUROC 0.784 vs 0.76. Re-analysing the published approach on our data partitions resulted in 0.766.
+
+Good practice, not increased model complexity, produced our enhanced models. These comprised consistent variable selection, normalised ensemble modelling and an age-time component. Neither deep learning nor naïve meta-analysis proved beneficial. We are transparent about these findings. The model explanation highlights inflammatory, complement, platelet and remodelling proteins – in line with current understanding of the biology of spontaneous preterm birth.
+
+Detroit’s model is in a cross-platform desktop programme (PTB Risk Assist). As well as single and batch analysis, it provides a precise model explanation, patient background information and PDF outputs. The application successfully completed all 30 validation tests and can be run off-line on standard laptop computers.
+
+Generalisability is the main issue. Model performance decreases when analysing data from an entire site (AUROC c.0.70 for Jehan), and none of the cohorts contain Indian women. Therefore, our models are for research purposes and not for clinical use. This is stated explicitly on all the application’s screens and outputs.
+
+\Sec{6.2}{Environmental, Economic and Societal Benefits}
+\textbf{Societal.} Around 13.4 million infants are born preterm annually [1, 2]. It is the biggest killer of children under the age of five [2]. India has the highest preterm birth rate of any country [37]. Early second-trimester identification of those at risk allows existing interventions including enhanced surveillance, progesterone and antenatal steroids to be provided. Alongside clinicians, this tool therefore aids, rather than supersedes, decision making. Being transparent about ineffective approaches and supplying an adaptable analytical workflow also prevents other research teams from needlessly repeating these methods.
+
+\textbf{Economic.} Neonatal intensive care for preterms is costly for both families and healthcare providers. Furthermore, long-term disability incurs continuing expenditure. Compared to profiling an entire proteome, analysing around 50 proteins in a single blood sample is cost-effective. All software used in this project was free and open source, and all data was from open-access sources (Section 2.4). As the application does not require a server, licence or internet link, it can be run by a hospital or lab at almost no software-related cost.
+
+\textbf{Environmental.} Our models are compact tree ensembles. They can be trained rapidly on a computer CPU and provide a model explanation in around 0.1 seconds. Thus, their environmental impact is minimal relative to that of extensive deep learning models. Our investigations demonstrated that greater model complexity did not result in higher accuracy. Local analysis also minimises data centre data transfer. In addition, reduced preterm birth rates will lessen the demand for lengthy, high-resource neonatal intensive care.
+
+\Sec{6.3}{Reflections}
+\begin{itemize}
+\item \textbf{Validation matters more than the algorithm.} Given the high dimensional nature of the data (and limited sample size (<250 women), a model can appear highly-performing merely through optimal variable selection. The key realisation was that even a seemingly strong model must successfully pass nested validation together with permutation analysis and re-application of the published approach before it can be trusted.
+\item \textbf{Compare like with like.} It is unjust to assess an approach purely from a figure in a paper. For example, re-applying the published approach to our data partitions (producing 0.766 for Detroit where 0.76 was originally reported) clearly and truthfully established a reference point.
+\item \textbf{Negative results are results.} Whilst we had anticipated that deep learning and within-site normalisation would be beneficial, this was not the case. Logging these results in our experimental notes both saved time and informed our final solution development.
+\item \textbf{Simple, well-tested software is better than clever software.} Good, well-established software is preferable to sophisticated software. Constructing our own TreeSHAP and exporting the model in array format resulted in a compact, quick and robust application. Automated quality assurance procedures detected multiple errors during development. These were then added to our permanent quality assurance suite.
+\item \textbf{Teamwork and documentation.} By dividing roles into analysis, application and documentation streams and utilising a common repository, team members were able to work simultaneously. A document was also prepared to ensure smooth transitions between differing roles.
+\item \textbf{Listening to feedback.} An initial version of the application was a Streamlit web page. However, our mentor noted that this lacked the sophistication of a suitable capstone output. We therefore converted it into a true desktop application, which is more appropriate for off-line patient data analysis.
+\end{itemize}
+\Sec{6.4}{Future Work}
+\begin{enumerate}
+\item \textbf{External validation on Indian cohorts.} Further external validation should occur on Indian populations such as the GARBH-Ini cohort in Gurugram [39]. Retraining and/or recalibration may also be appropriate.
+\item \textbf{Calibration and local base rates.} As the application is calibrated to a training set with a sPTD rate of 63\%, recalibration to match current population base rate (\textasciitilde{}10-13\%) would allow probabilities to be easily understood.
+\item \textbf{More data measured the same way.} Greater numbers of individuals analysed on one platform, or good inter-platform normalisation (such as using an internal to each training fold ComBat-type method [29]), will improve a model’s leave-one-site-out performance.
+\item \textbf{All models in the application.} Incorporate the Jehan multi-omics classifier and Espinosa gestation-at-delivery regressor. Ensure these share a common data input.
+\item \textbf{Targeted, low-cost assay.} Convert the 50-protein signature (or a sub-set selected via SHAP) into a focused immunoassay suitable for a hospital lab.
+\item \textbf{Clinical variables.} Merge the protein-derived risk with standard clinical data including history of pre-term birth, cervical length and maternal age and BMI. Assess the extra benefit this provides.
+\item \textbf{Longitudinal and early-pregnancy models.} Repeated measures from one individual can be used to investigate trends. Greater numbers of such measures are available than were analysed here.
+\item \textbf{Regulatory path and usability study.} Adhere to the TRIPOD+AI reporting guidance [36], include features for audit trails and sign-in, and conduct an evaluation involving clinicians prior to undertaking any prospective work. If the application were used clinically, it would also be subject to medical device software regulation.
+\item \textbf{Research paper.} Describe the equivalent benchmarking, normalisation-corrected ensemble and non-successful deep learning findings in a paper or at a conference.
+\end{enumerate}

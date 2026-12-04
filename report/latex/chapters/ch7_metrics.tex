@@ -1,0 +1,155 @@
+%================== CHAPTER 7 ==================
+\Chap{7}{Project Metrics}
+\Sec{7.1}{Challenges Faced}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-30pt\relax)*13948/36207\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-30pt\relax)*22259/36207\relax}|}
+\caption{Challenges faced and how they were handled}\label{tab:20}\\
+\hline
+\textbf{No.} & \textbf{Challenge} & \textbf{How it was handled} \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{No.} & \textbf{Challenge} & \textbf{How it was handled} \\
+\hline
+\endhead
+\endlastfoot
+1 & Very few women and very many features (\(p \gg n\)): up to 60,715 genes for 81 women & Fully nested cross-validation with in-fold feature screening; strong regularisation; permutation tests and confidence intervals for every final result. \\ \hline
+2 & Hidden data leakage in clinical tables (e.g.\ delivery week, gestational age at delivery) & Column-by-column leakage audit before modelling; gestational age used only as a training label in the clock layer. \\ \hline
+3 & Batch and site effects; different protein platforms across studies & Leave-one-site-out and leave-one-study-out tests; per-site z-scoring tried and kept only where it helped. \\ \hline
+4 & Fair comparison with published work & Published methods re-implemented and re-run on the same splits, rather than comparing with numbers from the papers. \\ \hline
+5 & Different probability scales of learners spoiled simple averaging & Scale-corrected ensembling using each learner's out-of-fold training scores. \\ \hline
+6 & Deep learning did not work on small cohorts & Several GRU/LSTM designs tested fairly; results reported as negative findings; tree ensembles kept. \\ \hline
+7 & Limited free compute and session time on Kaggle & Parallel, cached code; saved out-of-fold predictions; long runs split into stages. \\ \hline
+8 & Mentor feedback that a Streamlit web page was too basic & Application rebuilt as a PySide6 desktop application with history, batch mode and PDF reports. \\ \hline
+9 & Packaging: large libraries, version mismatches, platform differences & Own TreeSHAP implementation; model stored as plain arrays; unused libraries excluded; built-in self-test. \\ \hline
+10 & Setting up the environment on different team laptops (Windows, macOS) & Step-by-step README; pinned requirements; virtual environments; handover document. \\ \hline
+\end{longtable}}
+\Sec{7.2}{Relevant Subjects}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-30pt\relax)*12647/36280\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-30pt\relax)*23632/36280\relax}|}
+\caption{Subjects relevant to the project}\label{tab:21}\\
+\hline
+\textbf{No.} & \textbf{Subject} & \textbf{How it was used in the project} \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{No.} & \textbf{Subject} & \textbf{How it was used in the project} \\
+\hline
+\endhead
+\endlastfoot
+1 & Machine Learning & Random Forest, Extra Trees, XGBoost, logistic regression, SVM, Ridge/ElasticNet, cross-validation, ensembling and stacking. \\ \hline
+2 & Deep Learning & GRU and LSTM models over feature tokens; multi-task training; regularisation and early stopping. \\ \hline
+3 & Probability and Statistics & Hypothesis tests, bootstrap and DeLong confidence intervals, permutation tests, false discovery rate, correlation. \\ \hline
+4 & Data Structures and Algorithms & Tree traversal and dynamic programming in TreeSHAP; efficient array operations. \\ \hline
+5 & Linear Algebra and Optimisation & Standardisation, regularised regression, non-negative least squares stacking, gradient-based training. \\ \hline
+6 & Database Management Systems & SQLite schema and queries for the patient-history store. \\ \hline
+7 & Software Engineering & Requirements (SRS), UML design, testing strategy, version control, packaging and documentation. \\ \hline
+8 & Object-Oriented Programming & Class design of the application (model, explainer, store, screens) and Qt signals and slots. \\ \hline
+9 & Human--Computer Interaction & Screen layout, navigation, colour coding of risk, error messages and wireframes. \\ \hline
+10 & Professional Ethics & Responsible use of health data, disclaimers, honest reporting of negative results. \\ \hline
+\end{longtable}}
+\Sec{7.3}{Interdisciplinary Knowledge Sharing}
+This interdisciplinary project involved computer science, medicine and biology and therefore required team members to understand terminology from all three areas.
+
+\begin{itemize}
+\item \textbf{Obstetrics:} Information about pre-term and spontaneous versus planned delivery; PPROM; and how gestational age is ascertained and to what extent this is uncertain. Also, the types of intervention which could be implemented based on predictive information.
+\item \textbf{Molecular biology and omics:} Details of the measurements provided by proteomic (SomaLogic, Olink), cell-free RNA and metabolomic/lipidomic analyses; how these are normalised and the underlying biology for the most significant proteins (for instance, inflammation, complement, coagulation and remodelling).
+\item \textbf{Biostatistics and epidemiology:} Issues such as study set-up, group representation, batch and site variation and confounding. There is also specific reporting guidance for predictive modelling (TRIPOD+AI [36]).
+\item \textbf{Software and user-interface design:} Transformation of models into an application amenable for safe use by non-expert users.
+\end{itemize}
+Knowledge was shared through regular team meetings, a shared repository with notebooks and results, a written handover document, and short explanations of each paper in the literature survey (Table 7), where each member read and summarised five papers for the others.
+
+\Sec{7.4}{Peer Assessment Matrix}
+Each member rates the contribution of every member on a scale of 1 (minimum) to 5 (maximum). (To be filled in by the team; the cells below are placeholders.)
+
+\begin{center}
+{\tsize\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\cline{3-7}
+\multicolumn{2}{c|}{} & \multicolumn{5}{c|}{\B{Evaluation of}}\\ \cline{3-7}
+\multicolumn{2}{c|}{} & S1 & S2 & S3 & S4 & S5\\ \hline
+\multirow{5}{*}{\begin{tabular}{@{}c@{}}\B{Evaluation}\\\B{by}\end{tabular}} & S1 & \R{[ ]} & \R{[ ]} & \R{[ ]} & \R{[ ]} & \R{[ ]}\\ \cline{2-7}
+ & S2 & \R{[ ]} & \R{[ ]} & \R{[ ]} & \R{[ ]} & \R{[ ]}\\ \cline{2-7}
+ & S3 & \R{[ ]} & \R{[ ]} & \R{[ ]} & \R{[ ]} & \R{[ ]}\\ \cline{2-7}
+ & S4 & \R{[ ]} & \R{[ ]} & \R{[ ]} & \R{[ ]} & \R{[ ]}\\ \cline{2-7}
+ & S5 & \R{[ ]} & \R{[ ]} & \R{[ ]} & \R{[ ]} & \R{[ ]}\\ \hline
+\end{tabular}}
+\end{center}
+Here: S1 – Tanish Thakur (102319115); S2 – Divyansh Kashyap (102303517); S3 – Akshat Singh Rawat (102317124); S4 – Samarveer Thakur (102306143); S5 – Archisha Kalia (102319056).
+
+\Sec{7.5}{Role Playing and Work Schedule}
+Table 22 gives the main role of each member. All members took part in the literature survey, design reviews, testing and the final presentation. (Suggested roles: update to match the actual division of work.)
+
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*8672/35918\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*5348/35918\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*8961/35918\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*12936/35918\relax}|}
+\caption{Roles of team members}\label{tab:22}\\
+\hline
+\textbf{Member} & \textbf{Roll No.} & \textbf{Role} & \textbf{Main responsibilities} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{Member} & \textbf{Roll No.} & \textbf{Role} & \textbf{Main responsibilities} \\
+\hline
+\endhead
+\endlastfoot
+Tanish Thakur & 102319115 & \R{ML lead (multi-omics)} & \R{Jehan and Espinosa pipelines, ensembling and stacking, experiment log} \\ \hline
+Divyansh Kashyap & 102303517 & \R{Data engineer} & \R{Data acquisition, cleaning, leakage audit, pooled dataset, batch-effect analysis} \\ \hline
+Akshat Singh Rawat & 102317124 & \R{Application developer} & \R{Desktop application, environment setup, packaging, GitHub repository} \\ \hline
+Samarveer Thakur & 102306143 & \R{Deep learning and explainability} & \R{GRU/LSTM experiments, SHAP analysis, Detroit model} \\ \hline
+Archisha Kalia & 102319056 & \R{Testing and documentation} & \R{Test plan and test data, report, poster, presentation and video} \\ \hline
+\end{longtable}}
+Figure 32 shows the work schedule. (Check the month ranges against the team’s actual timeline.)
+
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_32}\end{adjustbox}
+\caption{Work schedule (Gantt chart)}\label{fig:32}
+\end{figure}
+\Sec{7.6}{Student Outcomes Description and Performance Indicators (A-K Mapping)}
+Table 23 maps the project to the student outcomes (SO1–SO7) of the course UCS794 Capstone Project.
+
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\centering\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*2716/37261\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*16261/37261\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*18284/37261\relax}|}
+\caption{SO1–SO7 mapping for the course UCS794 Capstone Project}\label{tab:23}\\
+\hline
+\rowcolor{yellow}\textbf{SO} & \textbf{SO Description} & \textbf{Outcome} \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\rowcolor{yellow}\textbf{SO} & \textbf{SO Description} & \textbf{Outcome} \\
+\hline
+\endhead
+\endlastfoot
+1.1 & Ability to identify and formulate problems related to computational domain & Identified early prediction of preterm birth from maternal omics as a high-dimensional, small-sample classification and regression problem, and formulated the gaps in existing work (leakage, unfair comparison, no usable tool). \\ \hline
+1.2 & Apply engineering, science, and mathematics body of knowledge to obtain analytical, numerical, and statistical solutions to solve engineering problems. & Used statistics (bootstrap, DeLong, permutation tests, FDR), optimisation (regularised and non-negative least squares) and game theory (Shapley values) to build, validate and explain the models. \\ \hline
+2.1 & Design computing system(s) to address needs in different problem domains and build prototypes, simulations, proof of concepts, wherever necessary, that meet design and implementation specifications. & Designed and built PTB Risk Assist, a layered desktop application meeting the SRS (FR1--FR14), with UML design, SQLite storage and PDF reports. \\ \hline
+2.2 & Ability to analyze the economic trade-offs in computing systems. & Chose free, open-source tools and a 50-protein panel instead of whole-proteome profiling; chose a desktop app over a hosted web service to avoid server cost and data-transfer risk. \\ \hline
+3.1 & Prepare and present variety of documents such as project or laboratory reports according to computing standards and protocols. & Prepared the SRS (ISO/IEC/IEEE 29148), this report, a handover document, README, test documentation, poster and presentation. \\ \hline
+3.3 & Able to communicate effectively with peers in well organized and logical manner using adequate technical knowledge to solve computational domain problems and issues. & Regular team meetings, shared repository and experiment log; presented progress at mentor evaluations and acted on feedback. \\ \hline
+4.1 & Aware of ethical and professional responsibilities while designing and implementing computing solutions and innovations. & Used only de-identified public data; added research-use disclaimers; reported negative results and limitations honestly; kept patient data local. \\ \hline
+4.3 & Evaluate computational engineering solutions considering environmental, societal, and economic contexts. & Assessed the societal value of early preterm-birth warning in India, the cost of a targeted assay and the low energy use of small models (Section 6.2). \\ \hline
+5.1 & Participate in the development and selection of ideas to meet established objective and goals. & Proposed and compared alternative ideas (deep learning, pooling, batch correction, clocks) and selected those that met the objectives on evidence. \\ \hline
+5.2 & Able to plan, share and execute task responsibilities to function effectively by creating collaborative and inclusive environment in a team. & Divided work into analysis, application and documentation tracks with a shared schedule (Figure~\ref{fig:32}) and a written handover. \\ \hline
+6.1 & Ability to perform experimentations and further analyze the obtained results. & Ran 24 controlled experiments against re-run published baselines on identical splits (Table~\ref{tab:18}). \\ \hline
+6.2 & Ability to analyze and interpret data, make necessary judgement(s) and draw conclusion(s). & Interpreted metrics with confidence intervals, decided which changes to accept, and drew biological and practical inferences (Section 5.6). \\ \hline
+7.1 & Able to explore and utilize resources to enhance self-learning. & Self-learned omics data processing, SHAP, GRU/LSTM, PySide6/Qt and PyInstaller from papers, documentation and online resources. \\ \hline
+\end{longtable}}
+\Sec{7.7}{Brief Analytical Assessment}
+\textbf{What sources of information did your team explore to arrive at the list of possible project problems?} We began by examining the worldwide pre-term birth problem as detailed by the WHO and Lancet [1, 2, 37]. We then performed searches on PubMed, Google Scholar and online data sources (NCBI GEO, DREAM challenge and associated data from published papers) to locate publicly available omics data sets which also included information on pre-term birth. The availability of three well-characterised, publicly accessible data sets with published benchmarking information dictated the focus of our work.
+
+\textbf{What analytical, computational and/or experimental methods did your project team use to obtain solutions to the problems in the project?} Experimental machine learning was undertaken using nested cross-validation. Tree ensembles, boosting, linear and kernel approaches, and GRU/LSTM neural networks were also used. Further, stacking and normalisation-corrected ensembles were employed. Bootstrapping, DeLong and permutation techniques were utilised. SHAP was used for model interpretation. Software engineering practices (including UML and automated graphical user interface testing) and packaging were also used to produce the application. Information was disseminated via regular team meetings, a collaborative space containing team members’ notebooks and outputs and a handover report. In addition, brief summaries of the literature review papers (Table 7) were produced by each team member having studied and analysed five papers.
+
+\textbf{Did the project demand demonstration of knowledge of fundamentals, discipline-specific knowledge, or both?} Basic principles from statistics, maths (linear algebra) and software engineering were generally applicable. Specialised understanding of obstetrics and omics was also essential in appropriately processing data, preventing leakage and analysing significance of proteins.
+
+\textbf{Did your team apply fundamental knowledge of engineering and science to analyse a complex problem?} Yes. The investigation involved a complex issue as the data were high-dimensional, derived from diverse sites and data platforms and also suffered from concealed leakage. Statistical learning principles (including bias-variance and cross-validation selection bias) were used to inform the validation process. In addition, algorithmic expertise enabled efficient execution of precise TreeSHAP.
+
+\textbf{Did the project require multiple disciplines?} Yes. The disciplines involved were computer science (machine learning and software engineering), statistics, molecular biology and obstetrics (Section 7.3).
+
+\textbf{Comment on the stake-holders identified and their requirements.} Researchers (model builders and validators) require repeatable workflows and truthful assessment. Clinicians and lab personnel (who may in the future use a diagnostic tool) want an easy-to-use, rapid, interpretable and off-line application which also has auditing functionality. Expectant mothers stand to gain from earlier intervention and require assurance of data security. Mentors and the evaluation panel require thorough record-keeping and access to a functioning application.
+
+\textbf{Is the project reliable and sustainable?} Within the defined constraints, the work is robust. Replicability was assured via nested validation and confidence intervals, alongside re-execution of baseline analyses. Furthermore, the application successfully met all test criteria. Sustainability was achieved through the use of free and actively supported open source software, fixed versions of programmes and a transferable model type. To date, however, external validation on Indian populations is still required to confirm clinical robustness.
+

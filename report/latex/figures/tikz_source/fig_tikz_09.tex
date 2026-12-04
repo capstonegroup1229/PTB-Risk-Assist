@@ -1,0 +1,32 @@
+\documentclass[12pt,border=2pt,varwidth=17cm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{\usepackage{times}}
+\usepackage{xcolor,amsmath,amssymb,tikz,pgfgantt}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.multipart,fit,calc,backgrounds}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\begin{document}
+\centering
+\begin{tikzpicture}[font=\tiny,
+  cls/.style={draw, fill=white, rectangle split, rectangle split parts=3, text width=34mm, align=left, inner sep=2pt, rectangle split part fill={teal!15,white,white}},
+  arr/.style={-{Stealth[length=1.5mm]}}, comp/.style={-{Diamond[length=2mm,width=1.5mm,fill=black]}}]
+\node[cls] (mw) at (0,0) {\centering\textbf{MainWindow}\nodepart{second}assess, history, batch, about\\nav: QButtonGroup\nodepart{third}show\_page(i)\\open\_record(id)\\open\_values(id, values)};
+\node[cls] (ap) at (-4.4,-2.9) {\centering\textbf{AssessPage}\nodepart{second}table: QTableWidget\\result: Result\\demo\_truth\nodepart{third}load\_demo(), load\_typical()\\import\_csv(), assess()\\export\_pdf(), reveal()};
+\node[cls] (bp) at (0,-2.9) {\centering\textbf{BatchPage / HistoryPage}\nodepart{second}out: DataFrame\\table: QTableWidget\nodepart{third}run\_file(path), save\_all()\\refresh(), \_pdf(), \_csv()};
+\node[cls] (hs) at (4.4,-2.9) {\centering\textbf{HistoryStore}\nodepart{second}path, con: sqlite3\nodepart{third}add(...) $\rightarrow$ id\\list(search), get(id)\\delete(id), count()};
+\node[cls] (pm) at (-2.2,-6.1) {\centering\textbf{PTBModel}\nodepart{second}rf, et, MU, SD\\threshold, proteins, labels\nodepart{third}prepare(df) $\rightarrow$ PreparedInput\\score(Z), explain(Z)\\assess(prepared) $\rightarrow$ Result};
+\node[cls] (te) at (2.2,-6.1) {\centering\textbf{TreeEnsembleExplainer}\nodepart{second}trees: list of \_Tree\\expected\_value\nodepart{third}shap\_values(X)};
+\node[cls] (rs) at (-4.6,-9.0) {\centering\textbf{Result} (dataclass)\nodepart{second}risk\_score, probability\\high\_risk, base\\contributions\nodepart{third}--};
+\node[cls] (pi) at (0,-9.0) {\centering\textbf{PreparedInput} (dataclass)\nodepart{second}sample\_ids, raw, Z\\filled, unmatched\_columns\nodepart{third}--};
+\draw[comp] (ap.north) |- (mw.west);
+\draw[comp] (bp.north) -- (mw.south);
+\draw[arr] (ap.east) -- node[above]{saves} (bp.west);
+\draw[arr] (bp.east) -- node[above]{uses} (hs.west);
+\draw[arr] (ap.south) -- node[left]{uses} (pm.north west);
+\draw[arr] (bp.south) -- (pm.north east);
+\draw[comp] (te.west) -- node[above]{2} (pm.east);
+\draw[arr] (pm.south) -- (rs.north);
+\draw[arr] (pm.south) -- (pi.north);
+\end{tikzpicture}
+\end{document}

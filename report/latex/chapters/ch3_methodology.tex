@@ -1,0 +1,78 @@
+%================== CHAPTER 3 ==================
+\Chap{3}{Methodology Adopted}
+\Sec{3.1}{Investigative Techniques}
+Methods included experimental (and comparative) aspects.
+
+This project is experimental. We hypothesise that early pregnancy omics data contains sufficient information to predict pre-term birth and that improved model designs will achieve this more successfully than current methods. We conduct structured experiments, including a control, and independent and dependent variables. The control is the original study’s method, implemented by us using the identical data and train and test splits. Independent variables are factors we can manipulate: pre-processing (including or excluding site normalisation and log transformation); feature screening (univariate and stable importance); learning method (linear, kernel, tree ensembles, boosting and GRU/LSTM); and model aggregation (simple-mean, mean with scaling, stacking and gestational clock). Dependent variables are various measures of model performance (AUROC, AUPRC, accuracy, sensitivity, specificity, Pearson correlation and RMSE, MAE) along with their associated confidence intervals. As all variables are assessed using the same train and test splits relative to the control, any effect can be confidently linked to the variable manipulated. Thus, the work is experimental not merely observational.
+
+Comparisons are made in two ways. Firstly, all new models are compared with both the original study’s outcome and the re-implemented original method. Secondly, different approaches are compared such as tree ensembles and deep models for sequential data and mono-omics and multi-omics methods.
+
+All experiments were conducted in a similar way:
+
+Hypothesis was developed in step 1. Examples include: “per-site z-scoring removes batch effects and improves AUROC” and “a GRU over protein tokens adds information beyond tree ensembles”.
+
+In step 2, the assessment method was defined prior to modelling. To ensure comparability, we adhered to the original study’s assessment method. For Jehan, this was leave-one-out (81 folds). Espinosa’s method was 5 repeated 5-fold cross-validation (3 x 5 folds). Detroit’s assessment was 10 iterations of its DREAM protocol comprising 10 stratified 50/50 train/test splits (total 100). Again, random seeds were set so that all methods experienced the same splits.
+
+Step 3 comprised internal cross-validation within each external training fold. External test women were never manipulated. Within each external fold, an internal 5-fold cross-validation was performed and external predictions were generated for the training women alone. Feature screening, modelling, model aggregation (either ensembling or stacking), probability recalibration and decision threshold were all learnt from the training women. By not manipulating the external test women, potential selection bias (Varma and Simon) is avoided.
+
+\begin{enumerate}[start=4]
+\item Train the control and experiment models on the same train/test sets. Save test set predictions for all models.
+\item \textbf{Assess significance.} We generated 95\% confidence intervals for models using either bootstrap or the DeLong method [31]. We then bootstrapped the difference between two models. The number of times the experiment model outperformed the control was also noted. Permutation tests were used to establish that performance was better than random.
+\item \textbf{Conclude.} Only alterations that reliably enhanced a model’s main performance measure and did not compromise its ability to generalise were adopted. If this was not the case then this was recorded as a failed experiment. Twenty-four experiments were undertaken in this manner (Table 18).
+\item \textbf{Describe and implement.} The approved model was analysed using SHAP. For Detroit, the accepted model was retrained on the training set and deployed in a desktop app. To ensure patients in the demonstration are new, 10 women were withheld from the training set.
+\end{enumerate}
+\Sec{3.2}{Proposed Solution}
+This comprises a portfolio of validated models (one for each benchmark), and a programme which implements the most suitable of these. Figure 2 shows an overview of each track’s final model.
+
+\textbf{Track 1: Multi-omics classifier.} Each omic is individually prepared. Proteome data (1006 proteins) is already log transformed. Missing values are imputed using the median and 4 empty columns are excluded. Urine metabolome data (6630 features) is log2 transformed. Cell free RNA data (60715 genes) has ERCC spike-in genes excluded. Genes are included if they are expressed in ≥10\% of women (20095 genes). RNA expression values are log2 CPM transformed. Features that do not vary at any site are also removed. Multiple models (Random Forest, Extra Trees, XGBoost and L2 logistic regression for proteins; logistic regression for RNA; Random Forest and logistic regression for metabolites) are trained for each omic following an in-fold feature selection process. Models are normalised by dividing their scores by the mean and standard deviation of their own out-of-fold training set scores. This ensures that models with different probability output units are given equal weighting. Normalised model scores are then aggregated for each omic. The three omic normalised scores are merged, weighted according to each omic’s published AUROC value minus 0.5 (a non-fitted, constant prior). The optimal classification cut-off is identified using Youden’s J [32] on training out-of-fold scores.
+
+\textbf{Track 2: Gestation clock guided time-to-birth predictor (Espinosa, 231 women).} As with Track 1, the proteome (1196 Olink probes) is already log transformed. Metabolome (4329) and lipidome (632) data are log2 transformed with a minimal adjustment. Following an in-fold feature selection process, five models (Ridge, ElasticNet, SVR, Random Forest and XGBoost) are trained for each omic to predict a woman’s time to birth from blood sample. Model scores are then averaged. A gestation clock sub-model is also trained using the same five models to predict gestational age at sampling. These sub-models’ inverse predictions are provided to the stacker. It is reasoned that time to birth will generally equate to due date less present Age can be predicted well by the omics data. In addition, a small multi-task GRU is added to analyse proteome ‘feature tokens’. An non-negative linear stacker, trained on internal out-of-fold predictions, is then used to integrate results.
+
+\textbf{Track 3 – 50 protein self-initiated preterm birth predictor (Detroit, 101 women):} in use. Proteins are scaled using training data. The 50 proteins are selected by adding together the impurity importances from a 1000 tree Random Forest and 1000 tree Extra Trees model. This is more robust than the 100 tree forest used in the challenge winning model. Both a Random Forest (500 trees) and Extra Trees (500 trees) are then trained on the selected proteins. Probabilities are normalised (RF out-of-bag, ET internal 5-fold) and the normalised results are averaged to produce a risk score. The cut-off value is identified using Youden’s J statistic on the training data.
+
+\textbf{Use: PTB Risk Assist.} The Track 3 model, along with its training data, cut-off and protein selection, is exported. A Qt based desktop programme enables individuals or groups of women to be analysed. Detailed SHAP visualisations are provided. Historical data can also be stored and reports generated (Chapters 4 and 5).
+
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_02}\end{adjustbox}
+\caption{Final model of each benchmark track}\label{fig:2}
+\end{figure}
+\Sec{3.3}{Work Breakdown Structure}
+The work was organised into six work packages (Figure 3). First are work packages 1 and 2. All models require quality non-leaking data. Next, work packages 3 and 4 are undertaken in an iterative manner. Each model is analysed and, if appropriate, then described. Finally, work package 5 is implemented after a final model has been decided upon. This only ever analyses the exported model and so, unlike the application, the science is unaffected by application modifications. Work package 6 is continually undertaken and is finished off for the final analysis.
+
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_03}\end{adjustbox}
+\caption{Work breakdown structure of the project}\label{fig:3}
+\end{figure}
+\Sec{3.4}{Tools and Technologies Used}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*9973/37580\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*10335/37580\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*17273/37580\relax}|}
+\caption{Tools and technologies used}\label{tab:12}\\
+\hline
+\textbf{Category} & \textbf{Tool (version)} & \textbf{Use in the project} \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{Category} & \textbf{Tool (version)} & \textbf{Use in the project} \\
+\hline
+\endhead
+\endlastfoot
+Language & Python 3.12--3.13 & All analysis and the application. \\ \hline
+Notebooks / compute & Kaggle notebooks (4 CPU) & Running and versioning all experiments. \\ \hline
+Data handling & pandas 3.0, NumPy 2.5 & Loading, aligning and transforming omics tables. \\ \hline
+Statistics & SciPy & Mann-Whitney / Welch tests, Spearman and Pearson correlation, Benjamini-Hochberg FDR [33]. \\ \hline
+Machine learning & scikit-learn 1.9 [30] & Pipelines, nested CV, RF, ET, LR, SVM/SVR, Ridge, ElasticNet, stacking, permutation tests. \\ \hline
+Boosting & XGBoost [21], LightGBM & Gradient-boosted trees. \\ \hline
+Deep learning & PyTorch [46] & Bidirectional GRU and LSTM over feature tokens; multi-task heads. \\ \hline
+Explainability & shap; own TreeSHAP (\texttt{ptb/tree\_shap.py}) & Global and per-patient explanations; exact TreeSHAP in the application. \\ \hline
+Visualisation & Matplotlib 3.11 [47], seaborn & Figures in notebooks, the application and this report. \\ \hline
+Desktop UI & PySide6 6.12 (Qt 6) [40] & Native cross-platform GUI, styling (QSS), PDF output (QPdfWriter). \\ \hline
+Storage & SQLite 3 & Local patient-history database. \\ \hline
+Packaging & PyInstaller 6.22 [41] & macOS \texttt{.app} and Windows \texttt{.exe} bundles. \\ \hline
+Web prototype & Streamlit & First interface prototype (later replaced by the desktop application). \\ \hline
+Environment & conda / venv, VS Code & Reproducible environments and development. \\ \hline
+Collaboration & Git, GitHub & Version control and sharing. \\ \hline
+Documentation & \LaTeX{}, Markdown & This report, README and handover documents. \\ \hline
+\end{longtable}}

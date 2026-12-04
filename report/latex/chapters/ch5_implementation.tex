@@ -1,0 +1,535 @@
+%================== CHAPTER 5 ==================
+\Chap{5}{Implementation and Experimental Results}
+\Sec{5.1}{Experimental Setup}
+The project has two parts with different setups: the \emph{analysis} part, in which models were trained and evaluated, and the \emph{application} part, in which the final model is delivered to users. Table 13 lists both.
+
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*8672/36569\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*13948/36569\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*13948/36569\relax}|}
+\caption{Experimental setup}\label{tab:13}\\
+\hline
+\textbf{Item} & \textbf{Analysis (model development)} & \textbf{Application (deployment)} \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{Item} & \textbf{Analysis (model development)} & \textbf{Application (deployment)} \\
+\hline
+\endhead
+\endlastfoot
+Hardware & Kaggle notebook (4 CPU cores, about 30 GB RAM); GPU accelerator used only for the GRU/LSTM runs & Team laptops (Windows and macOS) and a Linux build machine; no GPU needed \\ \hline
+Operating system & Linux (Kaggle image) & Windows / macOS / Linux \\ \hline
+Language & Python 3.11 & Python 3.12--3.14 (development); bundled interpreter in the packaged app \\ \hline
+Main libraries & NumPy, pandas, SciPy, scikit-learn [30], XGBoost [21], PyTorch [46], \texttt{shap} [24], statsmodels, Matplotlib [47] & PySide6 6.12, scikit-learn 1.9, NumPy 2.5, pandas 3.0, Matplotlib 3.11, joblib 1.6; SQLite (built into Python) \\ \hline
+Packaging & -- & PyInstaller [41] one-folder build (\texttt{build\_app.sh}), about 416 MB \\ \hline
+Reproducibility & Fixed random seeds; identical splits for every method; all out-of-fold predictions saved & Pinned \texttt{requirements.txt}; model stored as plain arrays and lists; \texttt{--selftest} flag \\ \hline
+Data & Jehan 2020 [8], Espinosa 2023 [9], Detroit GSE150167 [10, 42], pooled 302-woman protein table & Detroit model file, 10 held-out demonstration women, seven test CSV files \\ \hline
+\end{longtable}}
+No simulation was involved: every number in this chapter comes from real cohort data, evaluated with the protocol of the study that released it (Section 3.1).
+
+\Sec{5.2}{Experimental Analysis}
+\SubSec{5.2.1}{Data}
+\textbf{Data sources.} Four datasets were used (Table 14, Figure 13). All are public, de-identified research data; no new data were collected.
+
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*6649/34545\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*3975/34545\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*10624/34545\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*7010/34545\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*6287/34545\relax}|}
+\caption{Datasets used in the project}\label{tab:14}\\
+\hline
+\textbf{Dataset} & \textbf{Women} & \textbf{Omics (features)} & \textbf{Outcome} & \textbf{Protocol} \\
+\hline
+\endfirsthead
+\multicolumn{5}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{Dataset} & \textbf{Women} & \textbf{Omics (features)} & \textbf{Outcome} & \textbf{Protocol} \\
+\hline
+\endhead
+\endlastfoot
+Jehan 2020 [8] (5 sites in South Asia and Africa) & 81 (39 PTB, 42 term) & Plasma proteome 1,006; cell-free RNA 60,715 genes; urine metabolome 6,630 & Preterm vs term (binary) & Leave-one-out \\ \hline
+Espinosa 2023 [9] (5 sites: AMANHI Bangladesh, Pakistan, Tanzania; GAPPS Bangladesh, Zambia) & 231 & Olink proteome 1,196; metabolome 4,329; lipidome 632 & Weeks from blood draw to delivery (continuous) & 3 \(\times\) 5-fold CV \\ \hline
+Detroit GSE150167 [10, 42] & 105 women \(\times\) 2 draws & SomaLogic proteome 1,125 & sPTD vs term at 27--33 weeks (62 / 39; 4 PPROM excluded) & DREAM: 10 \(\times\) 10 stratified 50/50 splits \\ \hline
+Pooled table (Jehan + Espinosa) & 302 (142 PTB, 160 term) & 964 proteins shared by both studies & Preterm vs term & Repeated CV, leave-one-study out \\ \hline
+\end{longtable}}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{fig_datasets}
+\caption{Class balance of the four datasets}\label{fig:13}
+\end{figure}
+There are two Detroit data collection timepoints. Women were sampled at both 16.9-23.0 and then again at 27.1-31.9 weeks. Our model and the DREAM challenge utilise the second of these. The 17-23 week data was used in the more difficult early prediction challenge.
+
+\SubHead{Data processing}
+Each data set was processed in isolation as they originated from separate data collection methods.
+
+\SubHead{Jehan protein data}
+This was already log-transformed. Four empty columns were deleted and then any remaining
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_detroit_data}
+\caption{Detroit cohort: timing of the two blood draws and of delivery by group}\label{fig:14}
+\end{figure}
+\textbf{Jehan cfRNA.} ERCC spike-ins were excluded. Genes were included if they were expressed in ≥10\% of women (60,715 genes reduced to 20,095). Data was log2 transformed to counts per million. Genes with no variation between sites were then excluded as these could not be normalised between sites. Jehan urine, Espinosa metabolome and lipids. A small value is added to zero values and data is then log2 transformed.
+
+\textbf{Espinosa proteome.} Olink NPX data is already log2 transformed and so this was directly used. Detroit. SomaLogic data was log2 transformed. Data was linked to the clinical sheet using a sample ID. As in the challenge, 4 PPROM women were also omitted from the sPTD analysis.
+
+\textbf{Pooled table.} Proteins common to both the Olink and SomaLogic data were identified by gene symbol and only these 964 proteins were analysed.
+
+\textbf{Leakage review.} Prior to modelling, each column of each clinical table was reviewed to ensure there was no post-partum information. For example, columns for gestational age, week and weight at parturition were deleted. Within the Espinosa analysis, gestational age at time of sampling is only ever used as a supervisory variable for the gestational age clock (Section 5.3.2) and is never utilised as an input during prediction. We have also assessed the contribution of gestational age to regression models. Alone, it has r = 0.716. Combined with omics data, this increases to r = 0.73. Finally, the correlation between the residuals of the omics-only model and gestational age is 0.24. Thus, predominantly, the omics model is picking up information relating to how progressed a woman’s pregnancy is. As anticipated, this is highly clinically relevant particularly where there is doubt regarding the results of a dating scan.
+
+\textbf{Feature selection and dimensionality reduction.} Given that there are many more features than women (p ≫ n), all models undergo dimensionality reduction. As with all models, this occurs within the training fold. It comprises:
+
+\begin{itemize}
+\item univariate feature selection (either via Welch t-test or Spearman’s correlation) to select the most relevant k features for each omic. Here, k was optimised within the inner loop.
+\item For the Detroit predictive model, the 50 proteins permitted by the DREAM guidelines were selected based on the combined importance scores from two 1000-tree forests (Algorithm 2).
+\item Normalisation (z-scores) using only the mean and standard deviation of the training fold.
+\end{itemize}
+\SubSec{5.2.2}{Performance Parameters}
+Classifiers are analysed by both dependent and independent performance parameters. TP and TN are true positive and true negative results respectively, whereas FP and FN are false positive and false negative outcomes. Positive refers to pre-term.
+
+\begin{gather*}
+\text{Accuracy} = \frac{TP+TN}{TP+TN+FP+FN}, \quad
+\text{Sensitivity} = \frac{TP}{TP+FN}, \quad
+\text{Specificity} = \frac{TN}{TN+FP},\\[4pt]
+\text{Precision} = \frac{TP}{TP+FP}, \quad
+F_1 = \frac{2\,\text{Prec.}\cdot\text{Sens.}}{\text{Prec.}+\text{Sens.}}, \quad
+J = \text{Sensitivity} + \text{Specificity} - 1 .
+\end{gather*}
+\begin{itemize}
+\item \textbf{AUROC} (key performance statistic for Tracks 1, 3 and 4): the probability that a randomly selected preterm woman has a greater score than a randomly selected term woman. As it is independent of the decision threshold, this allows comparison with previously published work. 95\% confidence intervals are calculated either by DeLong’s method [31] or via 2000 bootstrapped samples.
+\item \textbf{AUPRC:} the area under the precision-recall curve. Particularly relevant for imbalanced
+\end{itemize}
+\begin{gather*}
+r = \frac{\sum_i (y_i-\bar y)(\hat y_i-\bar{\hat y})}{\sqrt{\sum_i (y_i-\bar y)^2}\sqrt{\sum_i(\hat y_i-\bar{\hat y})^2}},\\[4pt]
+\text{RMSE} = \sqrt{\frac{1}{n}\sum_i (y_i-\hat y_i)^2}, \qquad
+\text{MAE} = \frac{1}{n}\sum_i |y_i-\hat y_i| .
+\end{gather*}
+Pearsons correlation is key as this was recorded by Espinosa et al.
+
+\SubHead{Statistical analysis.}
+A superiority over the control can be shown using a paired bootstrap confidence interval. Label permutation (reassigning labels then re-running all analysis) is used to show that a model outperforms random guessing. The p-values associated with differential abundance are corrected for multiple testing using the Benjamini-Hochberg false discovery rate [33].
+
+\SubHead{Software performance indicators.}
+For the desktop software, we analysed accuracy of SHAP, (additivity error and deviation from the reference shap package), time to analyse and describe a female, proportion of automatic tests passed, tolerance to poor data (without crashing) and software size.
+
+\Sec{5.3}{Working of the project}
+\SubSec{5.3.1}{Procedural Workflow}
+Figure 15 shows the overall project process from data through to a risk score displayed on a users screen. There is both an experiment cycle which occurs for each of the 24 experiments and a distribution process which is undertaken once for the chosen model.
+
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_15}\end{adjustbox}
+\caption{Procedural workflow of the project}\label{fig:15}
+\end{figure}
+\begin{enumerate}
+\item \textbf{Data acquisition and validation.} Data sets are obtained from publically available databases and imported into pandas. The omic and clinical data sets are merged together using the sample identifier. Columns which become available only post-delivery are then excluded. Data is then cleaned according to the methods outlined in Section 5.2.1. The result is a single validated omic matrix and a single vector of labels for each task.
+\item \textbf{Define and validate.} Each experiment involves just one modification to either the pre-processing, feature selection, learning method or combination method. Outer validation partitions are produced using a defined random seed and following the methodology of the original study. Jehan uses leave-one-out; Espinosa uses 3×5-fold; and Detroit uses 10×10 stratified 50/50. As the partitions are static, both the standard method and the modified method are validated on identical cohorts of women.
+\item \textbf{Internal validation learning.} Within each outer partition, the training set of women is further divided into 5 internal cross-validation subsets. Feature selection, normalisation, learning, normalisation adjustment statistics, stacking or ensemble weighting and classification cut-off are all learnt from these training women. No information about the outer validation set is used. This is a key principle of this project. With tens of thousands of features and less than 250 women, if features are selected using the full data set then All model predictions can be stored for subsequent testing.
+\end{enumerate}
+\textbf{Step5: Compare and decide.} The new variant is compared to control using measures described in Section 5.2.2. A paired bootstrap is carried out on the difference and where appropriate a label permutation test is also performed. If a variant outperforms control on key measures and does not underperform on leave-one-site-out, it is approved. Otherwise a failure is recorded (Table 18) and the next hypothesis is investigated.
+
+\textbf{Step 6: Explain.} The approved model is analysed using SHAP. Global and individual importance measures are produced (average absolute SHAP values and those specific to each woman respectively). Key proteins are verified against biological knowledge (Section 5.6).
+
+\textbf{Step 7: Deliver.} The Detroit model was selected as it requires just 50 proteins to be measured from a woman’s blood – this is the most clinically applicable of the 3 tracks. 91 of 101 women are refitted and 10 (5 sPTD and 5 term) are reserved to ensure that the exemplar women analysed have not previously been included in model training. export\_model.py then outputs the forests, standardisation information, decision limit (-0.173) and protein details into one file; data structures used are basic arrays and lists meaning that the file is compatible with any machine. Desktop core precisely replicates the scoring process (confirmed against analysis code). The application is then trialled and bundled.
+
+\textbf{Application user journey.} A user selects New assessment. They input or import 50 protein levels (or select an exemplar woman). They then press Assess risk. Core checks and standardises the data. Any absent proteins are imputed with the cohort median and highlighted. Risk score is then calculated. TreeSHAP is used to analyse the model. On screen there is a coloured band showing whether a woman is at high or low risk, a dial indicating the decision limit, and a graph displaying the proteins that most influenced risk score in either a positive or negative direction. Outputs are automatically uploaded to local history database. Reports can also be generated and outputted in PDF format. Batch screening allows bulk assessment. Users import a CSV file. All rows are scored and outputs generated.
+
+\SubSec{5.3.2}{Algorithmic Approaches Used}
+Below are the 5 key algorithms used in this project, presented in pseudo-code and then explained.
+
+\textbf{Algorithm 1 explanation.} This is fundamental to all classification work. Lines 6 and 9 are especially important. Various learning algorithms generate scores that are on different scales. For example, Random Forests produce mainly values around 0.5 whereas Extra Trees and logistic regression yield more dispersed values. Consequently, simple averaging will be heavily influenced by the algorithm with the most dispersed scores. To enable even weighting, each algorithm’s scores are normalised using its own mean (\(a_m\)) and standard deviation (\(b_m\)) of out-of-fold training scores. In Track 1, average omics scores are merged, with weights given in proportion to published omic AUROC figures minus 0.5. As \(\tau\) is determined based solely on training scores, genuine accuracy, sensitivity and specificity figures can be reported.
+
+\begin{algorithm}[!htbp]
+\caption{Nested cross-validation with a scale-corrected ensemble}\label{alg:nested}
+\begin{algorithmic}[1]
+\Require data $X$ ($n \times p$), labels $y$, outer splits $\mathcal{S}$, learners $L_1..L_M$
+\ForAll{outer split $(\text{train}, \text{test}) \in \mathcal{S}$}
+  \State $\mu, \sigma \gets$ mean, std of $X_{\text{train}}$; $Z \gets (X-\mu)/\sigma$
+  \ForAll{learner $L_m$}
+     \State $F_m \gets$ top-$k$ features of $Z_{\text{train}}$ by univariate test
+     \State $o_m \gets$ inner 5-fold out-of-fold scores of $L_m$ on train
+     \State $a_m, b_m \gets \text{mean}(o_m), \text{std}(o_m)$ \Comment{scale statistics}
+     \State fit $L_m$ on all training women
+  \EndFor
+  \State $s_{\text{oof}} \gets \frac{1}{M}\sum_m (o_m - a_m)/b_m$; $\tau \gets \arg\max_t J(t)$ on $s_{\text{oof}}$
+  \State $s_{\text{test}} \gets \frac{1}{M}\sum_m (L_m(Z_{\text{test}}) - a_m)/b_m$
+  \State predict preterm if $s_{\text{test}} > \tau$; store $s_{\text{test}}$
+\EndFor
+\State \Return AUROC, accuracy, sensitivity, specificity of stored scores (with CI)
+\end{algorithmic}
+\end{algorithm}
+\begin{algorithm}[!htbp]
+\caption{Stable top-50 protein selection and the deployed RF + ET model}\label{alg:top50}
+\begin{algorithmic}[1]
+\Require training proteins $Z$ (z-scored), labels $y$
+\State $RF_{1000} \gets$ Random Forest, 1000 trees, fit on $(Z, y)$
+\State $ET_{1000} \gets$ Extra Trees, 1000 trees, fit on $(Z, y)$
+\State $\text{imp}_j \gets \text{imp}^{RF}_j/\sum \text{imp}^{RF} + \text{imp}^{ET}_j/\sum \text{imp}^{ET}$ for each protein $j$
+\State $P \gets$ the 50 proteins with the largest $\text{imp}_j$
+\State fit $RF$ (500 trees) and $ET$ (500 trees) on $Z_{:,P}$
+\State $o_{RF} \gets$ out-of-bag probabilities; $o_{ET} \gets$ inner 5-fold probabilities
+\State store $(a_{RF}, b_{RF}), (a_{ET}, b_{ET})$ from $o_{RF}, o_{ET}$
+\State $\tau \gets$ Youden threshold of $\frac12[(o_{RF}-a_{RF})/b_{RF} + (o_{ET}-a_{ET})/b_{ET}]$
+\Function{RiskScore}{$z$}
+  \State \Return $\frac12[(p_{RF}(z)-a_{RF})/b_{RF} + (p_{ET}(z)-a_{ET})/b_{ET}]$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+\SubHead{Algorithm 2}
+Up to 50 proteins could be included in the DREAM challenge. A single 100-tree Random Forest was used by the winning team to select these. However, this method is unstable – a slight change in the data can lead to a different ordering. By adding together the normalised importance scores from two big, dissimilar forests (a bootstrapped Random Forest and some randomly split Extra Trees), greater stability is achieved. Again, the two final forests are weighted in the same way as in Algorithm 1. This produces an approximate zero-centred risk score. This is then compared with \(\tau = -0.173\). Furthermore, the mean of the two forest predicted probabilities is also shown by the application. This is termed a cohort relative probability as the training cohort had a 63\% sPTD rate.
+
+\SubHead{Explanation of Algorithm3}
+Estimated time to delivery is approximately equal to ‘due date minus current gestational age’. Omics are highly accurate at predicting gestational age (r=0.85), far more so than for time to delivery. In addition to the time-to-delivery prediction learners therefore also train ‘clock’ learners for gestational age. These are then inverted and passed to the stacker. Although gestational age is used as a training variable, for prediction only the omics are required. As the stacker is non-negative, it can disregard irrelevant inputs and is thus robust to overfitting
+
+\begin{algorithm}[!htbp]
+\caption{Gestational clock stacking for time to delivery}\label{alg:clock}
+\begin{algorithmic}[1]
+\Require omics blocks $X^{(1..3)}$, time to delivery $t$, gestational age at sampling $g$ (training only)
+\ForAll{outer split (train, test)}
+  \ForAll{omic block $b$ and learner $L \in$ \{Ridge, ElasticNet, SVR, RF, XGBoost\}}
+     \State $u_{b,L} \gets$ inner out-of-fold predictions of $t$
+     \State $c_{b,L} \gets -1 \times$ inner out-of-fold predictions of $g$ \Comment{clock}
+  \EndFor
+  \State $u_{\text{GRU}} \gets$ inner OOF predictions of a multi-task GRU on proteome tokens
+  \State $w \gets$ non-negative least squares of $t_{\text{train}}$ on $[u, c, u_{\text{GRU}}]$
+  \State refit all learners on train; $\hat t_{\text{test}} \gets w^\top[u,c,u_{\text{GRU}}]_{\text{test}}$
+\EndFor
+\State \Return $r$, RMSE, MAE between $\hat t$ and $t$
+\end{algorithmic}
+\end{algorithm}
+\begin{algorithm}[!htbp]
+\caption{Exact TreeSHAP for the RF + ET ensemble (path-dependent)}\label{alg:shap}
+\begin{algorithmic}[1]
+\Require tree ensemble $\{T_k\}$ with weights $\{c_k\}$, input $z$
+\State $\phi \gets \mathbf{0}_{50}$
+\ForAll{tree $T_k$}
+  \State \Call{Recurse}{root, path $= \varnothing$, $p_z = 1, p_o = 1$, feature $= -1$}
+  \Statex \hspace{\algorithmicindent}\textbf{Recurse}: extend path with $(\text{feature}, p_z, p_o)$ using permutation weights
+  \Statex \hspace{\algorithmicindent}\textbf{if} leaf: for each feature $i$ on path, $\phi_i \mathrel{+}= c_k\,\text{w}_{\text{unwound}}(i)\,(p_o^{(i)}-p_z^{(i)})\,v_{\text{leaf}}$
+  \Statex \hspace{\algorithmicindent}\textbf{else}: hot child $=$ side taken by $z$; cold child $=$ other side;
+  \Statex \hspace{\algorithmicindent}\phantom{\textbf{else}: }recurse into both with $p_z = $ cover fraction, $p_o = 1$ (hot) or $0$ (cold)
+\EndFor
+\State $\text{base} \gets \sum_k c_k\,\mathbb{E}[T_k]$
+\State \Return $\phi$, base \Comment{base $+\sum_i \phi_i =$ risk score}
+\end{algorithmic}
+\end{algorithm}
+\textbf{Algorithm 4.} SHAP [24] provides an attribution of how much each protein contributes towards the difference between a woman’s and population’s scores. Lundberg et al. [25] proved that for a tree structure, exact Shapley values can be efficiently determined by traversing each route from a tree’s root to its leaves and recording the proportion of all possible feature sub-sets which will take that particular route. We coded this method in approximately 150 lines of NumPy code (ptb/tree\_shap.py). As the risk score is a weighted sum of the two forests’ probability predictions (Algorithm 2) it is the weights \(c_k\) that incorporate the normalisation factor. Therefore the SHAP values provide a direct interpretation of the risk score. Our code agrees with the reference shap library to within \(10^{-16}\) and requires around 0.1s to analyse each woman. Consequently, the packaged software does not need the extensive shap/numba libraries.
+
+\textbf{Algorithm 5.} As omics data are not sequential, features are encoded as ‘token’, comprising both their value and an embedding representing their type. The GRU analyses these tokens according to their significance and the resultant consolidated hidden layer is used for classification. An alternative model, LSTM [27], and for Detroit a time series GRU for the two blood samples, were also tested. Although deep learning was initially scheduled for this project, these models were included to enable a genuine comparison. As demonstrated in Section 5.5, however, none performed better than the tree ensembles when analysing cohorts of 81-231 women.
+
+\begin{algorithm}[!htbp]
+\caption{GRU over feature tokens (deep-learning baseline)}\label{alg:gru}
+\begin{algorithmic}[1]
+\Require z-scored features of the top-$k$ screened proteins $z_1..z_k$ (ordered by importance)
+\ForAll{feature $j = 1..k$}
+  \State token $e_j \gets W_{\text{id}}[j] + z_j \cdot w_{\text{val}}$ \Comment{identity embedding + scaled value}
+\EndFor
+\State $h_1..h_k \gets \text{GRU}(e_1..e_k)$ (hidden size 32, dropout 0.3)
+\State $\hat y \gets \sigma(w^\top \text{meanpool}(h) + b)$
+\State train with Adam, weight decay, early stopping on an inner validation split; average 5 seeds
+\end{algorithmic}
+\end{algorithm}
+\SubSec{5.3.3}{Project Deployment}
+The software components and their interfaces are shown in the component diagram (Figure 5, Section 4.1). Figure 16 shows how these components are deployed.
+
+\begin{figure}[!htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}\includegraphics{fig_tikz_16}\end{adjustbox}
+\caption{Deployment diagram}\label{fig:16}
+\end{figure}
+\SubHead{Initialisation and self-test}
+main.py will locate the resource directory (which varies in a packaged app), import a model, open or generate history.db in the user’s application data folder and display the main window. main.py selftest will import a model, rate the 10 sample women, confirm SHAP additivity and then exit with status 0 if it is successful. build\_app.sh performs this self test on the packaged app after each build.
+
+\SubHead{From source}
+Team members can also choose to run the app from source. This involves setting up a virtual environment, using pip to install requirements from requirements.txt and then executing python main.py. Full details can be found in the README.
+
+\SubSec{5.3.4}{System Screenshots}
+Figures 17–23 show the main screens of the running application. The screenshots were taken automatically by the smoke test (Section 5.4) on the real model.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{ui_0_start}
+\caption{Start screen: New assessment with an empty protein table}\label{fig:17}
+\end{figure}
+A sPTD patient has had their risk analysed following data entry (figure 18). An increased risk is shown on the banner. The scale demonstrates how the risk score compares with cut-off and the SHAP graph displays which proteins have increased (shown in red) and decreased (shown in blue) the patient’s risk score. Reveal outcome identifies that this patient experienced pre-term labour.
+
+Following a data alteration the amended cell is emphasised. Until ‘Assess risk’ is clicked, a warning is displayed that the analysis is no longer current. Data points that fall outside of the normal range appear in an amber colour.
+
+Figure 20 demonstrates mass analysis. Information including the risk category, score, probability, number of imputed missing data items and key influencers is given for each patient. Patient data can be saved within a history, exported as a CSV file and accessed via the assessment screen.
+
+Figure 21 presents the patient history within a SQLite database. Patient entries can be found using either patient ID or notes, re-accessed, exported and removed.
+
+Figure 22 describes the About section which displays information regarding the models’ verified functionality, training data set, application constraints and worldwide significance graph
+
+Figure 23 illustrates a PDF report generated by Export PDF report. Included within this document are patient details. the result, the SHAP chart, the full protein table and the research-use disclaimer.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{ui_1_assess_demo_sptd}
+\caption{Result for a held-out demonstration woman who delivered spontaneously preterm}\label{fig:18}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{ui_2_assess_edited}
+\caption{Editing a value marks the result as out of date}\label{fig:19}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{ui_3_batch}
+\caption{Batch screening of a CSV file with 10 women}\label{fig:20}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{ui_4_history}
+\caption{Patient history with search}\label{fig:21}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{ui_5_about}
+\caption{About the model screen}\label{fig:22}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{ui_pdf_report}
+\caption{First page of a generated PDF report}\label{fig:23}
+\end{figure}
+\Sec{5.4}{Testing Process}
+\SubSec{5.4.1}{Test Plan}
+The methodology also includes testing. For the modelling section, these are used to reduce the key problems encountered in low sample size omics research which are; data leakage, over-fitting and random outcomes. The testing in the application then ensures that all features operate and that the figures displayed correspond to those produced by the model. In addition, it verifies that incorrect data will not result in programme failure. Table 15 outlines this further.
+
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*7661/36280\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*15321/36280\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*13298/36280\relax}|}
+\caption{Test plan}\label{tab:15}\\
+\hline
+\textbf{Level} & \textbf{What is tested} & \textbf{How / when} \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{Level} & \textbf{What is tested} & \textbf{How / when} \\
+\hline
+\endhead
+\endlastfoot
+Model validation & Leakage, overfitting, chance performance, stability across sites & Nested CV; permutation tests; leave-one-site-out; re-run of the published method on the same splits; every experiment \\ \hline
+Unit & Core functions: \texttt{prepare}, \texttt{score}, \texttt{explain}, CSV column matching, history store & Self-test and smoke test; after every code change \\ \hline
+Integration & Core + screens + database + PDF/CSV export & Automated smoke test driving the real Qt window (20 checks) \\ \hline
+System & Packaged application (Linux build) and source install on Windows and macOS & \texttt{--selftest} after build; manual run of the demo script \\ \hline
+Acceptance & Realistic and faulty input files & Seven test CSV files with expected results; team members as testers \\ \hline
+\end{longtable}}
+\SubSec{5.4.2}{Features to be tested}
+\begin{enumerate}
+\item Data entry, example data import, standard profiles and single line CSV import.
+\item Accuracy – scores and classifications agree with computerised analysis. SHAP values sum to score.
+\item Data checks – text data, protein absences, invalid data values and gestation outside 27-33 weeks. Files also lacked model and gene symbols headings.
+\item Screening – import, score, ‘save all’, select line, and export.
+\item Patient information – auto-save, display, search, re-open and CSV export. Plus delete.
+\item Reporting – PDF report including graph and tables.
+\item Application – the application can be launched and self-tested without needing Python to be installed separately.
+\end{enumerate}
+\SubSec{5.4.3}{Test Strategy}
+Initially we tested the predicting functionality in isolation. This was compared with analysis outputs (identical 10 example females and scores to computer accuracy). Then screens were introduced sequentially and smoke tested. This causes the actual application window to run in 'offscreen’ modesoitalsorunsonaserverwithnodisplay. The packaged application was then created and self tested. The source version was also tested on our Windows and Mac laptop computers. All issues were converted into tests to avoid reoccurrence (regression testing). The smoke test is performed following alterations.
+
+\SubSec{5.4.4}{Test Techniques}
+\textbf{Black box testing} – test data with defined anticipated outcomes (Table 16 and T21-T27) Equivalence partitioning and boundary analysis – valid, absent, text and invalid data. Plus gestation marginally within, and outside of 27-33 weeks.
+
+\begin{itemize}
+\item \textbf{White-box / property testing:} SHAP additivity (base + sum of contributions = score); TreeSHAP compared with the reference library; monotonic behaviour (typical term profile low risk, typical sPTD profile high risk).
+\item \textbf{Automated GUI testing:} the smoke test clicks buttons and reads widgets through Qt, and saves screenshots for visual checks.
+\item \textbf{Statistical validation (models):} permutation tests, bootstrap confidence intervals, leave-one-site-out.
+\end{itemize}
+\SubSec{5.4.5}{Test Cases}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*2096/35701\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*13298/35701\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*16983/35701\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*3324/35701\relax}|}
+\caption{Test cases}\label{tab:16}\\
+\hline
+\textbf{ID} & \textbf{Test case} & \textbf{Expected result} & \textbf{Result} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{ID} & \textbf{Test case} & \textbf{Expected result} & \textbf{Result} \\
+\hline
+\endhead
+\endlastfoot
+T1 & Assess all 10 held-out demo women & 10 results saved to history & Pass \\ \hline
+T2 & Reveal outcome after assessment & True outcome shown & Pass \\ \hline
+T3 & SHAP additivity & base + \(\sum\) contributions = risk score (error \(< 10^{-9}\)) & Pass \\ \hline
+T4 & Typical term and typical sPTD profiles & term \(\rightarrow\) lower risk; sPTD \(\rightarrow\) higher risk & Pass \\ \hline
+T5 & Edit a value after assessing & ``Result out of date'' notice shown & Pass \\ \hline
+T6 & Enter text in a protein cell & Assessment blocked, nothing saved & Pass \\ \hline
+T7 & Gestational age outside 27--33 weeks & Warning shown & Pass \\ \hline
+T8 & Export PDF report & PDF written (\(>\) 20 KB) & Pass \\ \hline
+T9 & Import one row from a multi-row CSV & Chosen row loaded & Pass \\ \hline
+T10 & Import CSV with a missing protein & Filled with cohort median, flagged & Pass \\ \hline
+T11 & Batch-score 10 women & 10 rows with top drivers & Pass \\ \hline
+T12 & Batch \emph{Save all} & 10 records added & Pass \\ \hline
+T13 & Batch import of a file with no model proteins & Error message, no crash, table unchanged & Pass \\ \hline
+T14 & Export batch results & CSV with 10 rows & Pass \\ \hline
+T15 & Open a batch row in assessment & Assessment screen with result & Pass \\ \hline
+T16 & History lists records & Row count = database count & Pass \\ \hline
+T17 & History search & Filtered subset shown & Pass \\ \hline
+T18 & Open record from history & Assessment screen with that woman & Pass \\ \hline
+T19 & Export history CSV & All records exported & Pass \\ \hline
+T20 & Delete a record & Count decreases by one & Pass \\ \hline
+T21 & File 1: 10 real held-out women & 5 higher, 5 lower; matches true outcome & Pass (10/10) \\ \hline
+T22 & File 2: 12 synthetic women from term-like to preterm-like & Probability rises with profile, 7 higher / 5 lower & Pass \\ \hline
+T23 & File 3: gene-symbol column names & Columns matched; same results as file 2 & Pass \\ \hline
+T24 & File 4: 5 missing proteins, text in one cell, extra columns & Warning; all 5 rows scored; ``Missing filled'' 5 or 6 & Pass \\ \hline
+T25 & File 5: no protein columns & ``None of the 50 protein columns were found'' & Pass \\ \hline
+T26 & File 6: single patient (SYN-07, 30.1 weeks) & Higher risk, about 97\% & Pass \\ \hline
+T27 & File 7: out-of-range values & 4 amber cells; lower risk, about 39\% & Pass \\ \hline
+T28 & Packaged app \texttt{--selftest} & Exit code 0 & Pass \\ \hline
+T29 & TreeSHAP vs \texttt{shap} library & Max difference \(\approx 10^{-16}\) & Pass \\ \hline
+T30 & Label-permutation test (Track 1) & Real AUROC far above shuffled AUROC & Pass (\(p = 0.0099\)) \\ \hline
+\end{longtable}}
+\SubSec{5.4.6}{Test Results}
+All 30 tests were successful. Of the 20 tests in the auto smoke check (T1-T20) all were successful. All 7 test files produced the anticipated outputs (T21-T27). The packaged software successfully self-tested on Linux (T28). The software was also tested from source code on Windows and Mac laptops. All 10 reserve show women were accurately categorised. With 10 women, this is partly coincidental as the cross-validated accuracy of the model is 0.71 meaning that on average around 3 in 10 women are incorrectly categorised. TreeSHAP replicated the reference implementation to a precision of around \(10^{-16}\). It took approximately 0.1 seconds per woman. Issues identified in testing were: a results window which was not wide enough, a grey ‘stripe’ in the background, an image appearing above its associated heading within the generated PDF and a packaging issue arising from an unused library interface. In each instance, the issue was rectified and re-testing using the smoke check confirmed the solution.
+
+\Sec{5.5}{Results and Discussions}
+Here the findings for each track are detailed. These are then contrasted with the current state-of-the-art. Following this, deep learning, explainability and the complete experimental record are analysed. Table 17 summarises key findings.
+
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*8311/34617\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*5637/34617\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*5998/34617\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*5998/34617\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*8672/34617\relax}|}
+\caption{Comparison with the published state of the art (same data, same protocol)}\label{tab:17}\\
+\hline
+\textbf{Track / task} & \textbf{Metric} & \textbf{Published} & \textbf{Ours (final)} & \textbf{95\% CI / note} \\
+\hline
+\endfirsthead
+\multicolumn{5}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{Track / task} & \textbf{Metric} & \textbf{Published} & \textbf{Ours (final)} & \textbf{95\% CI / note} \\
+\hline
+\endhead
+\endlastfoot
+Jehan: PTB vs term (3 omics) & AUROC & 0.83 [8] & \B{0.864} & 0.78--0.93 \\ \hline
+Espinosa: weeks to delivery & Pearson \(r\) & 0.65 [9] & \B{0.686} & 0.62--0.75 \\ \hline
+Espinosa: weeks to delivery & RMSE / MAE (weeks) & 3.7 / 3.0 & \B{3.42 / 2.74} & -- \\ \hline
+Espinosa: GA at sampling & \(r\) / RMSE / MAE & 0.84 / 1.9 / 1.4 & \B{0.85 / 1.70 / 1.13} & -- \\ \hline
+Detroit: sPTD at 27--33 wk & AUROC & 0.76 [10] & \B{0.784} & 0.74--0.82; re-run of published method 0.766 \\ \hline
+Detroit: PTB at 17--23 wk & AUROC & 0.62 & \B{0.632} & re-run 0.605 \\ \hline
+Detroit: sPTB & AUROC & -- & \B{0.794} & re-run 0.780 \\ \hline
+Pooled 302 women & AUROC & -- (new) & 0.648 & 0.584--0.706 \\ \hline
+\end{longtable}}
+\textbf{Track 1 – multi-omic classifier (Jehan).} Figure 24 provides the AUROC values for the individual omics and for the combined model. Best performing is the proteome (0.824), then cfRNA (0.732) and urine metabolome (0.689). Combining models increases the AUROC to 0.864 (CI 0.78-0.93), surpassing previously published value of 0.83. Model performance at the training established decision point is as follows; accuracy 0.778, sensitivity 0.718, specificity 0.833, and F1 0.757. Compared to the initial ensemble, this is an improvement of +0.020 (CI+0.004 to +0.039). This is the sole significant improvement seen throughout this project. Label permutation demonstrated that the actual AUROC (0.806) was significantly improved compared to the average for random labelling (0.505) (p= 0.0099). Therefore the result is not due to chance. Leave-one-site-out analysis reduces the AUROC to 0.70 (per site range 0.56-0.82). This demonstrates that variation between sites continues to be an issue.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{fig_res_jehan}
+\caption{Track 1 (Jehan): AUROC by omic layer, ours versus published}\label{fig:24}
+\end{figure}
+Figure 25 contrasts the confusion matrices of the original and final ensembles, again based on leave-one-out prediction results. The final model reduces false alarms by 1 (8 to 7) but increases false negatives by 1 (10 to 11). Although performance is improved at the specific decision point, the increased AUROC indicates that overall the final model is better at ordering predictions.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{fig_confusion_jehan}
+\caption{Track 1: leave-one-out confusion matrices of the first and final integrated models}\label{fig:25}
+\end{figure}
+\textbf{Track 2: time to delivery (Espinosa).} As shown in figure 26, our final stacked model has high predictive ability (r=0.686, 95\%CI 0.62-0.75), with RMSE and MAE of 3.42 and 2.27 weeks respectively. This outperforms published results in all 5 centres (e.g. Karachi r=0.87 vs 0.83 and Sylhet r=0.71 vs 0.64). As found previously, the proteome (alone, r=0.686) has best performance, then the metabolome (r=0.630), and finally the lipidome (r=0.416). Also, for gestational age at sample collection the omics predict well (r=0.85) with RMSE and MAE of 1.70 and 1.13 weeks (published results: r=0.84, RMSE 1.9, MAE 1.4). Thus the gestational age algorithm (algorithm 3) provides a slight improvement (r=0.687, MAE 2.73).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_res_espinosa}
+\caption{Track 2 (Espinosa): correlation by omic layer and by site}\label{fig:26}
+\end{figure}
+\textbf{Track 3: spontaneous preterm delivery from 50 proteins (Detroit).} Our RF+ET ensemble (with consistent top 50) has an AUROC of 0.784 (95\%CI 0.74-0.82) across 100 DREAM partitions. Published results were 0.76 and 0.766; we reproduced these results using the published approach on the same partitions. Model accuracy was 0.706, and sensitivity and specificity 0.721 and 0.682. AUPRC was 0.836. Performance on the more challenging period from 17-23 weeks gestation was 0.632 (published 0.62; re-produced result 0.605). All individual learners under performed compared to the ensemble (despite all using the same set of 50 proteins); XGBoost (0.740), logistic regression (0.734), SVM (0.730) and GRU (0.748). Differential protein abundance analysis identified 127 proteins with FDR<0.1, more than the 90 described in the paper.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_res_detroit}
+\caption{Track 3 (Detroit): AUROC by task and by learner}\label{fig:27}
+\end{figure}
+\textbf{Track 4: pooled cohort.} Combining data from Jehan and Espinosa (total n=302 women, 964 common proteins) increases sample size but produces a less good model than either individual study (figure 28). An un-scaled Random Forest has AUROC 0.605. Scaling protein data per study and centre improves performance to 0.641. Finally, our full out-of-fold ensemble model achieves 0.648 (95\%CI 0.584-0.706) with accuracy 0.63, sensitivity 0.72 and specificity 0.55. Leave-one-site-out performance is 0.614. Leaving out each study in turn produced performance of 0.63 and 0.66. Since the two studies utilised differing technologies and cohorts, there is greater batch effect than true biological effect. Additional data is not beneficial if not collected consistently.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_res_pooled}
+\caption{Track 4 (pooled 302 women): effect of batch correction and generalisation}\label{fig:28}
+\end{figure}
+\textbf{Deep learning versus tree ensembles.} Figure 29 depicts a comparison between deep learning and tree ensembles. Alone, deep learning models perform less well. For example, Jehan proteins were predicted by GRU with an AUROC of 0.775, compared to tree ensembles’ 0.824. Similarly, Detroit data was predicted with a GRU AUROC of 0.748 compared to 0.784 for tree ensembles. Espinosa proteins were predicted with a lower AUROC using a GRU (0.629) than trees (0.686). Also, Jehan data was predicted with an AUROC ranging from 0.58-0.69 using an LSTM. Furthermore, incorporating a GRU into final ensembles had no positive impact (Jehan AUROC 0.859 vs 0.864; Detroit 0.780 vs 0.784). Longitudinal GRU prediction for the two Detroit draws was limited to around 0.66. Given the large number of features (hundreds) and moderate number of women (81-231), deep neural networks suffer from over-parameterisation. Tree ensembles with good feature selection are preferable. This is also echoed in other deep learning benchmarking work for small tabular data.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_dl_vs_trees}
+\caption{Deep-learning models versus tree ensembles across tracks}\label{fig:29}
+\end{figure}
+\textbf{Explainability.} Figure 30 displays key proteins for the currently implemented model. Increased risk is associated with PDE11A, platelet integrins (ITGA2B/ITGB3), and GPT. Conversely, TNFRSF19, AGER (advanced glycation end-product receptor) and CDON are associated with reduced risk. Many of these proteins are associated with biological pathways recognised as being implicated in spontaneous preterm birth including inflammation and the complement pathway (C3, FCER2), platelet function and clotting (ITGA2B/ITGB3), and remodelling (ADAM9, TGFB2) [4,10]. Figure 31 describes a validation case who gave birth preterm. Her model score of +1.01 is considerably above the cut-off value of -0.17. Most influence comes from PDE11A, TNFRSF19, C3 and ITGA2B/ITGB3. There is some opposing influence from RPS27A and FCER2. This is the same graph that is presented to users by our application.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{fig_shap_global}
+\caption{Global importance of the deployed model (mean absolute SHAP value)}\label{fig:30}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{fig_shap_patient}
+\caption{SHAP explanation for one held-out woman (demo\_16688)}\label{fig:31}
+\end{figure}
+\textbf{Experiment log.} Table 18 lists all 24 experiments, including those that failed. Negative results are kept because they explain the final design and save effort for others.
+
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*1879/35123\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*3686/35123\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*12936/35123\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*10985/35123\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-60.0pt-2.4pt-0pt\relax)*5637/35123\relax}|}
+\caption{Experiment log (accepted, rejected and diagnostic experiments)}\label{tab:18}\\
+\hline
+\textbf{No.} & \textbf{Track} & \textbf{Experiment (change tested)} & \textbf{Result} & \textbf{Decision} \\
+\hline
+\endfirsthead
+\multicolumn{5}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{No.} & \textbf{Track} & \textbf{Experiment (change tested)} & \textbf{Result} & \textbf{Decision} \\
+\hline
+\endhead
+\endlastfoot
+1 & Jehan & Re-implementation of the paper's method on our splits (control) & AUROC 0.657 & Control \\ \hline
+2 & Jehan & v1 ensemble with per-site z-scoring & 0.665 (proteins 0.745 \(\rightarrow\) 0.682) & Rejected \\ \hline
+3 & Jehan & LSTM on feature tokens & alone 0.58--0.69; integrated 0.82 & Rejected \\ \hline
+4 & Jehan & First scale-corrected multi-learner ensemble & 0.844 (prot 0.807, RNA 0.725, metab 0.671) & Improved \\ \hline
+5 & Jehan & Final ensemble (tuned learners, prior weights) & \B{0.864} (0.78--0.93); gain +0.020 & \B{Accepted} \\ \hline
+6 & Jehan & Equal omic weights instead of prior weights & 0.828 & Sensitivity check \\ \hline
+7 & Jehan & GRU on proteins; GRU added to final model & alone 0.775; integrated 0.823; final + GRU 0.859 & Rejected \\ \hline
+8 & Jehan & Robustness: leave-one-site-out; label permutation & LOSO 0.70; perm. 0.806 vs 0.505, \(p\)=0.0099 & Passed \\ \hline
+9 & Espinosa & v1 stacked ensemble (5 learners \(\times\) 3 omics) & \(r\) 0.680, RMSE 3.44, MAE 2.75 & Improved \\ \hline
+10 & Espinosa & Final: + multi-task GRU, NNLS stacker & \B{\(r\) 0.686}, RMSE 3.42, MAE 2.74 & \B{Accepted} \\ \hline
+11 & Espinosa & Gestational clock layer & \(r\) 0.687, MAE 2.73 & Equivalent \\ \hline
+12 & Espinosa & Predict GA at sampling & \(r\) 0.85, RMSE 1.70, MAE 1.13 & Beats paper \\ \hline
+13 & Espinosa & Leakage analysis with true GA & GA alone 0.716; omics + GA 0.73; residual 0.24 & Diagnostic \\ \hline
+14 & Espinosa & Per-site evaluation & all 5 sites above paper & Passed \\ \hline
+15 & Espinosa & GRU on proteome alone & \(r\) 0.629 & Rejected \\ \hline
+16 & Detroit & Re-run of published (DREAM winner) method & 0.766 & Control \\ \hline
+17 & Detroit & First stable top-50 ensemble & 0.780 & Improved \\ \hline
+18 & Detroit & Final RF + ET, scale-corrected & \B{0.784} (0.74--0.82) & \B{Accepted, deployed} \\ \hline
+19 & Detroit & Single learners on the same 50 proteins & XGB 0.740, LR 0.734, SVM 0.730 & Rejected \\ \hline
+20 & Detroit & GRU alone; GRU added to final model & 0.748; 0.780 & Rejected \\ \hline
+21 & Detroit & Longitudinal GRU over both draws & about 0.66 & Rejected \\ \hline
+22 & Detroit & Other tasks: 17--23 wk; sPTB & 0.632 (re-run 0.605); 0.794 (re-run 0.780) & Beats re-run \\ \hline
+23 & Detroit & Differential abundance (FDR \(<\) 0.1) & 127 proteins (paper 90) & Diagnostic \\ \hline
+24 & Pooled & RF; + study/site z-score; OOF ensemble; LOSO & 0.605; 0.641; 0.648; LOSO 0.614 & Weak; limitation \\ \hline
+\end{longtable}}
+\Sec{5.6}{Inferences Drawn}
+\begin{enumerate}
+\item \textbf{Maternal blood carries a real but moderate signal for preterm birth.} There is genuine moderate maternal biomarker information available for predicting preterm birth. Multi-omics models had an AUROC between 0.78 and 0.86 and correlation coefficients of 0.69. Although the model is more accurate than chance at predicting preterm birth (permutation p = 0.0099), additional refinement of the model is still needed for clinical application.
+\item \textbf{Careful engineering beats model complexity.} Good design is more effective than high model complexity. Good model construction was achieved through suitable internal validation, variable selection and normalised ensembles. Greater model complexity was not a successful approach. Shallow models continually performed better than deep learning models.
+\item \textbf{The proteome is the most useful omic layer.} Proteomic data was the most informative of all omic data types and was also the most informative single omic within multi-omics. Hence, a 50 protein blood-based proteomic panel can successfully generate a predictive model. Further work should therefore concentrate on refinement of a proteomic panel.
+\item \textbf{Batch and site effects are the main barrier to generalisation.} Batch and centre differences are the primary generalisability challenge. Centre and batch differences continue to significantly affect generalisability. Using a leave-one-centre-out approach decreases the AUROC to approximately 0.70. In addition, merging two studies analysed on different analytical platforms only resulted in a AUROC of \textasciitilde{}0.65. Although intra-study normalisation was advantageous when analysing merged data, it was unhelpful for the Jehan study.
+\item \textbf{Much of the time-to-delivery signal is a gestational clock.} Much of the information about dates of delivery relates to a biological clock. As mentioned, omics data is extremely good at ascertaining gestational age and much of the predictive ability for dates of delivery stems from this. This is especially pertinent for those centres that do not have, or cannot rely upon, ultrasound scanning to determine gestational age – often the situation in low-resource environments.
+\item \textbf{Explanations are biologically plausible.} Model interpretation is scientifically valid. Key proteins emphasised by our model relate to biological mechanisms, such as inflammation, complement, platelets and extracellular matrix activation. These are acknowledged to be involved in spontaneous preterm birth and so further support exists that our model has not merely identified a coincidental relationship.
+\item \textbf{A research model can be made usable.} Our desktop software illustrates that even individuals without specialist knowledge can effectively engage with both model and model interpretation alongside good data handling, using only an ordinary computer. Model interpretation can be generated in 0.1 seconds and there is no need for an internet connection.
+\end{enumerate}
+\Sec{5.7}{Validation of Objectives}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-30pt\relax)*12647/34906\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-30pt\relax)*18284/34906\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-30pt\relax)*3975/34906\relax}|}
+\caption{Validation of objectives}\label{tab:19}\\
+\hline
+\textbf{No.} & \textbf{Objective (Section 1.7)} & \textbf{Evidence} & \textbf{Status} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{No.} & \textbf{Objective (Section 1.7)} & \textbf{Evidence} & \textbf{Status} \\
+\hline
+\endhead
+\endlastfoot
+1 & Acquire, clean and harmonise the datasets; understand bias & Four datasets cleaned (Section 5.2.1); leakage audit; batch effects measured with leave-one-site/study-out & Achieved \\ \hline
+2 & Reproduce the published benchmarks & Published methods re-run on identical splits: Jehan 0.657, Detroit 0.766 (0.605 at 17--23 wk); Espinosa protocol reproduced & Achieved \\ \hline
+3 & Match or improve the benchmarks with nested, leakage-free validation and clinical metrics & 0.864 vs 0.83; \(r\) 0.686 vs 0.65; 0.784 vs 0.76; CIs, accuracy, sensitivity, specificity, \(F_1\), AUPRC reported (Table~\ref{tab:17}) & Achieved \\ \hline
+4 & Explain predictions globally and per woman with SHAP & Global and per-patient SHAP (Figures~\ref{fig:30}, \ref{fig:31}); exact TreeSHAP in the app; biological interpretation & Achieved \\ \hline
+5 & Design, implement, test and package a desktop application & PTB Risk Assist (Chapter 4, Section 5.3); 30/30 test cases passed; packaged with PyInstaller & Achieved \\ \hline
+\end{longtable}}
+All 5 aims were achieved. However, despite our aspirations, there is room for improvement in the generalisability of our work between centres and studies. This is explored as a limitation and suggested area for future work in Chapter 6.
+

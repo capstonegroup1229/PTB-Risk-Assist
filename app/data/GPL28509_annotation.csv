@@ -1,0 +1,1130 @@
+SomaId,Target,TargetFullName,EntrezGeneSymbol,UniProt
+SL000318,C4b,Complement C4b,C4A C4B,P0C0L4 P0C0L5
+SL002662,Coagulation Factor XI,Coagulation Factor XI,F11,P03951
+SL003168,CTACK,C-C motif chemokine 27,CCL27,Q9Y4X3
+SL000403,Endostatin,Endostatin,COL18A1,P39060
+SL000591,TIMP-1,Metalloproteinase inhibitor 1,TIMP1,P01033
+SL000053,tPA,Tissue-type plasminogen activator,PLAT,P00750
+SL004332,EG-VEGF,Prokineticin-1,PROK1,P58294
+SL000592,TIMP-2,Metalloproteinase inhibitor 2,TIMP2,P16035
+SL000584,TGF-b1,Transforming growth factor beta-1,TGFB1,P01137
+SL003322,VEGF sR3,Vascular endothelial growth factor receptor 3,FLT4,P35916
+SL000319,C5,Complement C5,C5,P01031
+SL000276,Apo E,Apolipoprotein E,APOE,P02649
+SL003951,BDNF,Brain-derived neurotrophic factor,BDNF,P23560
+SL003060,bFGF-R,Fibroblast growth factor receptor 1,FGFR1,P11362
+SL000324,C8,Complement component C8,C8A C8B C8G,P07357 P07358 P07360
+SL000345,Cathepsin G,Cathepsin G,CTSG,P08311
+SL004016,"CXCL16, soluble",C-X-C motif chemokine 16,CXCL16,Q9H2A7
+SL004333,FGF-10,Fibroblast growth factor 10,FGF10,O15520
+SL004342,FGF-8B,Fibroblast growth factor 8 isoform B,FGF8,P55075
+SL004066,GIIE,Group IIE secretory phospholipase A2,PLA2G2E,Q9NZK7
+SL004182,GV,Calcium-dependent phospholipase A2,PLA2G5,P39877
+SL001716,IL-12,Interleukin-12,IL12A IL12B,P29459 P29460
+SL000133,MIP-3a,C-C motif chemokine 20,CCL20,P78556
+SL000573,SAP,Serum amyloid P-component,APCS,P02743
+SL004010,SCF sR,Mast/stem cell growth factor receptor Kit,KIT,P10721
+SL003043,TIMP-3,Metalloproteinase inhibitor 3,TIMP3,P35625
+SL004365,TWEAK,Tumor necrosis factor ligand superfamily member 12,TNFSF12,O43508
+SL004643,Angiopoietin-4,Angiopoietin-4,ANGPT4,Q9Y264
+SL000055,Cadherin E,Cadherin-1,CDH1,P12830
+SL004144,GFRa-3,GDNF family receptor alpha-3,GFRA3,O60609
+SL004142,Ephrin-B3,Ephrin-B3,EFNB3,Q15768
+SL004143,GFRa-2,GDNF family receptor alpha-2,GFRA2,O00451
+SL003193,6Ckine,C-C motif chemokine 21,CCL21,O00585
+SL000563,RANTES,C-C motif chemokine 5,CCL5,P13501
+SL003280,HMG-1,High mobility group protein B1,HMGB1,P09429
+SL002539,OPG,Tumor necrosis factor receptor superfamily member 11B,TNFRSF11B,O00300
+SL000300,b-Endorphin,Beta-endorphin,POMC,P01189
+SL003328,Factor I,Complement factor I,CFI,P05156
+SL000466,IGFBP-2,Insulin-like growth factor-binding protein 2,IGFBP2,P18065
+SL000045,IGFBP-3,Insulin-like growth factor-binding protein 3,IGFBP3,P17936
+SL000498,Leptin,Leptin,LEP,P41159
+SL000038,MCP-1,C-C motif chemokine 2,CCL2,P13500
+SL000527,MMP-9,Matrix metalloproteinase-9,MMP9,P14780
+SL001796,Myeloperoxidase,Myeloperoxidase,MPO,P05164
+SL000546,PRL,Prolactin,PRL,P01236
+SL006114,ROR1,Tyrosine-protein kinase transmembrane receptor ROR1,ROR1,Q01973
+SL000002,VEGF,Vascular endothelial growth factor A,VEGFA,P15692
+SL004126,4-1BB,Tumor necrosis factor receptor superfamily member 9,TNFRSF9,Q07011
+SL003735,4-1BB ligand,Tumor necrosis factor ligand superfamily member 9,TNFSF9,P41273
+SL001996,Angiopoietin-2,Angiopoietin-2,ANGPT2,O15123
+SL003738,B7,T-lymphocyte activation antigen CD80,CD80,P33681
+SL004180,CD30,Tumor necrosis factor receptor superfamily member 8,TNFRSF8,P28908
+SL004692,CLF-1/CLC Complex,Cytokine receptor-like factor 1:Cardiotrophin-like cytokine factor 1 Complex,CRLF1 CLCF1,O75462 Q9UBD9
+SL001777,Cystatin C,Cystatin-C,CST3,P01034
+SL004136,Dtk,Tyrosine-protein kinase receptor TYRO3,TYRO3,Q06418
+SL004759,eIF-5,Eukaryotic translation initiation factor 5,EIF5,P55010
+SL004140,Ephrin-A4,Ephrin-A4,EFNA4,P52798
+SL004141,Ephrin-A5,Ephrin-A5,EFNA5,P52803
+SL000009,ERBB2,Receptor tyrosine-protein kinase erbB-2,ERBB2,P04626
+SL002519,ERBB3,Receptor tyrosine-protein kinase erbB-3,ERBB3,P21860
+SL003803,ERBB4,Receptor tyrosine-protein kinase erbB-4,ERBB4,Q15303
+SL001890,GA733-1 protein,Tumor-associated calcium signal transducer 2,TACSTD2,P09758
+SL003872,"gp130, soluble",Interleukin-6 receptor subunit beta,IL6ST,P40189
+SL004751,HO-2,Heme oxygenase 2,HMOX2,P30519
+SL004697,HPV E7 Type 16,Protein E7_HPV16,Human-virus,P03129
+SL004698,HPV E7 Type18,Protein E7_HPV18,Human-virus,P06788
+SL017612,HSP 90a/b,Heat shock protein HSP 90-alpha/beta,HSP90AA1 HSP90AB1,P07900 P08238
+SL004588,IL-1 R AcP,Interleukin-1 Receptor accessory protein,IL1RAP,Q9NPH3
+SL004147,IL-10 Rb,Interleukin-10 receptor subunit beta,IL10RB,Q08334
+SL004148,IL-12 Rb1,Interleukin-12 receptor subunit beta-1,IL12RB1,P42701
+SL004149,IL-13 Ra1,Interleukin-13 receptor subunit alpha-1,IL13RA1,P78552
+SL003307,IL-2 sRg,Cytokine receptor common subunit gamma,IL2RG,P31785
+SL004646,Layilin,Layilin,LAYN,Q6UX15
+SL000509,Lymphotoxin b R,Tumor necrosis factor receptor superfamily member 3,LTBR,P36941
+SL004579,Macrophage mannose receptor,Macrophage mannose receptor 1,MRC1,P22897
+SL004153,M-CSF R,Macrophage colony-stimulating factor 1 receptor,CSF1R,P07333
+SL004637,MSP R,Macrophage-stimulating protein receptor,MST1R,Q04912
+SL004760,PAFAH beta subunit,Platelet-activating factor acetylhydrolase IB subunit beta,PAFAH1B2,P68402
+SL004183,P-Cadherin,Cadherin-3,CDH3,P22223
+SL000551,PKC-A,Protein kinase C alpha type,PRKCA,P17252
+SL000557,PKC-Z,Protein kinase C zeta type,PRKCZ,Q05513
+SL003648,Rab GDP dissociation inhibitor beta,Rab GDP dissociation inhibitor beta,GDI2,P50395
+SL003178,sICAM-3,Intercellular adhesion molecule 3,ICAM3,P32942
+SL002506,suPAR,Urokinase plasminogen activator surface receptor,PLAUR,Q03405
+SL004230,tau,Microtubule-associated protein tau,MAPT,P10636
+SL001992,TNF sR-I,Tumor necrosis factor receptor superfamily member 1A,TNFRSF1A,P19438
+SL004639,TrkC,NT-3 growth factor receptor,NTRK3,Q16288
+SL004672,BCMA,Tumor necrosis factor receptor superfamily member 17,TNFRSF17,Q02223
+SL004081,Bone proteoglycan II,Decorin,DCN,P07585
+SL000337,Calpain I,Calpain I,CAPN1 CAPNS1,P07384 P04632
+SL000383,CK-MM,Creatine kinase M-type,CKM,P06732
+SL005155,Cripto,Teratocarcinoma-derived growth factor 1,TDGF1,P13385
+SL002644,ERBB1,Epidermal growth factor receptor,EGFR,P00533
+SL000441,HGF,Hepatocyte growth factor,HGF,P14210
+SL000450,HSP 60,"60 kDa heat shock protein, mitochondrial",HSPD1,P10809
+SL000456,iC3b,"Complement C3b, inactivated",C3,P01024
+SL004676,IGFBP-5,Insulin-like growth factor-binding protein 5,IGFBP5,P24593
+SL005172,IGFBP-6,Insulin-like growth factor-binding protein 6,IGFBP6,P24592
+SL001947,MIA,Melanoma-derived growth regulatory protein,MIA,Q16674
+SL002528,NPS-PLA2,"Phospholipase A2, membrane associated",PLA2G2A,P14555
+SL000530,OSM,Oncostatin-M,OSM,P13725
+SL001721,PECAM-1,Platelet endothelial cell adhesion molecule,PECAM1,P16284
+SL004685,Persephin,Persephin,PSPN,O60542
+SL003041,PF-4,Platelet factor 4,PF4,P02776
+SL000049,Protein S,Vitamin K-dependent protein S,PROS1,P07225
+SL004364,TACI,Tumor necrosis factor receptor superfamily member 13B,TNFRSF13B,O14836
+SL003197,TECK,C-C motif chemokine 25,CCL25,O15444
+SL000590,Thyroxine-Binding Globulin,Thyroxine-Binding Globulin,SERPINA7,P05543
+SL004326,TNFSF18,Tumor necrosis factor ligand superfamily member 18,TNFSF18,Q9UNG2
+SL005153,CNTFR alpha,Ciliary neurotrophic factor receptor subunit alpha,CNTFR,P26992
+SL003334,EMAP-2,Endothelial monocyte-activating polypeptide 2,AIMP1,Q12904
+SL005159,EPO-R,Erythropoietin receptor,EPOR,P19235
+SL004591,G-CSF-R,Granulocyte colony-stimulating factor receptor,CSF3R,Q99062
+SL005178,IL-1F7,Interleukin-37,IL37,Q9NZH6
+SL000497,Laminin,Laminin,LAMA1 LAMB1 LAMC1,P25391 P07942 P11047
+SL005199,MICA,MHC class I polypeptide-related sequence A,MICA,Q29983
+SL000528,NADPH-P450 Oxidoreductase,NADPH--cytochrome P450 reductase,POR,P16435
+SL005235,NANOG,Homeobox protein NANOG,NANOG,Q9H9S0
+SL005206,NKp44,Natural cytotoxicity triggering receptor 2,NCR2,O95944
+SL004683,Noggin,Noggin,NOG,Q13253
+SL005236,NovH,Protein NOV homolog,NOV,P48745
+SL005217,Siglec-6,Sialic acid-binding Ig-like lectin 6,SIGLEC6,O43699
+SL005218,Siglec-7,Sialic acid-binding Ig-like lectin 7,SIGLEC7,Q9Y286
+SL005220,Sonic Hedgehog,Sonic hedgehog protein,SHH,Q15465
+SL005226,TSLP R,Cytokine receptor-like factor 2,CRLF2,Q9HC73
+SL005229,ULBP-3,NKG2D ligand 3,ULBP3,Q9BZM4
+SL001938,Activin A,Inhibin beta A chain,INHBA,P08476
+SL000019,Apo A-I,Apolipoprotein A-I,APOA1,P02647
+SL004589,Azurocidin,Azurocidin,AZU1,P20160
+SL004329,BMP-14,Growth/differentiation factor 5,GDF5,P43026
+SL000309,C1q,Complement C1q subcomponent,C1QA C1QB C1QC,P02745 P02746 P02747
+SL000312,C3,Complement C3,C3,P01024
+SL003220,C3adesArg,C3a anaphylatoxin des Arginine,C3,P01024
+SL004752,DRR1,Protein FAM107A,FAM107A,O95990
+SL004336,FGF-18,Fibroblast growth factor 18,FGF18,O76093
+SL004337,FGF-19,Fibroblast growth factor 19,FGF19,O95750
+SL004338,FGF-20,Fibroblast growth factor 20,FGF20,Q9NP95
+SL003849,FGF9,Fibroblast growth factor 9,FGF9,P31371
+SL004345,GDF-11,Growth/differentiation factor 11,GDF11,O95390
+SL000440,Hemopexin,Hemopexin,HPX,P02790
+SL000445,HIV-2 Rev,Protein Rev_HV2BE,Human-virus,P18093
+SL003176,I-309,C-C motif chemokine 1,CCL1,P22362
+SL000462,IGFBP-1,Insulin-like growth factor-binding protein 1,IGFBP1,P08833
+SL001717,IL-10,Interleukin-10,IL10,P22301
+SL000474,IL-16,Interleukin-16,IL16,Q14005
+SL004352,IL-17F,Interleukin-17F,IL17F,Q96PD4
+SL004347,IL-22,Interleukin-22,IL22,Q9GZX6
+SL000496,Lactoferrin,Lactotransferrin,LTF,P02788
+SL004356,LAG-1,C-C motif chemokine 4-like,CCL4L1,Q8NHW4
+SL004355,LD78-beta,C-C motif chemokine 3-like 1,CCL3L1,P16619
+SL000515,MCP-2,C-C motif chemokine 8,CCL8,P80075
+SL000524,MMP-3,Stromelysin-1,MMP3,P08254
+SL000525,MMP-7,Matrilysin,MMP7,P09237
+SL003191,NAP-2,Neutrophil-activating peptide 2,PPBP,P02775
+SL000581,SOD,Superoxide dismutase [Cu-Zn],SOD1,P00441
+SL002077,"Alkaline phosphatase, bone","Alkaline phosphatase, tissue-nonspecific isozyme",ALPL,P05186
+SL000424,Fibrinogen,Fibrinogen,FGA FGB FGG,P02671 P02675 P02679
+SL000020,Apo B,Apolipoprotein B,APOB,P04114
+SL004415,ACE2,Angiotensin-converting enzyme 2,ACE2,Q9BYF1
+SL004128,Activin RIB,Activin receptor type-1B,ACVR1B,P36896
+SL004625,ADAMTS-4,A disintegrin and metalloproteinase with thrombospondin motifs 4,ADAMTS4,O75173
+SL001995,Angiopoietin-1,Angiopoietin-1,ANGPT1,Q15389
+SL006924,ART,Agouti-related protein,AGRP,O00253
+SL001902,BCAM,Basal Cell Adhesion Molecule,BCAM,P50895
+SL002081,Cadherin-5,Cadherin-5,CDH5,P33151
+SL004726,CD97,CD97 antigen,CD97,P48960
+SL004704,COMMD7,COMM domain-containing protein 7,COMMD7,Q86VX2
+SL004644,EDA,"Ectodysplasin-A, secreted form",EDA,Q92838
+SL000427,Fractalkine/CX3CL-1,Fractalkine,CX3CL1,P78423
+SL004645,HAI-1,Kunitz-type protease inhibitor 1,SPINT1,O43278
+SL006915,IL-27,Interleukin-27,IL27 EBI3,Q8NEV9 Q14213
+SL002763,Kallikrein 11,Kallikrein-11,KLK11,Q9UBX7
+SL003800,Kallikrein 4,Kallikrein-4,KLK4,Q9Y5K2
+SL003915,kallikrein 8,Kallikrein-8,KLK8,O60259
+SL004301,Ku70,X-ray repair cross-complementing protein 6,XRCC6,P12956
+SL000695,Lipocalin 2,Neutrophil gelatinase-associated lipocalin,LCN2,P80188
+SL000134,Met,Hepatocyte growth factor receptor,MET,P08581
+SL003332,MMP-17,Matrix metalloproteinase-17,MMP17,Q9ULZ9
+SL004649,OX40 Ligand,Tumor necrosis factor ligand superfamily member 4,TNFSF4,P23510
+SL004650,sFRP-3,Secreted frizzled-related protein 3,FRZB,Q92765
+SL003177,sICAM-2,Intercellular adhesion molecule 2,ICAM2,P13598
+SL001897,SPINT2,Kunitz-type protease inhibitor 2,SPINT2,O43291
+SL003199,sTie-1,"Tyrosine-protein kinase receptor Tie-1, soluble",TIE1,P35590
+SL000605,Ubiquitin+1,"Ubiquitin+1, truncated mutation for UbB",RPS27A,P62979
+SL004652,WIF-1,Wnt inhibitory factor 1,WIF1,Q9Y5W5
+SL004768,AIF1,Allograft inflammatory factor 1,AIF1,P55008
+SL008008,ARGI1,Arginase-1,ARG1,P05089
+SL000320,C5a,C5a anaphylatoxin,C5,P01031
+SL006911,CHK1,Serine/threonine-protein kinase Chk1,CHEK1,O14757
+SL000409,ERK-1,Mitogen-activated protein kinase 3,MAPK3,P27361
+SL006914,Glucocorticoid receptor,Glucocorticoid receptor,NR3C1,P04150
+SL004725,Hat1,Histone acetyltransferase type B catalytic subunit,HAT1,O14929
+SL004723,HDAC8,Histone deacetylase 8,HDAC8,Q9BY41
+SL004718,Karyopherin-a2,Importin subunit alpha-1,KPNA2,P52292
+SL003793,MEK1,Dual specificity mitogen-activated protein kinase kinase 1,MAP2K1,Q02750
+SL004724,MOZ,Histone acetyltransferase KAT6A,KAT6A,Q92794
+SL000554,PKC-D,Protein kinase C delta type,PRKCD,Q05655
+SL004009,RAC1,Ras-related C3 botulinum toxin substrate 1,RAC1,P63000
+SL006922,RAD51,DNA repair protein RAD51 homolog 1,RAD51,Q06609
+SL006923,TBP,TATA-box-binding protein,TBP,P20226
+SL004305,Topoisomerase I,DNA topoisomerase 1,TOP1,P11387
+SL004306,UBC9,SUMO-conjugating enzyme UBC9,UBE2I,P63279
+SL006372,YES,Tyrosine-protein kinase Yes,YES1,P07947
+SL000248,a1-Antichymotrypsin,Alpha-1-antichymotrypsin,SERPINA3,P01011
+SL000323,C7,Complement component C7,C7,P10643
+SL002783,Cardiotrophin-1,Cardiotrophin-1,CTF1,Q16619
+SL003303,CCL28,C-C motif chemokine 28,CCL28,Q9NRJ3
+SL004330,CD22,B-cell receptor CD22,CD22,P20273
+SL003329,HCC-1,C-C motif chemokine 14,CCL14,Q16627
+SL000480,IL-4,Interleukin-4,IL4,P05112
+SL002621,Midkine,Midkine,MDK,P21741
+SL003302,MPIF-1,C-C motif chemokine 23,CCL23,P55773
+SL000131,PCNA,Proliferating cell nuclear antigen,PCNA,P12004
+SL002541,sRANKL,Tumor necrosis factor ligand superfamily member 11,TNFSF11,O14788
+SL000006,PAI-1,Plasminogen activator inhibitor 1,SERPINE1,P05121
+SL004668,Apo E3,Apolipoprotein E (isoform E3),APOE,P02649
+SL004669,Apo E4,Apolipoprotein E (isoform E4),APOE,P02649
+SL004670,Artemin,Artemin,ARTN,Q5T4W7
+SL000396,Cytochrome c,Cytochrome c,CYCS,P99999
+SL000398,Cytochrome P450 3A4,Cytochrome P450 3A4,CYP3A4,P08684
+SL005156,DAN,Neuroblastoma suppressor of tumorigenicity 1,NBL1,P41271
+SL000007,ER,Estrogen receptor,ESR1,P03372
+SL003327,Factor D,Complement factor D,CFD,P00746
+SL005168,Growth hormone receptor,Growth hormone receptor,GHR,P10912
+SL004067,GX,Group 10 secretory phospholipase A2,PLA2G10,O15496
+SL005171,IGFBP-4,Insulin-like growth factor-binding protein 4,IGFBP4,P22692
+SL000047,IGF-I,Insulin-like growth factor I,IGF1,P05019
+SL000506,Luteinizing hormone,Luteinizing hormone,CGA LHB,P01215 P01229
+SL000526,MMP-8,Neutrophil collagenase,MMP8,P22894
+SL003542,NG36,Histone-lysine N-methyltransferase EHMT2,EHMT2,Q96KQ7
+SL003192,Properdin,Properdin,CFP,P27918
+SL000048,Protein C,Vitamin K-dependent protein C,PROC,P04070
+SL002561,PTHrP,Parathyroid hormone-related protein,PTHLH,P12272
+SL004362,SCGF-beta,Stem Cell Growth Factor-beta,CLEC11A,Q9Y240
+SL001720,VCAM-1,Vascular cell adhesion protein 1,VCAM1,P19320
+SL004686,TNFSF15,Tumor necrosis factor ligand superfamily member 15,TNFSF15,O95150
+SL004851,ALK-1,Serine/threonine-protein kinase receptor R3,ACVRL1,P37023
+SL000136,AREG,Amphiregulin,AREG,P15514
+SL004078,BMP-7,Bone morphogenetic protein 7,BMP7,P18075
+SL000668,CD36 ANTIGEN,Platelet glycoprotein 4,CD36,P16671
+SL004855,contactin-1,Contactin-1,CNTN1,Q12860
+SL002655,CTGF,Connective tissue growth factor,CTGF,P29279
+SL004856,Desmoglein-1,Desmoglein-1,DSG1,Q02413
+SL004872,EDAR,Tumor necrosis factor receptor superfamily member EDAR,EDAR,Q9UNE0
+SL003169,ENA-78,C-X-C motif chemokine 5,CXCL5,P42830
+SL005160,ESAM,Endothelial cell-selective adhesion molecule,ESAM,Q96AP7
+SL005165,Galectin-4,Galectin-4,LGALS4,P56470
+SL003173,Gro-a,Growth-regulated alpha protein,CXCL1,P09341
+SL017610,Gro-b/g,Gro-beta/gamma,CXCL3 CXCL2,P19876 P19875
+SL005256,Histone H1.2,Histone H1.2,HIST1H1C,P16403
+SL005170,ICOS,Inducible T-cell costimulator,ICOS,Q9Y6W8
+SL001802,IFN-g,Interferon gamma,IFNG,P01579
+SL001997,IL-1 sRI,Interleukin-1 receptor type 1,IL1R1,P14778
+SL004850,IL-17 sR,Interleukin-17 receptor A,IL17RA,Q96F46
+SL004861,IL-18 Rb,Interleukin-18 receptor accessory protein,IL18RAP,O95256
+SL004875,IL-1Rrp2,Interleukin-1 receptor-like 2,IL1RL2,Q9HB29
+SL005193,JAM-B,Junctional adhesion molecule B,JAM2,P57087
+SL005194,JAM-C,Junctional adhesion molecule C,JAM3,Q9BX67
+SL005196,LSAMP,Limbic system-associated membrane protein,LSAMP,Q13449
+SL004516,MBL,Mannose-binding protein C,MBL2,P11226
+SL005205,NKp30,Natural cytotoxicity triggering receptor 3,NCR3,O14931
+SL004862,PD-L2,Programmed cell death 1 ligand 2,PDCD1LG2,Q9BQ51
+SL004939,PTP-1B,Tyrosine-protein phosphatase non-receptor type 1,PTPN1,P18031
+SL005219,Siglec-9,Sialic acid-binding Ig-like lectin 9,SIGLEC9,Q9Y336
+SL005059,TGF-b R III,Transforming growth factor beta receptor type 3,TGFBR3,Q03167
+SL004687,TSLP,Thymic stromal lymphopoietin,TSLP,Q969D9
+SL000384,CTLA-4,Cytotoxic T-lymphocyte protein 4,CTLA4,P16410
+SL000250,a2-Antiplasmin,Alpha-2-antiplasmin,SERPINF2,P08697
+SL000004,bFGF,Fibroblast growth factor 2,FGF2,P09038
+SL000338,Calpastatin,Calpastatin,CAST,P20810
+SL003301,Ck-b-8-1,Ck-beta-8-1,CCL23,P55773
+SL005157,DC-SIGN,CD209 antigen,CD209,Q9NNX6
+SL005158,DC-SIGNR,C-type lectin domain family 4 member M,CLEC4M,Q9H2X3
+SL000420,Ferritin,Ferritin,FTH1 FTL,P02794 P02792
+SL000428,FSH,Follicle stimulating hormone,CGA FSHB,P01215 P01225
+SL005164,Galectin-2,Galectin-2,LGALS2,P05162
+SL004271,GFAP,Glial fibrillary acidic protein,GFAP,P14136
+SL004354,IL-19,Interleukin-19,IL19,Q9UHD0
+SL001795,IL-1b,Interleukin-1 beta,IL1B,P01584
+SL003326,I-TAC,C-X-C motif chemokine 11,CXCL11,O14625
+SL000519,MIP-1a,C-C motif chemokine 3,CCL3,P10147
+SL008416,MRC2,C-type mannose receptor 2,MRC2,Q9UBG0
+SL000164,Myoglobin,Myoglobin,MB,P02144
+SL000532,ON,SPARC,SPARC,P09486
+SL003323,PARC,C-C motif chemokine 18,CCL18,P55774
+SL002704,PTN,Pleiotrophin,PTN,P21246
+SL004260,resistin,Resistin,RETN,Q9HD89
+SL000603,Trypsin,Trypsin-1,PRSS1,P07477
+SL000017,vWF,von Willebrand factor,VWF,P04275
+SL000633,"Fas ligand, soluble","Tumor necrosis factor ligand superfamily member 6, soluble form",FASLG,P48023
+SL004343,Flt3 ligand,Fms-related tyrosine kinase 3 ligand,FLT3LG,P49771
+SL000437,"Haptoglobin, Mixed Type",Haptoglobin,HP,P00738
+SL003308,IL-4 sR,Interleukin-4 receptor subunit alpha,IL4R,P24394
+SL005204,NKG2D,NKG2-D type II integral membrane protein,KLRK1,P26718
+SL004689,WISP-1,WNT1-inducible-signaling pathway protein 1,WISP1,O95388
+SL004327,BAFF,Tumor necrosis factor ligand superfamily member 13B,TNFSF13B,Q9Y275
+SL000325,C9,Complement component C9,C9,P02748
+SL000343,Cathepsin B,Cathepsin B,CTSB,P07858
+SL004339,FGF-5,Fibroblast growth factor 5,FGF5,P12034
+SL003744,Galectin-3,Galectin-3,LGALS3,P17931
+SL005234,GDF-9,Growth/differentiation factor 9,GDF9,O60383
+SL000468,IgM,Immunoglobulin M,IGHM IGJ IGK IGL,P01871
+SL000478,IL-2,Interleukin-2,IL2,P60568
+SL001718,IL-13,Interleukin-13,IL13,P35225
+SL002508,IL-18 BPa,Interleukin-18-binding protein,IL18BP,O95998
+SL003309,LBP,Lipopolysaccharide-binding protein,LBP,P18428
+SL003324,Coagulation Factor Xa,Coagulation factor Xa,F10,P00742
+SL002640,PlGF,Placenta growth factor,PGF,P49763
+SL005152,TIG2,Retinoic acid receptor responder protein 2,RARRES2,Q99969
+SL005227,ULBP-1,NKG2D ligand 1,ULBP1,Q9BZM6
+SL005228,ULBP-2,NKG2D ligand 2,ULBP2,Q9BZM5
+SL005233,XEDAR,Tumor necrosis factor receptor superfamily member 27,EDA2R,Q9HAV5
+SL004771,Aurora kinase A,Aurora kinase A,AURKA,O14965
+SL004750,DEAD-box protein 19B,ATP-dependent RNA helicase DDX19B,DDX19B,Q9UMR2
+SL006918,MK01,Mitogen-activated protein kinase 1,MAPK1,P28482
+SL003733,SMAC,"Diablo homolog, mitochondrial",DIABLO,Q9NR28
+SL004486,VEGF-C,Vascular endothelial growth factor C,VEGFC,P49767
+SL002524,sCD4,T-cell surface glycoprotein CD4,CD4,P01730
+SL003305,IL-2 sRa,Interleukin-2 receptor subunit alpha,IL2RA,P01589
+SL001800,TNF sR-II,Tumor necrosis factor receptor superfamily member 1B,TNFRSF1B,P20333
+SL005215,Siglec-3,Myeloid cell surface antigen CD33,CD33,P20138
+SL004626,ADAMTS-5,A disintegrin and metalloproteinase with thrombospondin motifs 5,ADAMTS5,Q9UNA0
+SL010368,IDUA,alpha-L-iduronidase,IDUA,P35475
+SL007261,AMPM2,Methionine aminopeptidase 2,METAP2,P50579
+SL004469,amyloid precursor protein,Amyloid beta A4 protein,APP,P05067
+SL008956,ARSB,Arylsulfatase B,ARSB,P15848
+SL008611,ASAHL,N-acylethanolamine-hydrolyzing acid amidase,NAAA,Q02083
+SL008421,ATS1,A disintegrin and metalloproteinase with thrombospondin motifs 1,ADAMTS1,Q9UHI8
+SL006610,ATS13,A disintegrin and metalloproteinase with thrombospondin motifs 13,ADAMTS13,Q76LX8
+SL010369,Carbonic Anhydrase IV,Carbonic anhydrase 4,CA4,P22748
+SL007280,CATC,Dipeptidyl peptidase 1,CTSC,P53634
+SL009213,Cathepsin A,Lysosomal protective protein,CTSA,P10619
+SL000344,Cathepsin D,Cathepsin D,CTSD,P07339
+SL004673,Cathepsin S,Cathepsin S,CTSS,P25774
+SL010371,CD39,Ectonucleoside triphosphate diphosphohydrolase 1,ENTPD1,P49961
+SL000358,Coagulation Factor VII,Coagulation Factor VII,F7,P08709
+SL002525,C2,Complement C2,C2,P06681
+SL007284,CRIS3,Cysteine-rich secretory protein 3,CRISP3,P54108
+SL010372,Enterokinase,Enteropeptidase,TMPRSS15,P98073
+SL000658,GAS1,Growth arrest-specific protein 1,GAS1,P54826
+SL012783,WFKN1,"WAP, kazal, immunoglobulin, kunitz and NTR domain-containing protein 1",WFIKKN1,Q96NZ8
+SL002695,Glutamate carboxypeptidase,Cytosolic non-specific dipeptidase,CNDP2,Q96KP4
+SL008759,GPVI,Platelet glycoprotein VI,GP6,Q9HCN6
+SL000678,Granulysin,Granulysin,GNLY,P22749
+SL008023,HPLN1,Hyaluronan and proteoglycan link protein 1,HAPLN1,P10915
+SL007122,IDE,Insulin-degrading enzyme,IDE,P14735
+SL008639,IDS,Iduronate 2-sulfatase,IDS,P22304
+SL003916,kallikrein 12,Kallikrein-12,KLK12,Q9UKR0
+SL003918,kallikrein 13,Kallikrein-13,KLK13,Q9UKR3
+SL003863,kallikrein 5,Kallikrein-5,KLK5,Q9Y337
+SL010393,KREM2,Kremen protein 2,KREMEN2,Q8NCW0
+SL007100,LKHA4,Leukotriene A-4 hydrolase,LTA4H,P09960
+SL008904,LYVE1,Lymphatic vessel endothelial hyaluronic acid receptor 1,LYVE1,Q9Y5Y7
+SL006992,MATN3,Matrilin-3,MATN3,O15232
+SL005437,MEPE,Matrix extracellular phosphoglycoprotein,MEPE,Q9NQ76
+SL010374,METAP1,Methionine aminopeptidase 1,METAP1,P53582
+SL010375,ASAH2,Neutral ceramidase,ASAH2,Q9NR71
+SL000640,Nidogen,Nidogen-1,NID1,P14543
+SL006397,NRP1,Neuropilin-1,NRP1,O14786
+SL005797,PIGR,Polymeric immunoglobulin receptor,PIGR,P01833
+SL004457,Protease nexin I,Glia-derived nexin,SERPINE2,P07093
+SL000158,PSMA,Glutamate carboxypeptidase 2,FOLH1,Q04609
+SL010378,RET,Proto-oncogene tyrosine-protein kinase receptor Ret,RET,P07949
+SL003770,SARP-2,Secreted frizzled-related protein 1,SFRP1,Q8N474
+SL010379,Semaphorin 3A,Semaphorin-3A,SEMA3A,Q14563
+SL004118,TrATPase,Tartrate-resistant acid phosphatase type 5,ACP5,P13686
+SL010390,URB,Coiled-coil domain-containing protein 80,CCDC80,Q76M96
+SL010391,WFKN2,"WAP, Kazal, immunoglobulin, Kunitz and NTR domain-containing protein 2",WFIKKN2,Q8TEU8
+SL004661,Aggrecan,Aggrecan core protein,ACAN,P16112
+SL006803,ANGL3,Angiopoietin-related protein 3,ANGPTL3,Q9Y5C1
+SL006544,BGH3,Transforming growth factor-beta-induced protein ig-h3,TGFBI,Q15582
+SL007804,BGN,Biglycan,BGN,P21810
+SL000310,C1r,Complement C1r subcomponent,C1R,P00736
+SL010449,Carbonic Anhydrase X,Carbonic anhydrase-related protein 10,CA10,Q9NS85
+SL008773,CD109,CD109 antigen,CD109,Q6YHK3
+SL002706,CD23,Low affinity immunoglobulin epsilon Fc receptor,FCER2,P06734
+SL010450,CD48,CD48 antigen,CD48,P09326
+SL006108,CD5L,CD5 antigen-like,CD5L,O43866
+SL010451,CFC1,Cryptic protein,CFC1,P0CG37
+SL008623,CNTN2,Contactin-2,CNTN2,Q02246
+SL010454,Contactin-4,Contactin-4,CNTN4,Q8IWV2
+SL010455,Contactin-5,Contactin-5,CNTN5,O94779
+SL007049,CYTF,Cystatin-F,CST7,O76096
+SL004438,Cystatin M,Cystatin-M,CST6,Q15828
+SL010457,DLL4,Delta-like protein 4,DLL4,Q9NR61
+SL017613,FCG2A/B,Low affinity immunoglobulin gamma Fc region receptor II-a/b,FCGR2A FCGR2B,P12318 P31994
+SL008609,FCG3B,Low affinity immunoglobulin gamma Fc region receptor III-B,FCGR3B,O75015
+SL010461,FCGR1,High affinity immunoglobulin gamma Fc receptor I,FCGR1A,P12314
+SL006542,FCN2,Ficolin-2,FCN2,Q15485
+SL004858,GFRa-1,GDNF family receptor alpha-1,GFRA1,P56159
+SL010463,GPC2,Glypican-2,GPC2,Q8N158
+SL004466,Heparin cofactor II,Heparin cofactor 2,SERPIND1,P05546
+SL004860,HTRA2,"Serine protease HTRA2, mitochondrial",HTRA2,O43464
+SL005087,IGFBP-7,Insulin-like growth factor-binding protein 7,IGFBP7,Q16270
+SL007385,IL24,Interleukin-24,IL24,Q13007
+SL010464,LRIG3,Leucine-rich repeats and immunoglobulin-like domains protein 3,LRIG3,Q6UXM1
+SL004610,LRP8,Low-density lipoprotein receptor-related protein 8,LRP8,Q14114
+SL007674,LY9,T-lymphocyte surface antigen Ly-9,LY9,Q9HBG7
+SL010465,MATN2,Matrilin-2,MATN2,O00339
+SL004805,Nectin-like protein 2,Cell adhesion molecule 1,CADM1,Q9BY67
+SL007673,NET4,Netrin-4,NTN4,Q9HB63
+SL004515,PGRP-S,Peptidoglycan recognition protein 1,PGLYRP1,O75594
+SL010468,RGMB,RGM domain family member B,RGMB,Q6NW40
+SL010469,RGM-C,Hemojuvelin,HFE2,Q6ZVN8
+SL001998,TFPI,Tissue factor pathway inhibitor,TFPI,P10646
+SL007206,TSP2,Thrombospondin-2,THBS2,P35442
+SL007207,TSP4,Thrombospondin-4,THBS4,P35443
+SL006892,ABL1,Tyrosine-protein kinase ABL1,ABL1,P00519
+SL005574,Aminoacylase-1,Aminoacylase-1,ACY1,Q03154
+SL000272,Antithrombin III,Antithrombin-III,SERPINC1,P01008
+SL010520,AURKB,Aurora kinase B,AURKB,Q96GD4
+SL002792,BARK1,beta-adrenergic receptor kinase 1,ADRBK1,P25098
+SL003994,BMP-1,Bone morphogenetic protein 1,BMP1,P13497
+SL010491,CAMK2A,Calcium/calmodulin-dependent protein kinase type II subunit alpha,CAMK2A,Q9UQM7
+SL010492,CAMK2B,Calcium/calmodulin-dependent protein kinase type II subunit beta,CAMK2B,Q13554
+SL010288,Carbonic anhydrase 6,Carbonic anhydrase 6,CA6,P23280
+SL004868,Carbonic anhydrase VII,Carbonic anhydrase 7,CA7,P43166
+SL010495,CDK2/cyclin A,Cyclin-dependent kinase 2:Cyclin-A2 complex,CDK2 CCNA2,P24941 P20248
+SL010496,CDK5/p35,Cyclin-dependent kinase 5:Cyclin-dependent kinase 5 activator 1 complex,CDK5 CDK5R1,Q00535 Q15078
+SL010522,CDK8/cyclin C,Cyclin-dependent kinase 8:Cyclin-C complex,CDK8 CCNC,P49336 P24863
+SL003726,Chk2,Serine/threonine-protein kinase Chk2,CHEK2,O96017
+SL010610,CLC4K,C-type lectin domain family 4 member K,CD207,Q9UJ71
+SL009400,CRDL1,Chordin-like protein 1,CHRDL1,Q9BU40
+SL004781,CSK,Tyrosine-protein kinase CSK,CSK,P41240
+SL006910,Cathepsin V,Cathepsin L2,CTSV,O60911
+SL010612,Dkk-4,Dickkopf-related protein 4,DKK4,Q9UBT3
+SL006550,ECM1,Extracellular matrix protein 1,ECM1,Q16610
+SL006777,FETUB,Fetuin-B,FETUB,Q9UGM5
+SL004654,Granzyme H,Granzyme H,GZMH,P20718
+SL010499,HCK,Tyrosine-protein kinase HCK,HCK,P08631
+SL010613,IL-17 RD,Interleukin-17 receptor D,IL17RD,Q8NFM7
+SL000064,Kallikrein 7,Kallikrein-7,KLK7,P49862
+SL007228,KPCI,Protein kinase C iota type,PRKCI,P41743
+SL010500,LYNB,"Tyrosine-protein kinase Lyn, isoform B",LYN,P07948
+SL010508,PAK3,Serine/threonine-protein kinase PAK 3,PAK3,O75914
+SL010510,PAK7,Serine/threonine-protein kinase PAK 7,PAK7,Q9P286
+SL000550,PCI,Plasma serine protease inhibitor,SERPINA5,P05154
+SL010512,PIK3CA/PIK3R1,"Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit alpha isoform:Phosphatidylinositol 3-kinase regulatory subunit alpha complex",PIK3CA PIK3R1,P42336 P27986
+SL007250,PK3CG,"Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit gamma isoform",PIK3CG,P48736
+SL017614,PKB a/b/g,Protein kinase B alpha/beta/gamma,,Family
+SL005258,PLK-1,Serine/threonine-protein kinase PLK1,PLK1,P53350
+SL000565,Renin,Renin,REN,P00797
+SL010616,SHP-2,Tyrosine-protein phosphatase non-receptor type 11,PTPN11,Q06124
+SL007560,STAB2,Stabilin-2,STAB2,Q8WWQ8
+SL007747,TBK1,Serine/threonine-protein kinase TBK1,TBK1,Q9UHD2
+SL005261,TCPTP,Tyrosine-protein phosphatase non-receptor type 2,PTPN2,P17706
+SL010617,TPSB2,Tryptase beta-2,TPSB2,P20231
+SL010619,TPSG1,Tryptase gamma,TPSG1,Q9NRR2
+SL010529,UFC1,Ubiquitin-fold modifier-conjugating enzyme 1,UFC1,Q9Y3C8
+SL000104,Bcl-2,Apoptosis regulator Bcl-2,BCL2,P10415
+SL003703,BFL1,Bcl-2-related protein A1,BCL2A1,Q16548
+SL006374,BMX,Cytoplasmic tyrosine-protein kinase BMX,BMX,P51813
+SL004660,BSP,Bone sialoprotein 2,IBSP,P21815
+SL010521,BTK,Tyrosine-protein kinase BTK,BTK,Q06187
+SL010490,CAMK1D,Calcium/calmodulin-dependent protein kinase type 1D,CAMK1D,Q8IU85
+SL010493,CAMK2D,Calcium/calmodulin-dependent protein kinase type II subunit delta,CAMK2D,Q13557
+SL004869,Carbonic anhydrase XIII,Carbonic anhydrase 13,CA13,Q8N1Q1
+SL004635,CD30 Ligand,Tumor necrosis factor ligand superfamily member 8,TNFSF8,P32971
+SL010494,CDK1/cyclin B,Cyclin-dependent kinase 1:G2/mitotic-specific cyclin-B1 complex,CDC2 CCNB1,P06493 P14635
+SL005250,Chymase,Chymase,CMA1,P23946
+SL007324,CSK21,Casein kinase II subunit alpha,CSNK2A1,P68400
+SL004137,EphA1,Ephrin type-A receptor 1,EPHA1,P21709
+SL010498,EPHA3,Ephrin type-A receptor 3,EPHA3,P29320
+SL010349,FN1.3,Fibronectin Fragment 3,FN1,P02751
+SL010348,FN1.4,Fibronectin Fragment 4,FN1,P02751
+SL004636,Flt-3,Receptor-type tyrosine-protein kinase FLT3,FLT3,P36888
+SL009324,FSTL3,Follistatin-related protein 3,FSTL3,O95633
+SL004298,granzyme A,Granzyme A,GZMA,P12544
+SL017188,GSK-3 alpha/beta,Glycogen synthase kinase-3 alpha/beta,GSK3A GSK3B,P49840 P49841
+SL010523,HIPK3,Homeodomain-interacting protein kinase 3,HIPK3,Q9H422
+SL004151,IL-15 Ra,Interleukin-15 receptor subunit alpha,IL15RA,Q13261
+SL004152,IL-18 Ra,Interleukin-18 receptor 1,IL18R1,Q13478
+SL000039,IL-8,Interleukin-8,CXCL8,P10145
+SL004125,IR,Insulin receptor,INSR,P06213
+SL004876,Kallistatin,Kallistatin,SERPINA4,P29622
+SL001797,Kallikrein 6,Kallikrein-6,KLK6,Q92876
+SL006916,LCK,Tyrosine-protein kinase Lck,LCK,P06239
+SL006917,LYN,Tyrosine-protein kinase Lyn,LYN,P07948
+SL005084,Periostin,Periostin,POSTN,Q15063
+SL004155,PDGF Rb,Platelet-derived growth factor receptor beta,PDGFRB,P09619
+SL009089,PGCB,Brevican core protein,BCAN,Q96GW7
+SL010513,PRKACA,cAMP-dependent protein kinase catalytic subunit alpha,PRKACA,P17612
+SL010515,RPS6KA3,Ribosomal protein S6 kinase alpha-3,RPS6KA3,P51812
+SL001945,sE-Selectin,E-Selectin,SELE,P16581
+SL010517,STK16,Serine/threonine-protein kinase 16,STK16,O75716
+SL000582,Survivin,Baculoviral IAP repeat-containing protein 5,BIRC5,O15392
+SL005224,Thrombopoietin Receptor,Thrombopoietin Receptor,MPL,P40238
+SL002705,Thrombospondin-1,Thrombospondin-1,THBS1,P07996
+SL005225,TrkA,High affinity nerve growth factor receptor,NTRK1,P04629
+SL006480,TRY3,Trypsin-3,PRSS3,P35030
+SL008122,DUS3,Dual specificity protein phosphatase 3,DUSP3,P51452
+SL011073,XPNPEP1,Xaa-Pro aminopeptidase 1,XPNPEP1,Q9NQW7
+SL000271,Angiotensinogen,Angiotensinogen,AGT,P01019
+SL000283,b2-Microglobulin,Beta-2-microglobulin,B2M,P61769
+SL000299,b-ECGF,Fibroblast growth factor 1,FGF1,P05230
+SL003167,BLC,C-X-C motif chemokine 13,CXCL13,O43927
+SL000342,Catalase,Catalase,CAT,P04040
+SL004331,CNTF,Ciliary Neurotrophic Factor,CNTF,P26441
+SL000408,Epo,Erythropoietin,EPO,P01588
+SL004335,FGF-17,Fibroblast growth factor 17,FGF17,O60258
+SL003172,GCP-2,C-X-C motif chemokine 6,CXCL6,P80162
+SL002075,IFN-aA,Interferon alpha-2,IFNA2,P01563
+SL001713,IL-17,Interleukin-17A,IL17A,Q16552
+SL004350,IL-17B,Interleukin-17B,IL17B,Q9UHF5
+SL003179,Integrin a1b1,Integrin alpha-I: beta-1 complex,ITGA1 ITGB1,P56199 P05556
+SL004536,LEAP-1,Hepcidin,HAMP,P81172
+SL000507,Lymphotoxin a1/b2,Lymphotoxin alpha1:beta2,LTA LTB,P01374 Q06643
+SL000508,Lymphotoxin a2/b1,Lymphotoxin alpha2:beta1,LTA LTB,P01374 Q06643
+SL003187,MDC,C-C motif chemokine 22,CCL22,O00626
+SL003190,MIP-5,C-C motif chemokine 15,CCL15,Q16663
+SL004008,Proteinase-3,Myeloblastin,PRTN3,P24158
+SL004712,SDF-1,Stromal cell-derived factor 1,CXCL12,P48061
+SL004015,TAFI,Carboxypeptidase B2,CPB2,Q96IY4
+SL003196,TARC,C-C motif chemokine 17,CCL17,Q92583
+SL000089,TGF-b3,Transforming growth factor beta-3,TGFB3,P10600
+SL000589,TSH,Thyroid Stimulating Hormone,CGA TSHB,P01215 P01222
+SL000615,Vasoactive Intestinal Peptide,Vasoactive Intestinal Peptide,VIP,P01282
+SL003862,"CD40 ligand, soluble",CD40 ligand,CD40LG,P29965
+SL004367,DKK1,Dickkopf-related protein 1,DKK1,O94907
+SL009216,dopa decarboxylase,Aromatic-L-amino-acid decarboxylase,DDC,P20711
+SL004258,Adiponectin,Adiponectin,ADIPOQ,Q15848
+SL000249,a1-Antitrypsin,Alpha-1-antitrypsin,SERPINA1,P01009
+SL000251,a2-HS-Glycoprotein,Alpha-2-HS-glycoprotein,AHSG,P02765
+SL005392,Arylsulfatase A,Arylsulfatase A,ARSA,P15289
+SL009341,BASI,Basigin,BSG,P35613
+SL007056,BMP10,Bone morphogenetic protein 10,BMP10,O95393
+SL000311,C1s,Complement C1s subcomponent,C1S,P09871
+SL004865,Cadherin-6,Cadherin-6,CDH6,P55285
+SL010489,CAMK1,Calcium/calmodulin-dependent protein kinase type 1,CAMK1,Q14012
+SL003711,Caspase-3,Caspase-3,CASP3,P42574
+SL007121,CATE,Cathepsin E,CTSE,P14091
+SL006029,Chitotriosidase-1,Chitotriosidase-1,CHIT1,Q13231
+SL008936,CHL1,Neural cell adhesion molecule L1-like protein,CHL1,O00533
+SL007640,CLC7A,C-type lectin domain family 7 member A,CLEC7A,Q9BXN2
+SL006694,CNDP1,Beta-Ala-His dipeptidase,CNDP1,Q96KN2
+SL011049,MASP3,Mannan-binding lectin serine protease 1,MASP1,P48740
+SL004120,Discoidin domain receptor 2,Discoidin domain-containing receptor 2,DDR2,Q16832
+SL009412,DKK3,Dickkopf-related protein 3,DKK3,Q9UBP4
+SL008916,DPP2,Dipeptidyl peptidase 2,DPP7,Q9UHL4
+SL004060,Endothelin-converting enzyme 1,Endothelin-converting enzyme 1,ECE1,P42892
+SL004845,EphB4,Ephrin type-B receptor 4,EPHB4,P54760
+SL010462,FCN1,Ficolin-1,FCN1,O00602
+SL008504,GNS,N-acetylglucosamine-6-sulfatase,GNS,P15586
+SL006512,HGFA,Hepatocyte growth factor activator,HGFAC,Q04756
+SL007806,IL22RA1,Interleukin-22 receptor subunit alpha-1,IL22RA1,Q8N6P7
+SL008909,LGMN,Legumain,LGMN,Q99538
+SL007059,LY86,Lymphocyte antigen 86,LY86,O95711
+SL011069,Marapsin,Serine protease 27,PRSS27,Q9BQR3
+SL010376,MMEL2,Membrane metallo-endopeptidase-like 1,MMEL1,Q495T6
+SL010501,MP2K2,Dual specificity mitogen-activated protein kinase kinase 2,MAP2K2,P36507
+SL006805,MRCKB,Serine/threonine-protein kinase MRCK beta,CDC42BPB,Q9Y5S2
+SL004804,Nectin-like protein 1,Cell adhesion molecule 3,CADM3,Q8N126
+SL008193,NID2,Nidogen-2,NID2,Q14112
+SL005491,OBCAM,Opioid-binding protein/cell adhesion molecule,OPCML,Q14982
+SL010530,OCAD1,OCIA domain-containing protein 1,OCIAD1,Q9NX40
+SL007327,OLR1,Oxidized low-density lipoprotein receptor 1,OLR1,P78380
+SL005263,RAP,alpha-2-macroglobulin receptor-associated protein,LRPAP1,P30533
+SL000566,RBP,Retinol-binding protein 4,RBP4,P02753
+SL008588,SLAF5,SLAM family member 5,CD84,Q9UIB8
+SL010381,Soggy-1,Dickkopf-like protein 1,DKKL1,Q9UK85
+SL010518,TEC,Tyrosine-protein kinase Tec,TEC,P42680
+SL018625,TLR4:MD-2 complex,Toll-like receptor 4:Lymphocyte antigen 96 complex,TLR4 LY96,O00206 Q9Y6Y9
+SL003201,VEGF sR2,Vascular endothelial growth factor receptor 2,KDR,P35968
+SL007531,BMPER,BMP-binding endothelial regulator protein,BMPER,Q8N8U9
+SL004864,Cadherin-12,Cadherin-12,CDH12,P55289
+SL004720,Calcineurin B a,Calcineurin subunit B type 1,PPP3R1,P63098
+SL007471,COLEC12,Collectin-12,COLEC12,Q5KU26
+SL006830,complement factor H-related 5,Complement factor H-related protein 5,CFHR5,Q9BXR6
+SL003679,IGF-II receptor,Cation-independent mannose-6-phosphate receptor,IGF2R,P11717
+SL003919,kallikrein 14,Kallikrein-14,KLK14,Q9P0G3
+SL004580,Macrophage scavenger receptor,Macrophage scavenger receptor types I and II,MSR1,P21757
+SL010466,MFRP,Membrane frizzled-related protein,MFRP,Q9BY79
+SL000467,IgG,Immunoglobulin G,IGHG1 IGHG2 IGHG3 IGHG4 IGK IGL,P01857
+SL000254,Albumin,Serum albumin,ALB,P02768
+SL000252,a2-Macroglobulin,Alpha-2-macroglobulin,A2M,P01023
+SL000617,ALT,Alanine aminotransferase 1,GPT,P24298
+SL000268,Angiostatin,Angiostatin,PLG,P00747
+SL000382,CK-MB,Creatine kinase M-type:Creatine kinase B-type heterodimer,CKB CKM,P12277 P06732
+SL000458,IFN-g R1,Interferon gamma receptor 1,IFNGR1,P15260
+SL000076,p27Kip1,Cyclin-dependent kinase inhibitor 1B,CDKN1B,P46527
+SL002517,TNF-a,Tumor necrosis factor,TNF,P01375
+SL000306,BNP-32,Brain natriuretic peptide 32,NPPB,P16860
+SL003970,PTH,Parathyroid hormone,PTH,P01270
+SL011509,PYY,Peptide YY,PYY,P10082
+SL000570,Secretin,Secretin,SCT,P09683
+SL011510,Somatostatin-28,Somatostatin-28,SST,P61278
+SL011448,TNR4,Tumor necrosis factor receptor superfamily member 4,TNFRSF4,P43489
+SL003993,BMP-6,Bone morphogenetic protein 6,BMP6,P22004
+SL000346,Cathepsin H,Cathepsin H,CTSH,P09668
+SL002684,CSF-1,Macrophage colony-stimulating factor 1,CSF1,P09603
+SL000542,gpIIbIIIa,Integrin alpha-IIb: beta-3 complex,ITGA2B ITGB3,P08514 P05106
+SL000481,IL-5,Interleukin-5,IL5,P05113
+SL000645,MMP-10,Stromelysin-2,MMP10,P09238
+SL003974,Activated Protein C,Activated Protein C,PROC,P04070
+SL000027,COX-2,Prostaglandin G/H synthase 2,PTGS2,P35354
+SL004304,STX1a,Syntaxin-1A,STX1A,Q16623
+SL003200,sTie-2,"Angiopoietin-1 receptor, soluble",TEK,Q02763
+SL004642,ADAM 9,Disintegrin and metalloproteinase domain-containing protein 9,ADAM9,Q13443
+SL007642,ANGL4,Angiopoietin-related protein 4,ANGPTL4,Q9BY76
+SL000638,Cadherin-2,Cadherin-2,CDH2,P19022
+SL005508,Carbonic anhydrase 9,Carbonic anhydrase 9,CA9,Q16790
+SL004867,Carbonic anhydrase III,Carbonic anhydrase 3,CA3,P07451
+SL000377,CK-BB,Creatine kinase B-type,CKB,P12277
+SL007888,Cystatin-S,Cystatin-S,CST4,P01036
+SL008382,CYTD,Cystatin-D,CST5,P28325
+SL007403,DMP1,Dentin matrix acidic phosphoprotein 1,DMP1,Q13316
+SL010458,Endocan,Endothelial cell-specific molecule 1,ESM1,Q9NQ30
+SL004844,EphA5,Ephrin type-A receptor 5,EPHA5,P54756
+SL007651,FGF23,Fibroblast growth factor 23,FGF23,Q9GZV9
+SL003990,FGFR-2,Fibroblast growth factor receptor 2,FGFR2,P21802
+SL004063,FGFR-3,Fibroblast growth factor receptor 3,FGFR3,P22607
+SL006912,FGR,Tyrosine-protein kinase Fgr,FGR,P09769
+SL002086,Ficolin-3,Ficolin-3,FCN3,O75636
+SL006913,FYN,Tyrosine-protein kinase Fyn,FYN,P06241
+SL007423,IL-11 RA,Interleukin-11 receptor subunit alpha,IL11RA,Q14626
+SL007620,IL-12 RB2,Interleukin-12 receptor subunit beta-2,IL12RB2,Q99665
+SL007358,KPCT,Protein kinase C theta type,PRKCQ,Q04759
+SL010503,MAPK2,MAP kinase-activated protein kinase 2,MAPKAPK2,P49137
+SL010504,MAPK5,MAP kinase-activated protein kinase 5,MAPKAPK5,Q8IW41
+SL004765,MAPKAPK3,MAP kinase-activated protein kinase 3,MAPKAPK3,Q16644
+SL010505,MATK,Megakaryocyte-associated tyrosine-protein kinase,MATK,P42679
+SL010502,MK08,Mitogen-activated protein kinase 8,MAPK8,P45983
+SL010509,PAK6,Serine/threonine-protein kinase PAK 6,PAK6,Q9NQU5
+SL011071,PDGF-CC,Platelet-derived growth factor C,PDGFC,Q9NRA1
+SL003761,pTEN,"Phosphatidylinositol 3,4,5-trisphosphate 3-phosphatase and dual-specificity protein phosphatase PTEN",PTEN,P60484
+SL010514,PTK6,Protein-tyrosine kinase 6,PTK6,Q13882
+SL010467,RGMA,Repulsive guidance molecule A,RGMA,Q96B86
+SL004492,TLR2,Toll-like receptor 2,TLR2,O60603
+SL010528,UFM1,Ubiquitin-fold modifier 1,UFM1,P61960
+SL011629,AIP,AH receptor-interacting protein,AIP,O00170
+SL004823,Cyclophilin A,Peptidyl-prolyl cis-trans isomerase A,PPIA,P62937
+SL011530,DLRB1,Dynein light chain roadblock-type 1,DYNLRB1,Q9NP97
+SL011532,ETHE1,"Persulfide dioxygenase ETHE1, mitochondrial",ETHE1,O95571
+SL003785,"GAPDH, liver",Glyceraldehyde-3-phosphate dehydrogenase,GAPDH,P04406
+SL000449,HSP 40,DnaJ homolog subfamily B member 1,DNAJB1,P25685
+SL008102,MDHC,"Malate dehydrogenase, cytoplasmic",MDH1,P40925
+SL011631,NACA,Nascent polypeptide-associated complex subunit alpha,NACA,Q13765
+SL004919,Peroxiredoxin-1,Peroxiredoxin-1,PRDX1,Q06830
+SL008063,PPAC,Low molecular weight phosphotyrosine protein phosphatase,ACP1,P24666
+SL010973,PSA1,Proteasome subunit alpha type-1,PSMA1,P25786
+SL005630,PSA6,Proteasome subunit alpha type-6,PSMA6,P60900
+SL011528,RS7,40S ribosomal protein S7,RPS7,P62081
+SL006919,RSK-like protein kinase,Ribosomal protein S6 kinase alpha-5,RPS6KA5,O75582
+SL011529,SBDS,Ribosome maturation protein SBDS,SBDS,Q9Y3A5
+SL011630,SE6L2,Seizure 6-like protein 2,SEZ6L2,Q6UXD5
+SL011533,SGTA,Small glutamine-rich tetratricopeptide repeat-containing protein alpha,SGTA,O43765
+SL005679,TCTP,Translationally-controlled tumor protein,TPT1,P13693
+SL000588,TMA,Thyroid peroxidase,TPO,P07202
+SL008157,UB2L3,Ubiquitin-conjugating enzyme E2 L3,UBE2L3,P68036
+SL011549,ARI3A,AT-rich interactive domain-containing protein 3A,ARID3A,Q99856
+SL008835,ASGR1,Asialoglycoprotein receptor 1,ASGR1,P07306
+SL004938,CaMKK alpha,Calcium/calmodulin-dependent protein kinase kinase 1,CAMKK1,Q8N5S9
+SL011232,CDC37,Hsp90 co-chaperone Cdc37,CDC37,Q16543
+SL003753,DLC8,"Dynein light chain 1, cytoplasmic",DYNLL1,P63167
+SL005685,EF-1-beta,Elongation factor 1-beta,EEF1B2,P24534
+SL005687,eIF-5A-1,Eukaryotic translation initiation factor 5A-1,EIF5A,P63241
+SL009431,HINT1,Histidine triad nucleotide-binding protein 1,HINT1,P49773
+SL010927,IMB1,Importin subunit beta-1,KPNB1,Q14974
+SL009628,ING1,Inhibitor of growth protein 1,ING1,Q9UK53
+SL006132,Lamin-B1,Lamin-B1,LMNB1,P20700
+SL000493,LDH-H 1,L-lactate dehydrogenase B chain,LDHB,P07195
+SL009629,MBD4,Methyl-CpG-binding domain protein 4,MBD4,O95243
+SL010328,MED-1,Mediator of RNA polymerase II transcription subunit 1,MED1,Q15648
+SL001905,Mesothelin,Mesothelin,MSLN,Q13421
+SL005629,NAGK,N-acetyl-D-glucosamine kinase,NAGK,Q9UJ70
+SL004820,Phosphoglycerate mutase 1,Phosphoglycerate mutase 1,PGAM1,P18669
+SL011709,PLPP,Pyridoxal phosphate phosphatase,PDXP,Q96GD0
+SL007266,PSD7,26S proteasome non-ATPase regulatory subunit 7,PSMD7,P51665
+SL008808,SKP1,S-phase kinase-associated protein 1,SKP1,P63208
+SL005372,Sorting nexin 4,Sorting nexin-4,SNX4,O95219
+SL008143,UBE2N,Ubiquitin-conjugating enzyme E2 N,UBE2N,P61088
+SL004119,discoidin domain receptor 1,Epithelial discoidin domain-containing receptor 1,DDR1,Q08345
+SL003171,FGF-4,Fibroblast growth factor 4,FGF4,P08620
+SL000451,HSP 70,Heat shock 70 kDa protein 1A/1B,HSPA1A,P08107
+SL003680,sRAGE,"Advanced glycosylation end product-specific receptor, soluble",AGER,Q15109
+SL004511,BPI,Bactericidal permeability-increasing protein,BPI,P17213
+SL000322,C6,Complement component C6,C6,P13671
+SL003104,Eotaxin-2,C-C motif chemokine 24,CCL24,O00175
+SL000414,Factor B,Complement factor B,CFB,P00751
+SL004340,FGF-6,Fibroblast growth factor 6,FGF6,P10767
+SL000426,Fibronectin,Fibronectin,FN1,P02751
+SL000674,FST,Follistatin,FST,P19883
+SL004068,Granzyme B,Granzyme B,GZMB,P10144
+SL000138,HB-EGF,Heparin-binding EGF-like growth factor,HBEGF,Q99075
+SL000461,IgE,Immunoglobulin E,IGHE IGK IGL,P01854
+SL004353,IL-17D,Interleukin-17D,IL17D,Q8TAD2
+SL004351,IL-17E,Interleukin-25,IL25,Q9H293
+SL004346,IL-20,Interleukin-20,IL20,Q9NYY1
+SL001943,IL-6 sRa,Interleukin-6 receptor subunit alpha,IL6R,P08887
+SL000483,IL-7,Interleukin-7,IL7,P13232
+SL003183,IP-10,C-X-C motif chemokine 10,CXCL10,P02778
+SL003186,Lymphotactin,Lymphotactin,XCL1,P47992
+SL000517,MCP-4,C-C motif chemokine 13,CCL13,Q99616
+SL004359,Neurotrophin-3,Neurotrophin-3,NTF3,P20783
+SL004360,Neurotrophin-5,Neurotrophin-4,NTF4,P34130
+SL002755,PAPP-A,Pappalysin-1,PAPPA,Q13219
+SL000537,PDGF-BB,Platelet-derived growth factor subunit B,PDGFB,P01127
+SL000540,Plasmin,Plasmin,PLG,P00747
+SL000541,Plasminogen,Plasminogen,PLG,P00747
+SL000545,Prekallikrein,Plasma kallikrein,KLKB1,P03952
+SL018548,alpha-1-antichymotrypsin complex,alpha-1-antichymotrypsin complex,SERPINA3,P07288 P01011
+SL000560,P-Selectin,P-Selectin,SELP,P16109
+SL003198,Tenascin,Tenascin,TNC,P24821
+SL000088,TGF-b2,Transforming growth factor beta-2,TGFB2,P61812
+SL000586,Thrombin,Thrombin,F2,P00734
+SL000613,uPA,Urokinase-type plasminogen activator,PLAU,P00749
+SL000415,Factor H,Complement factor H,CFH,P08603
+SL000124,MMP-2,72 kDa type IV collagenase,MMP2,P08253
+SL000601,Transferrin,Serotransferrin,TF,P02787
+SL002093,Histone H2A.z,Histone H2A.z,H2AFZ,P0C0S5
+SL000587,Thyroglobulin,Thyroglobulin,TG,P01266
+SL017611,14-3-3,14-3-3 protein family,YWHAB YWHAE YWHAG YWHAH YWHAQ YWHAZ SFN,P31946 P62258 P61981 Q04917 P27348 P63104 P31947
+SL008378,4EBP2,Eukaryotic translation initiation factor 4E-binding protein 2,EIF4EBP2,Q13542
+SL000247,6-Phosphogluconate dehydrogenase,"6-phosphogluconate dehydrogenase, decarboxylating",PGD,P52209
+SL003658,Aflatoxin B1 aldehyde reductase,Aflatoxin B1 aldehyde reductase member 2,AKR7A2,O43488
+SL008039,AK1A1,Alcohol dehydrogenase [NADP(+)],AKR1A1,P14550
+SL011769,AN32B,Acidic leucine-rich nuclear phosphoprotein 32 family member B,ANP32B,Q92688
+SL004920,Cofilin-1,Cofilin-1,CFL1,P23528
+SL004757,DRG-1,Vacuolar protein sorting-associated protein VTA1 homolog,VTA1,Q9NP79
+SL009207,Dynactin subunit 2,Dynactin subunit 2,DCTN2,Q13561
+SL012188,EP15R,Epidermal growth factor receptor substrate 15-like 1,EPS15L1,Q9UBC2
+SL004795,ERAB,3-hydroxyacyl-CoA dehydrogenase type-2,HSD17B10,Q99714
+SL005588,FER,Tyrosine-protein kinase Fer,FER,P16591
+SL007022,HNRPQ,Heterogeneous nuclear ribonucleoprotein Q,SYNCRIP,O60506
+SL004899,HSP70 protein 8,Heat shock cognate 71 kDa protein,HSPA8,P11142
+SL011211,IF4G2,Eukaryotic translation initiation factor 4 gamma 2,EIF4G2,P78344
+SL003304,IGF-I sR,Insulin-like growth factor 1 receptor,IGF1R,P08069
+SL004146,IL-1 R4,Interleukin-1 receptor-like 1,IL1RL1,Q01638
+SL011770,LCMT1,Leucine carboxyl methyltransferase 1,LCMT1,Q9UIC8
+SL012168,LIN7B,Protein lin-7 homolog B,LIN7B,Q9HAP6
+SL002650,M2-PK,Pyruvate kinase PKM,PKM2,P14618
+SL001999,MDM2,E3 ubiquitin-protein ligase Mdm2,MDM2,Q00987
+SL004154,NCAM-L1,Neural cell adhesion molecule L1,L1CAM,P32004
+SL004921,NDP kinase B,Nucleoside diphosphate kinase B,NME2,P22392
+SL006268,NSF1C,NSFL1 cofactor p47,NSFL1C,Q9UNZ2
+SL003687,Nucleoside diphosphate kinase A,Nucleoside diphosphate kinase A,NME1,P15531
+SL011768,NUDC3,NudC domain-containing protein 3,NUDCD3,Q8IVD9
+SL008331,PA2G4,Proliferation-associated protein 2G4,PA2G4,Q9UQ80
+SL005493,paraoxonase 1,Serum paraoxonase/arylesterase 1,PON1,P27169
+SL011772,PESC,Pescadillo homolog,PES1,O00541
+SL006705,PFD5,Prefoldin subunit 5,PFDN5,Q99471
+SL000539,PHI,Glucose-6-phosphate isomerase,GPI,P06744
+SL005358,prostatic binding protein,Phosphatidylethanolamine-binding protein 1,PEBP1,P30086
+SL004901,Protein disulfide-isomerase,Protein disulfide-isomerase,P4HB,P07237
+SL008865,PSA2,Proteasome subunit alpha type-2,PSMA2,P25787
+SL005034,RAN,GTP-binding nuclear protein Ran,RAN,P62826
+SL011535,RBM39,RNA-binding protein 39,RBM39,Q14498
+SL011202,SNAA,Alpha-soluble NSF attachment protein,NAPA,P54920
+SL006088,Sphingosine kinase 1,Sphingosine kinase 1,SPHK1,Q9NYA1
+SL005115,Spondin-1,Spondin-1,SPON1,Q9HCB6
+SL000057,Thymidine kinase,"Thymidine kinase, cytosolic",TK1,P04183
+SL006698,"transcription factor MLR1, isoform CRA_b",Ligand-dependent nuclear receptor corepressor-like protein,LCORL,Q8N3X6
+SL003655,Transketolase,Transketolase,TKT,P29401
+SL004812,Triosephosphate isomerase,Triosephosphate isomerase,TPI1,P60174
+SL011809,XTP3A,dCTP pyrophosphatase 1,DCTPP1,Q9H773
+SL004940,PTP-1C,Tyrosine-protein phosphatase non-receptor type 6,PTPN6,P29350
+SL013489,AMNLS,Protein amnionless,AMN,Q9BXJ7
+SL008516,CYTT,Cystatin-SA,CST2,P09228
+SL013490,BOC,Brother of CDO,BOC,Q9BWV1
+SL000062,PSA,Prostate-specific antigen,KLK3,P07288
+SL013488,CLC1B,C-type lectin domain family 1 member B,CLEC1B,Q9P126
+SL000572,SAA,Serum amyloid A-1 protein,SAA1,P0DJI8
+SL000051,CRP,C-reactive protein,CRP,P02741
+SL002922,sICAM-1,Intercellular adhesion molecule 1,ICAM1,P05362
+SL007752,DAPK2,Death-associated protein kinase 2,DAPK2,Q9UIK4
+SL013570,DYRK3,Dual specificity tyrosine-phosphorylation-regulated kinase 3,DYRK3,O43781
+SL000305,b-NGF,beta-nerve growth factor,NGF,P01138
+SL004837,Activin AB,Inhibin beta A chain:Inhibin beta B chain heterodimer,INHBA INHBB,P08476 P09529
+SL007003,DHH,Desert hedgehog protein N-product,DHH,O43323
+SL005161,FGF-12,Fibroblast growth factor 12,FGF12,P61328
+SL004334,FGF-16,Fibroblast growth factor 16,FGF16,O43320
+SL014308,FGF-8A,Fibroblast growth factor 8 isoform A,FGF8,P55075
+SL004348,IFN-lambda 1,Interferon lambda-1,IFNL1,Q8IU54
+SL004349,IFN-lambda 2,Interferon lambda-2,IFNL2,Q8IZJ0
+SL005202,MSP,Hepatocyte growth factor-like protein,MST1,P26927
+SL001888,SLPI,Antileukoproteinase,SLPI,P03973
+SL004484,SP-D,Pulmonary surfactant-associated protein D,SFTPD,P35247
+SL009988,ADAM12,Disintegrin and metalloproteinase domain-containing protein 12,ADAM12,O43184
+SL003674,BCL2-like 1 protein,Bcl-2-like protein 1,BCL2L1,Q07817
+SL013988,CHST2,Carbohydrate sulfotransferase 2,CHST2,Q9Y4C5
+SL014130,CHST6,Carbohydrate sulfotransferase 6,CHST6,Q9GZX3
+SL006713,Collectin Kidney 1,Collectin-11,COLEC11,Q9BWP8
+SL009045,ENPP7,Ectonucleotide pyrophosphatase/phosphodiesterase family member 7,ENPP7,Q6UWV6
+SL014093,ENTP3,Ectonucleoside triphosphate diphosphohydrolase 3,ENTPD3,O75355
+SL014028,ENTP5,Ectonucleoside triphosphate diphosphohydrolase 5,ENTPD5,O75356
+SL014088,FCRL3,Fc receptor-like protein 3,FCRL3,Q96P31
+SL007024,GREM1,Gremlin-1,GREM1,O60565
+SL009791,hnRNP A/B,Heterogeneous nuclear ribonucleoprotein A/B,HNRNPAB,Q99729
+SL014096,LRRT1,Leucine-rich repeat transmembrane neuronal protein 1,LRRTM1,Q86UE6
+SL014108,LRRT3,Leucine-rich repeat transmembrane neuronal protein 3,LRRTM3,Q86VH5
+SL006523,MFGM,Lactadherin,MFGE8,Q08431
+SL014069,PCSK7,Proprotein convertase subtilisin/kexin type 7,PCSK7,Q16549
+SL006998,PDPK1,3-phosphoinositide-dependent protein kinase 1,PDPK1,O15530
+SL013754,RASA1,Ras GTPase-activating protein 1,RASA1,P20936
+SL001753,Sialoadhesin,Sialoadhesin,SIGLEC1,Q9BZZ2
+SL005488,SPARCL1,SPARC-like protein 1,SPARCL1,Q14515
+SL014029,SPHK2,Sphingosine kinase 2,SPHK2,Q9NRA0
+SL007502,ST4S6,Carbohydrate sulfotransferase 15,CHST15,Q7LFX5
+SL008945,TGM3,Protein-glutamine gamma-glutamyltransferase E,TGM3,Q08188
+SL004908,Tropomyosin 2,Tropomyosin beta chain,TPM2,P07951
+SL004070,Ubiquitin,Ubiquitin,RPS27A,P62979
+SL010519,ZAP70,Tyrosine-protein kinase ZAP-70,ZAP70,P43403
+SL000308,C1-Esterase Inhibitor,Plasma protease C1 inhibitor,SERPING1,P05155
+SL000314,C3b,Complement C3b,C3,P01024
+SL000316,C4,Complement C4,C4A C4B,P0C0L4 P0C0L5
+SL000321,"C5b, 6 Complex",Complement C5b-C6 complex,C5 C6,P01031 P13671
+SL001691,FGF7,Fibroblast growth factor 7,FGF7,P21781
+SL005187,IL-3 Ra,Interleukin-3 receptor subunit alpha,IL3RA,P26951
+SL005188,IL-5 Ra,Interleukin-5 receptor subunit alpha,IL5RA,Q01344
+SL000470,IL-11,Interleukin-11,IL11,P20809
+SL005184,IL-23,Interleukin-23,IL12B IL23A,P29460 Q9NPF7
+SL017189,"Kininogen, HMW",Kininogen-1,KNG1,P01042
+SL000522,MMP-12,Macrophage metalloelastase,MMP12,P39900
+SL003764,NCAM-120,"Neural cell adhesion molecule 1, 120 kDa isoform",NCAM1,P13591
+SL000535,PDGF-AA,Platelet-derived growth factor subunit A,PDGFA,P04085
+SL004363,SCGF-alpha,Stem Cell Growth Factor-alpha,CLEC11A,Q9Y240
+SL012740,ATS15,A disintegrin and metalloproteinase with thrombospondin motifs 15,ADAMTS15,Q8TE58
+SL012822,BSSP4,Brain-specific serine protease 4,PRSS22,Q9GZN4
+SL008644,BST1,ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 2,BST1,Q10588
+SL009768,CBX5,Chromobox protein homolog 5,CBX5,P45973
+SL014092,CDON,Cell adhesion molecule-related/down-regulated by oncogenes,CDON,Q4KMG0
+SL001896,Clusterin,Clusterin,CLU,P10909
+SL014048,CONA1,Collagen alpha-1(XXIII) chain,COL23A1,Q86Y22
+SL004708,CTAP-III,Connective tissue-activating peptide III,PPBP,P02775
+SL006197,DnaJ homolog,Mitochondrial import inner membrane translocase subunit TIM14,DNAJC19,Q96DA6
+SL008822,EMR2,EGF-like module-containing mucin-like hormone receptor-like 2,EMR2,Q9UHX3
+SL014071,FLRT1,Leucine-rich repeat transmembrane protein FLRT1,FLRT1,Q9NZU1
+SL005575,Fucosyltransferase 3,Galactoside 3(4)-L-fucosyltransferase,FUT3,P21217
+SL014008,FUT5,"Alpha-(1,3)-fucosyltransferase 5",FUT5,Q11128
+SL014094,GP114,Probable G-protein coupled receptor 114,GPR114,Q8IZF4
+SL014129,H6ST1,Heparan-sulfate 6-O-sulfotransferase 1,HS6ST1,O60243
+SL014009,HDGR2,Hepatoma-derived growth factor-related protein 2,HDGFRP2,Q7Z4V5
+SL013548,IL-34,Interleukin-34,IL34,Q6ZMJ4
+SL014111,KIRR3,Kin of IRRE-like protein 3,KIRREL3,Q8IZU9
+SL013969,KYNU,Kynureninase,KYNU,Q16719
+SL004299,Livin B,Baculoviral IAP repeat-containing protein 7 Isoform beta,BIRC7,Q96CA5
+SL012457,NXPH1,Neurexophilin-1,NXPH1,P58417
+SL012108,PLCG1,"1-phosphatidylinositol 4,5-bisphosphate phosphodiesterase gamma-1",PLCG1,P19174
+SL006406,PLXC1,Plexin-C1,PLXNC1,O60486
+SL013989,RSPO2,R-spondin-2,RSPO2,Q6UXX9
+SL014468,SH21A,SH2 domain-containing protein 1A,SH2D1A,O60880
+SL014070,SLIK5,SLIT and NTRK-like protein 5,SLITRK5,O94991
+SL014091,SORC2,VPS10 domain-containing receptor SorCS2,SORCS2,Q96PQ0
+SL011499,PH,Pancreatic hormone,PPY,P01298
+SL011508,PACAP-27,Pituitary adenylate cyclase-activating polypeptide 27,ADCYAP1,P18509
+SL011498,PACAP-38,Pituitary adenylate cyclase-activating polypeptide 38,ADCYAP1,P18509
+SL000087,IL-6,Interleukin-6,IL6,P05231
+SL008085,3HIDH,"3-hydroxyisobutyrate dehydrogenase, mitochondrial",HIBADH,P31937
+SL001774,FABP,"Fatty acid-binding protein, heart",FABP3,P05413
+SL001726,GM-CSF,Granulocyte-macrophage colony-stimulating factor,CSF2,P04141
+SL000597,TNF-b,Lymphotoxin-alpha,LTA,P01374
+SL010830,41,Protein 4.1,EPB41,P11171
+SL004253,17-beta-HSD 1,Estradiol 17-beta-dehydrogenase 1,HSD17B1,P14061
+SL005361,Apo D,Apolipoprotein D,APOD,P05090
+SL000479,IL-3,Interleukin-3,IL3,P08700
+SL007869,PPIB,Peptidyl-prolyl cis-trans isomerase B,PPIB,P23284
+SL003524,Protein disulfide isomerase A3,Protein disulfide-isomerase A3,PDIA3,P30101
+SL006119,TFF3,Trefoil factor 3,TFF3,Q07654
+SL004742,Afamin,Afamin,AFM,P43652
+SL008590,Olfactomedin-4,Olfactomedin-4,OLFM4,Q6UX06
+SL012754,ASM3A,Acid sphingomyelinase-like phosphodiesterase 3a,SMPDL3A,Q92484
+SL016129,FAM107B,Protein FAM107B,FAM107B,Q9H098
+SL005572,Gelsolin,Gelsolin,GSN,P06396
+SL000347,CBG,Corticosteroid-binding globulin,SERPINA6,P08185
+SL007871,Cytidylate kinase,UMP-CMP kinase,CMPK1,P30085
+SL016148,C34 gp41 HIV Fragment,"gp41 C34 peptide, HIV",Human-virus,Q70626
+SL007153,PERL,Lactoperoxidase,LPO,P22079
+SL008072,CO8A1,Collagen alpha-1(VIII) chain,COL8A1,P27658
+SL004739,ITI heavy chain H4,Inter-alpha-trypsin inhibitor heavy chain H4,ITIH4,Q14624
+SL016128,TXD12,Thioredoxin domain-containing protein 12,TXNDC12,O95881
+SL001737,STRATIFIN,14-3-3 protein sigma,SFN,P31947
+SL002823,sL-Selectin,L-Selectin,SELL,P14151
+SL004156,TRAIL R1,Tumor necrosis factor receptor superfamily member 10A,TNFRSF10A,O00220
+SL002654,Epithelial cell kinase,Ephrin type-A receptor 2,EPHA2,P29317
+SL001729,G-CSF,Granulocyte colony-stimulating factor,CSF3,P09919
+SL000070,Glypican 3,Glypican-3,GPC3,P51654
+SL000125,IL-1a,Interleukin-1 alpha,IL1A,P01583
+SL004080,BMPR1A,Bone morphogenetic protein receptor type-1A,BMPR1A,P36894
+SL004133,BMP RII,Bone morphogenetic protein receptor type-2,BMPR2,Q13873
+SL004160,TrkB,BDNF/NT-3 growth factors receptor,NTRK2,Q16620
+SL003310,VEGF121,"Vascular endothelial growth factor A, isoform 121",VEGFA,P15692
+SL000003,Angiogenin,Angiogenin,ANG,P03950
+SL003362,C3d,Complement C3d fragment,C3,P01024
+SL000357,Coagulation Factor IX,Coagulation factor IX,F9,P00740
+SL000360,Coagulation Factor X,Coagulation Factor X,F10,P00742
+SL007756,GDF2,Growth/differentiation factor 2,GDF2,Q9UK05
+SL000021,Insulin,Insulin,INS,P01308
+SL000516,MCP-3,C-C motif chemokine 7,CCL7,P80098
+SL009951,WNT7A,Protein Wnt-7a,WNT7A,O00755
+SL003461,ACTH,Corticotropin,POMC,P01189
+SL000433,Glucagon,Glucagon,GCG,P01275
+SL000313,C3a,C3a anaphylatoxin,C3,P01024
+SL003657,Calcineurin,Calcineurin,PPP3CA PPP3R1,Q08209 P63098
+SL003710,Caspase-2,Caspase-2,CASP2,P42575
+SL004814,Coactosin-like protein,Coactosin-like protein,COTL1,Q14019
+SL000622,Coagulation Factor V,Coagulation Factor V,F5,P12259
+SL000022,D-dimer,D-dimer,FGA FGB FGG,P02671 P02675 P02679
+SL004482,Endoglin,Endoglin,ENG,P17813
+SL005167,Galectin-8,Galectin-8,LGALS8,O00214
+SL004064,GIB,Phospholipase A2,PLA2G1B,P04054
+SL003643,Glutathione S-transferase Pi,Glutathione S-transferase P,GSTP1,P09211
+SL000280,GOT1,"Aspartate aminotransferase, cytoplasmic",GOT1,P17174
+SL003300,HCC-4,C-C motif chemokine 16,CCL16,O15467
+SL001766,HCG,Human Chorionic Gonadotropin,CGA CGB,P01215 P01233
+SL000836,Hemoglobin,Hemoglobin,HBA1 HBB,P69905 P68871
+SL000460,IgD,Immunoglobulin D,IGHD IGK IGL,P01880
+SL003182,Integrin aVb5,Integrin alpha-V: beta-5 complex,ITGAV ITGB5,P06756 P18084
+SL004714,LIF sR,Leukemia inhibitory factor receptor,LIFR,P42702
+SL000510,Lysozyme,Lysozyme C,LYZ,P61626
+SL003189,MIP-3b,C-C motif chemokine 19,CCL19,Q99731
+SL005201,MIS,Muellerian-inhibiting factor,AMH,P03971
+SL000521,MMP-1,Interstitial collagenase,MMP1,P03956
+SL000523,MMP-13,Collagenase 3,MMP13,P45452
+SL005102,SHBG,Sex hormone-binding globulin,SHBG,P04278
+SL005789,Stanniocalcin-1,Stanniocalcin-1,STC1,P52823
+SL000024,TF,Tissue Factor,F3,P13726
+SL000139,EPI,Epiregulin,EREG,O14944
+SL004605,40S ribosomal protein SA,40S ribosomal protein SA,RPSA,P08865
+SL004925,AGR2,Anterior gradient protein 2 homolog,AGR2,O95994
+SL004208,annexin I,Annexin A1,ANXA1,P04083
+SL004209,annexin II,Annexin A2,ANXA2,P07355
+SL012538,ARMEL,Cerebral dopamine neurotrophic factor,CDNF,Q49AH0
+SL011708,ARP19,cAMP-regulated phosphoprotein 19,ARPP19,P56211
+SL007729,ARTS1,Endoplasmic reticulum aminopeptidase 1,ERAP1,Q9NZ08
+SL005675,ATP synthase beta chain,"ATP synthase subunit beta, mitochondrial",ATP5B,P06576
+SL008177,C1QBP,"Complement component 1 Q subcomponent-binding protein, mitochondrial",C1QBP,Q07021
+SL008099,CAPG,Macrophage-capping protein,CAPG,P40121
+SL004866,Carbonic anhydrase I,Carbonic anhydrase 1,CA1,P00915
+SL000339,carbonic anhydrase II,Carbonic anhydrase 2,CA2,P00918
+SL008380,CATZ,Cathepsin Z,CTSZ,Q9UBR2
+SL003728,cIAP-2,Baculoviral IAP repeat-containing protein 3,BIRC3,Q13489
+SL013240,CRK,Adapter molecule crk,CRK,P46108
+SL011628,DBNL,Drebrin-like protein,DBNL,Q9UJU6
+SL008178,DERM,Dermatopontin,DPT,Q07507
+SL008709,DSC3,Desmocollin-3,DSC3,Q14574
+SL004458,Elafin,Elafin,PI3,P19957
+SL003522,ERP29,Endoplasmic reticulum resident protein 29,ERP29,P30040
+SL006378,Esterase D,S-formylglutathione hydrolase,ESD,P10768
+SL005352,FABPE,"Fatty acid-binding protein, epidermal",FABP5,Q01469
+SL012248,FAK1,Focal adhesion kinase 1,PTK2,Q05397
+SL010373,FCAR,Immunoglobulin alpha Fc receptor,FCAR,P24071
+SL002036,FGFR4,Fibroblast growth factor receptor 4,FGFR4,P22455
+SL003341,Fibrinogen g-chain dimer,Fibrinogen gamma chain,FGG,P02679
+SL006460,GP1BA,Platelet glycoprotein Ib alpha chain,GP1BA,P07359
+SL012469,GPC5,Glypican-5,GPC5,P78333
+SL007173,GRN,Granulins,GRN,P28799
+SL000670,GSTA3,Glutathione S-transferase A3,GSTA3,Q16772
+SL002756,hnRNP K,Heterogeneous nuclear ribonucleoprotein K,HNRNPK,P61978
+SL003930,HPG-,15-hydroxyprostaglandin dehydrogenase [NAD(+)],HPGD,P15428
+SL006448,HRG,Histidine-rich glycoprotein,HRG,P04196
+SL011616,IF4A3,Eukaryotic initiation factor 4A-III,EIF4A3,P38919
+SL007025,JAK2,Tyrosine-protein kinase JAK2,JAK2,O60674
+SL006522,LG3BP,Galectin-3-binding protein,LGALS3BP,Q08380
+SL001973,Mammaglobin 2,Mammaglobin-B,SCGB2A1,O75556
+SL002646,MMP-14,Matrix metalloproteinase-14,MMP14,P50281
+SL007453,MK11,Mitogen-activated protein kinase 11,MAPK11,Q15759
+SL007281,MK12,Mitogen-activated protein kinase 12,MAPK12,P53778
+SL006993,MK13,Mitogen-activated protein kinase 13,MAPK13,O15264
+SL006920,MAPK14,Mitogen-activated protein kinase 14,MAPK14,Q16539
+SL001815,Mn SOD,"Superoxide dismutase [Mn], mitochondrial",SOD2,P04179
+SL005846,Moesin,Moesin,MSN,P26038
+SL003685,PBEF,Nicotinamide phosphoribosyltransferase,NAMPT,P43490
+SL004296,"Myokinase, human",Adenylate kinase isoenzyme 1,AK1,P00568
+SL004915,NCC27,Chloride intracellular channel protein 1,CLIC1,O00299
+SL006091,NCK1,Cytoplasmic protein NCK1,NCK1,P16333
+SL003440,PAFAH,Platelet-activating factor acetylhydrolase,PLA2G7,Q13093
+SL008933,PARK7,Protein DJ-1,PARK7,Q99497
+SL004932,Peroxiredoxin-5,"Peroxiredoxin-5, mitochondrial",PRDX5,P30044
+SL005694,Peroxiredoxin-6,Peroxiredoxin-6,PRDX6,P30041
+SL002803,PGP9.5,Ubiquitin carboxyl-terminal hydrolase isozyme L1,UCHL1,P09936
+SL003653,phosphoglycerate kinase 1,Phosphoglycerate kinase 1,PGK1,P00558
+SL004914,PPase,Inorganic pyrophosphatase,PPA1,Q15181
+SL008176,PSME1,Proteasome activator complex subunit 1,PSME1,Q06323
+SL009792,PUR8,Adenylosuccinate lyase,ADSL,P30566
+SL002522,Rb,Retinoblastoma-associated protein,RB1,P06400
+SL008059,RS3,40S ribosomal protein S3,RPS3,P23396
+SL005764,sCD163,Scavenger receptor cysteine-rich type 1 protein M130,CD163,Q86VB7
+SL006528,SEPR,Seprase,FAP,Q12884
+SL006629,SIRT2,NAD-dependent protein deacetylase sirtuin-2,SIRT2,Q8IXJ6
+SL008190,SPTA2,"Spectrin alpha chain, non-erythrocytic 1",SPTAN1,Q13813
+SL009868,SSRP1,FACT complex subunit SSRP1,SSRP1,Q08945
+SL004737,Tropomyosin 1 alpha chain,Tropomyosin alpha-1 chain,TPM1,P09493
+SL010388,Trypsin 2,Trypsin-2,PRSS2,P07478
+SL000142,TS,Thymidylate synthase,TYMS,P04818
+SL004782,TSG-6,Tumor necrosis factor-inducible gene 6 protein,TNFAIP6,P98066
+SL007464,AMHR2,Anti-Muellerian hormone type-2 receptor,AMHR2,Q16671
+SL004852,B7-H1,Programmed cell death 1 ligand 1,CD274,Q9NZQ7
+SL004853,B7-H2,ICOS ligand,ICOSLG,O75144
+SL011100,CD226,CD226 antigen,CD226,Q15762
+SL014270,CLM6,CMRF35-like molecule 6,CD300C,Q08708
+SL014208,CRTAM,Cytotoxic and regulatory T-cell molecule,CRTAM,O95727
+SL004556,DAF,Complement decay-accelerating factor,CD55,P08174
+SL003739,DcR3,Tumor necrosis factor receptor superfamily member 6B,TNFRSF6B,O95407
+SL004857,Desmoglein-2,Desmoglein-2,DSG2,Q14126
+SL004791,DR3,Tumor necrosis factor receptor superfamily member 25,TNFRSF25,Q93038
+SL014294,EPHAA,Ephrin type-A receptor 10,EPHA10,Q5JZY3
+SL007179,EPHB2,Ephrin type-B receptor 2,EPHB2,P29323
+SL008414,EphB6,Ephrin type-B receptor 6,EPHB6,O15197
+SL004859,GITR,Tumor necrosis factor receptor superfamily member 18,TNFRSF18,Q9Y5U5
+SL007429,GPNMB,Transmembrane glycoprotein NMB,GPNMB,Q14956
+SL004849,IL-1 sR9,X-linked interleukin-1 receptor accessory protein-like 2,IL1RAPL2,Q9NP60
+SL005174,IL-17B R,interleukin-17 receptor B,IL17RB,Q9NRM6
+SL005181,IL-20 Ra,Interleukin-20 receptor subunit alpha,IL20RA,Q9UHF4
+SL005183,IL-22BP,Interleukin-22 receptor subunit alpha-2,IL22RA2,Q969J5
+SL005185,IL-23 R,Interleukin-23 receptor,IL23R,Q5VWK5
+SL005189,IL-7 Ra,Interleukin-7 receptor subunit alpha,IL7R,P16871
+SL005190,ILT-2,Leukocyte immunoglobulin-like receptor subfamily B member 1,LILRB1,Q8NHL6
+SL005191,ILT-4,Leukocyte immunoglobulin-like receptor subfamily B member 2,LILRB2,Q8N423
+SL007328,JAG1,Protein jagged-1,JAG1,P78504
+SL007774,JAG2,Protein jagged-2,JAG2,Q9Y219
+SL009202,JAML1,Junctional adhesion molecule-like,AMICA1,Q86YT9
+SL012698,KI2L4,Killer cell immunoglobulin-like receptor 2DL4,KIR2DL4,Q99706
+SL014269,KI3L2,Killer cell immunoglobulin-like receptor 3DL2,KIR3DL2,P43630
+SL014289,KI3S1,Killer cell immunoglobulin-like receptor 3DS1,KIR3DS1,Q14943
+SL014209,KLRF1,Killer cell lectin-like receptor subfamily F member 1,KLRF1,Q9NZS2
+SL005195,LAG-3,Lymphocyte activation gene 3 protein,LAG3,P18627
+SL005197,LIMP II,Lysosome membrane protein 2,SCARB2,Q14108
+SL005200,MICB,MHC class I polypeptide-related sequence B,MICB,Q29980
+SL014288,MO2R1,Cell surface glycoprotein CD200 receptor 1,CD200R1,Q8TD46
+SL005207,NKp46,Natural cytotoxicity triggering receptor 1,NCR1,O76036
+SL005208,Nogo Receptor,Reticulon-4 receptor,RTN4R,Q9BZR6
+SL007356,NOTC2,Neurogenic locus notch homolog protein 2,NOTCH2,Q04721
+SL005703,Notch 1,Neurogenic locus notch homolog protein 1,NOTCH1,P46531
+SL005209,Notch-3,Neurogenic locus notch homolog protein 3,NOTCH3,Q9UM47
+SL005210,Nr-CAM,Neuronal cell adhesion molecule,NRCAM,Q92823
+SL009054,NRX1B,Neurexin-1-beta,NRXN1,P58400
+SL008728,NRX3B,Neurexin-3-beta,NRXN3,Q9HDB5
+SL014268,OX2G,OX-2 membrane glycoprotein,CD200,P41217
+SL005212,Prolactin Receptor,Prolactin receptor,PRLR,P16471
+SL005213,RELT,Tumor necrosis factor receptor superfamily member 19L,RELT,Q969Z4
+SL007680,ROBO2,Roundabout homolog 2,ROBO2,Q9HCK4
+SL014148,ROBO3,Roundabout homolog 3,ROBO3,Q96MS0
+SL008309,RTN4,Reticulon-4,RTN4,Q9NQC3
+SL005214,Semaphorin-6A,Semaphorin-6A,SEMA6A,Q9H2E6
+SL005169,sICAM-5,Intercellular adhesion molecule 5,ICAM5,Q9UMF0
+SL014292,SIG14,Sialic acid-binding Ig-like lectin 14,SIGLEC14,Q08ET2
+SL014228,SLAF6,SLAM family member 6,SLAMF6,Q96DU3
+SL005221,SREC-I,Scavenger receptor class F member 1,SCARF1,Q14162
+SL005222,SREC-II,Scavenger receptor class F member 2,SCARF2,Q96GP6
+SL004863,TAJ,Tumor necrosis factor receptor superfamily member 19,TNFRSF19,Q9NS68
+SL005223,TCCR,Interleukin-27 receptor subunit alpha,IL27RA,Q6UWB1
+SL002078,TGF-b R II,TGF-beta receptor type-2,TGFBR2,P37173
+SL007547,TIMD3,Hepatitis A virus cellular receptor 2,HAVCR2,Q8TDQ0
+SL004366,TWEAKR,Tumor necrosis factor receptor superfamily member 12A,TNFRSF12A,Q9NP84
+SL005230,UNC5H3,Netrin receptor UNC5C,UNC5C,O95185
+SL005231,UNC5H4,Netrin receptor UNC5D,UNC5D,Q6UXZ4
+SL011406,PDE7A,"High affinity cAMP-specific 3',5'-cyclic phosphodiesterase 7A",PDE7A,Q13946
+SL016548,AMPK a1b1g1,AMP Kinase (alpha1beta1gamma1),PRKAA1 PRKAB1 PRKAG1,Q13131 Q9Y478 P54619
+SL002542,K-ras,GTPase KRas,KRAS,P01116
+SL006476,NMT1,Glycylpeptide N-tetradecanoyltransferase 1,NMT1,P30419
+SL016554,PDE9A,"High affinity cGMP-specific 3',5'-cyclic phosphodiesterase 9A",PDE9A,O76083
+SL007373,PPID,Peptidyl-prolyl cis-trans isomerase D,PPID,Q08752
+SL005308,PSME3,Proteasome activator complex subunit 3,PSME3,P61289
+SL015728,GCKR,Glucokinase regulatory protein,GCKR,Q14397
+SL016550,CK2-A1:B,Casein kinase II 2-alpha:2-beta heterotetramer,CSNK2A1 CSNK2B,P68400 P67870
+SL016551,CK2-A2:B,Casein kinase II 2-alpha':2-beta heterotetramer,CSNK2A2 CSNK2B,P19784 P67870
+SL006921,PDK1,"[Pyruvate dehydrogenase (acetyl-transferring)] kinase isozyme 1, mitochondrial",PDK1,Q15118
+SL006189,KIF23,Kinesin-like protein KIF23,KIF23,Q02241
+SL014735,IMDH1,Inosine-5'-monophosphate dehydrogenase 1,IMPDH1,P20839
+SL016557,HMGR,3-hydroxy-3-methylglutaryl-coenzyme A reductase,HMGCR,P04035
+SL012707,PCSK9,Proprotein convertase subtilisin/kexin type 9,PCSK9,Q8NBP7
+SL007145,NR1D1,Nuclear receptor subfamily 1 group D member 1,NR1D1,P20393
+SL013928,PPIE,Peptidyl-prolyl cis-trans isomerase E,PPIE,Q9UNP9
+SL007237,MP2K4,Dual specificity mitogen-activated protein kinase kinase 4,MAP2K4,P45985
+SL004716,JNK2,Mitogen-activated protein kinase 9,MAPK9,P45984
+SL016549,AMPK a2b2g1,AMP Kinase (alpha2beta2gamma1),PRKAA2 PRKAB2 PRKAG1,P54646 O43741 P54619
+SL005730,cGMP-stimulated PDE,"cGMP-dependent 3',5'-cyclic phosphodiesterase",PDE2A,O00408
+SL005793,Cyclophilin F,"Peptidyl-prolyl cis-trans isomerase F, mitochondrial",PPIF,P30405
+SL016566,DRAK2,Serine/threonine-protein kinase 17B,STK17B,O94768
+SL010928,IMDH2,Inosine-5'-monophosphate dehydrogenase 2,IMPDH2,P12268
+SL016555,PDE11,"Dual 3',5'-cyclic-AMP and -GMP phosphodiesterase 11A",PDE11A,Q9HCR9
+SL016553,PDE3A,"cGMP-inhibited 3',5'-cyclic phosphodiesterase A",PDE3A,Q14432
+SL011404,PDE4D,"cAMP-specific 3',5'-cyclic phosphodiesterase 4D",PDE4D,Q08499
+SL011405,PDE5A,"cGMP-specific 3',5'-cyclic phosphodiesterase",PDE5A,O76074
+SL016567,TAK1-TAB1,Mitogen-activated protein kinase kinase kinase 7:TGF-beta-activated kinase 1 and MAP3K7-binding protein 1 fusion,MAP3K7 TAB1,O43318 Q15750
+SL007181,TYK2,Non-receptor tyrosine-protein kinase TYK2,TYK2,P29597
+SL010488,ABL2,Abelson tyrosine-protein kinase 2,ABL2,P42684
+SL014470,BCAR3,Breast cancer anti-estrogen resistance protein 3,BCAR3,O75815
+SL003520,calreticulin,Calreticulin,CALR,P27797
+SL005725,GRB2-related adapter protein 2,GRB2-related adapter protein 2,GRAP2,O75791
+SL003331,MMP-16,Matrix metalloproteinase-16,MMP16,P51512
+SL014469,SHC1,SHC-transforming protein 1,SHC1,P29353
+SL016563,GHC2,Mitochondrial glutamate carrier 2,SLC25A18,Q9H1K4
+SL000406,Eotaxin,Eotaxin,CCL11,P51671
+SL004400,Coagulation Factor IXab,Coagulation factor IXab,F9,P00740
+SL000401,Elastase,Neutrophil elastase,ELANE,P08246
+SL000277,Apo E2,Apolipoprotein E (isoform E2),APOE,P02649
+SL000558,Prothrombin,Prothrombin,F2,P00734
+SL007195,CD70,CD70 antigen,CD70,P32970
+SL003647,annexin VI,Annexin A6,ANXA6,P08133
+SL004131,B7-2,T-lymphocyte activation antigen CD86,CD86,P42081
+SL004477,calgranulin B,Protein S100-A9,S100A9,P06702
+SL003717,Caspase-10,Caspase-10,CASP10,Q92851
+SL008703,CBPE,Carboxypeptidase E,CPE,P16870
+SL006675,CKAP2,Cytoskeleton-associated protein 2,CKAP2,Q8WWK9
+SL011808,CPNE1,Copine-1,CPNE1,Q99829
+SL000130,Cyclin B1,G2/mitotic-specific cyclin-B1,CCNB1,P14635
+SL006970,DLL1,Delta-like protein 1,DLL1,O00548
+SL004891,hnRNP A2/B1,Heterogeneous nuclear ribonucleoproteins A2/B1,HNRNPA2B1,P22626
+SL004145,HVEM,Tumor necrosis factor receptor superfamily member 14,TNFRSF14,Q92956
+SL000655,Keratin 18,"Keratin, type I cytoskeletal 18",KRT18,P05783
+SL004648,LIGHT,Tumor necrosis factor ligand superfamily member 14,TNFSF14,O43557
+SL003080,MIF,Macrophage migration inhibitory factor,MIF,P14174
+SL014113,NLGNX,"Neuroligin-4, X-linked",NLGN4X,Q8N0W4
+SL008574,OMD,Osteomodulin,OMD,Q99983
+SL002702,PIM1,Serine/threonine-protein kinase pim-1,PIM1,P11309
+SL010470,Semaphorin 3E,Semaphorin-3E,SEMA3E,O15041
+SL007336,SET,Protein SET,SET,Q01105
+SL004671,BAFF Receptor,Tumor necrosis factor receptor superfamily member 13C,TNFRSF13C,Q96RJ3
+SL016130,BRF-1,Transcription factor IIIB 90 kDa subunit,BRF1,Q92994
+SL003184,sLeptin R,Leptin receptor,LEPR,P48357
+SL004871,DR6,Tumor necrosis factor receptor superfamily member 21,TNFRSF21,O75509
+SL007295,CAD15,Cadherin-15,CDH15,P55291
+SL004134,CD27,CD27 antigen,CD27,P26842
+SL003690,RANK,Tumor necrosis factor receptor superfamily member 11A,TNFRSF11A,Q9Y6Q6
+SL004594,"Troponin I, skeletal, fast twitch","Troponin I, fast skeletal muscle",TNNI2,P48788
+SL001761,Troponin I,"Troponin I, cardiac muscle",TNNI3,P19429
+SL002505,ANP,Atrial natriuretic factor,NPPA,P01160
+SL003166,ALCAM,CD166 antigen,ALCAM,Q13740
+SL010456,CYTN,Cystatin-SN,CST1,P01037
+SL011068,IL-17 RC,Interleukin-17 receptor C,IL17RC,Q8NAC3
+SL000553,PKC-B-II,Protein kinase C beta type (splice variant beta-II),PRKCB,P05771
+SL000556,PKC-G,Protein kinase C gamma type,PRKCG,P05129
+SL016928,SLAF7,SLAM family member 7,SLAMF7,Q9NQ25
+SL010516,SRCN1,Proto-oncogene tyrosine-protein kinase Src,SRC,P12931
+SL010250,Stress-induced-phosphoprotein 1,Stress-induced-phosphoprotein 1,STIP1,P31948
+SL010384,Testican-1,Testican-1,SPOCK1,Q08629
+SL010471,Testican-2,Testican-2,SPOCK2,Q92563
+SL009790,RUXF,Small nuclear ribonucleoprotein F,SNRPF,P62306

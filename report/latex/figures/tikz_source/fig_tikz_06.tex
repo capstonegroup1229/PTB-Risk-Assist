@@ -1,0 +1,46 @@
+\documentclass[12pt,border=2pt,varwidth=17cm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{\usepackage{times}}
+\usepackage{xcolor,amsmath,amssymb,tikz,pgfgantt}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.multipart,fit,calc,backgrounds}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\begin{document}
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  ent/.style={draw, fill=gray!12, minimum height=9mm, text width=20mm, align=center},
+  proc/.style={draw, circle, fill=teal!10, align=center, text width=15mm, inner sep=1pt},
+  store/.style={draw, fill=yellow!15, minimum height=6mm, text width=22mm, align=center},
+  lbl/.style={font=\tiny, fill=white, inner sep=1pt},
+  arr/.style={-{Stealth[length=1.6mm]}}]
+% ----- level 0
+\node[font=\footnotesize\bfseries] at (0,1.9) {(a) Level 0: context diagram};
+\node[ent] (U0) at (-5.0,0) {User\\(researcher)};
+\node[proc, text width=17mm] (P0) at (0,0) {0\\PTB Risk\\Assist};
+\node[ent] (E0) at (4.6,0) {Model export\\pipeline};
+\draw[arr] ([yshift=2mm]U0.east) -- node[lbl, above=1pt]{protein values, CSV files} ([yshift=2mm]P0.west);
+\draw[arr] ([yshift=-2mm]P0.west) -- node[lbl, below=1pt]{risk, SHAP chart, PDF, CSV} ([yshift=-2mm]U0.east);
+\draw[arr] (E0) -- node[lbl, above=1pt]{model file} (P0);
+% ----- level 1
+\node[font=\footnotesize\bfseries] at (0,-2.0) {(b) Level 1};
+\node[ent, text width=14mm] (U) at (-5.6,-4.4) {User};
+\node[proc] (P1) at (-2.7,-4.4) {P1\\Validate \&\\standardise};
+\node[proc] (P2) at (0,-4.4) {P2\\Score\\(RF + ET)};
+\node[proc] (P3) at (2.7,-4.4) {P3\\Explain\\(TreeSHAP)};
+\node[store] (D1) at (1.35,-2.9) {D1: model file};
+\node[proc] (P4) at (2.7,-7.1) {P4\\Store\\assessment};
+\node[store] (D2) at (6.6,-7.1) {D2: history.db};
+\node[proc] (P5) at (-1.35,-7.1) {P5\\Present \&\\export};
+\draw[arr] (U) -- node[lbl, above=1pt]{values} (P1);
+\draw[arr] (P1) -- node[lbl, above=1pt]{z-scores} (P2);
+\draw[arr] (P2) -- node[lbl, above=1pt]{score} (P3);
+\draw[arr] (D1.south west) -- (P2.north east);
+\draw[arr] (D1.south east) -- (P3.north west);
+\draw[arr] (P3) -- node[lbl, right=1pt]{result} (P4);
+\draw[arr] ([yshift=1.5mm]P4.east) -- node[lbl, above=1pt]{record} ([yshift=1.5mm]D2.west);
+\draw[arr] ([yshift=-1.5mm]D2.west) -- node[lbl, below=1pt]{reopen / search} ([yshift=-1.5mm]P4.east);
+\draw[arr] (P4) -- node[lbl, above=1pt]{saved result} (P5);
+\draw[arr] (P5.west) -| node[lbl, pos=0.25, below=1pt]{screen, PDF, CSV} (U.south);
+\end{tikzpicture}
+\end{document}

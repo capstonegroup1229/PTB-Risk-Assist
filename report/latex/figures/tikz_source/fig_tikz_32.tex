@@ -1,0 +1,35 @@
+\documentclass[12pt,border=2pt,varwidth=17cm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{\usepackage{times}}
+\usepackage{xcolor,amsmath,amssymb,tikz,pgfgantt}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.multipart,fit,calc,backgrounds}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\begin{document}
+\centering
+{\scriptsize
+\begin{ganttchart}[
+  hgrid, vgrid, x unit=0.46cm, y unit chart=0.52cm, y unit title=0.55cm,
+  title height=1, title label font=\scriptsize\bfseries,
+  bar/.append style={fill=teal!45, draw=teal!70!black},
+  bar height=0.55, bar label font=\scriptsize, bar label node/.append style={align=right},
+  milestone/.append style={fill=red!70, draw=red!70!black}, milestone label font=\scriptsize\bfseries,
+  milestone height=0.55
+]{1}{24}
+\gantttitle{2026}{24}\\
+\gantttitle{Jan}{2}\gantttitle{Feb}{2}\gantttitle{Mar}{2}\gantttitle{Apr}{2}\gantttitle{May}{2}\gantttitle{Jun}{2}\gantttitle{Jul}{2}\gantttitle{Aug}{2}\gantttitle{Sep}{2}\gantttitle{Oct}{2}\gantttitle{Nov}{2}\gantttitle{Dec}{2}\\
+\ganttbar{Topic selection, literature survey}{1}{4}\\
+\ganttbar{Data acquisition and cleaning}{3}{6}\\
+\ganttbar{Reproduce published benchmarks}{5}{8}\\
+\ganttbar{Model development (24 experiments)}{7}{18}\\
+\ganttbar{Deep-learning experiments}{11}{16}\\
+\ganttbar{Explainability (SHAP)}{15}{18}\\
+\ganttbar{Streamlit prototype}{19}{20}\\
+\ganttbar{Desktop application}{21}{22}\\
+\ganttbar{Testing and packaging}{21}{22}\\
+\ganttbar{Report, poster, video, paper}{21}{23}\\
+\ganttmilestone{Mentor evaluation (report)}{22}\\
+\ganttmilestone{Final evaluation (5 Dec)}{22}
+\end{ganttchart}}
+\end{document}

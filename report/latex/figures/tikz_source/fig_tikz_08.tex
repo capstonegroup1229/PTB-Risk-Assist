@@ -1,0 +1,32 @@
+\documentclass[12pt,border=2pt,varwidth=17cm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{\usepackage{times}}
+\usepackage{xcolor,amsmath,amssymb,tikz,pgfgantt}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.multipart,fit,calc,backgrounds}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\begin{document}
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  obj/.style={draw, fill=teal!8, minimum height=8mm, text width=21mm, align=center},
+  msg/.style={-{Stealth[length=1.6mm]}}, ret/.style={-{Stealth[length=1.6mm]}, dashed},
+  note/.style={font=\tiny, anchor=west, fill=white, inner sep=1pt}]
+\foreach \x/\n/\t in {0/u/User, 3.0/a/AssessPage, 6.0/c/PTBModel, 9.0/t/{TreeEnsemble-\\Explainer}, 12.0/s/HistoryStore}
+  {\node[obj] (\n) at (\x,0) {\t}; \draw[densely dotted] (\n.south) -- (\x,-9.6);}
+\draw[msg] (0,-0.9) -- node[above]{1. click \emph{Assess risk}} (3.0,-0.9);
+\draw[msg] (3.0,-1.4) -- ++(0.45,0) -- ++(0,-0.45) -- ++(-0.45,0);
+\node[note] at (3.55,-1.6) {2. get\_values(), validate numbers};
+\draw[msg] (3.0,-2.6) -- node[above]{3. prepare\_values(values)} (6.0,-2.6);
+\draw[ret] (6.0,-3.2) -- node[above]{PreparedInput (z-scores)} (3.0,-3.2);
+\draw[msg] (3.0,-3.9) -- node[above]{4. assess(prepared)} (6.0,-3.9);
+\draw[msg] (6.0,-4.4) -- ++(0.45,0) -- ++(0,-0.45) -- ++(-0.45,0);
+\node[note] at (6.55,-4.6) {5. score(): RF, ET, scale-correct};
+\draw[msg] (6.0,-5.6) -- node[above]{6. shap\_values(z)} (9.0,-5.6);
+\draw[ret] (9.0,-6.2) -- node[above]{per-protein contributions} (6.0,-6.2);
+\draw[ret] (6.0,-6.9) -- node[above]{Result} (3.0,-6.9);
+\draw[msg] (3.0,-7.6) -- node[above, pos=0.7]{7. add(record)} (12.0,-7.6);
+\draw[ret] (12.0,-8.3) -- node[above, pos=0.3]{record id} (3.0,-8.3);
+\draw[ret] (3.0,-9.1) -- node[above]{8. show result} (0,-9.1);
+\end{tikzpicture}
+\end{document}

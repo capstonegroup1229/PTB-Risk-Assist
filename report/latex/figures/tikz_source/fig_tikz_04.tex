@@ -1,0 +1,44 @@
+\documentclass[12pt,border=2pt,varwidth=17cm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{\usepackage{times}}
+\usepackage{xcolor,amsmath,amssymb,tikz,pgfgantt}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.multipart,fit,calc,backgrounds}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\begin{document}
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  layer/.style={draw, rounded corners=3pt, fill=#1, inner sep=4pt},
+  c/.style={draw, rounded corners=2pt, fill=white, align=center, text width=23mm, minimum height=8mm},
+  lab/.style={font=\scriptsize\bfseries, anchor=west},
+  arr/.style={-{Stealth[length=1.8mm]}, thick}]
+% analysis pipeline (left)
+\node[c, fill=blue!6] (d1) at (0,0) {Public data\\NALab, Dryad, GEO};
+\node[c, fill=blue!6, below=4mm of d1] (d2) {Kaggle notebooks\\(4 tracks, nested CV)};
+\node[c, fill=blue!6, below=4mm of d2] (d3) {export\_model.py\\(refit final model)};
+\node[c, fill=yellow!25, below=6mm of d3] (mf) {Model file\\ptb\_detroit\_model.joblib};
+\draw[arr] (d1) -- (d2); \draw[arr] (d2) -- (d3); \draw[arr] (d3) -- (mf);
+\begin{scope}[on background layer]
+\node[layer=blue!3, fit=(d1)(d3), inner sep=5pt, label={[lab, yshift=3pt]north west:Analysis pipeline (offline)}] {};
+\end{scope}
+% application (right)
+\node[c, fill=teal!8] (u1) at (4.2,0.2) {New assessment};
+\node[c, fill=teal!8, right=3mm of u1] (u2) {Patient history};
+\node[c, fill=teal!8, below=3mm of u1] (u3) {Batch screening};
+\node[c, fill=teal!8, right=3mm of u3] (u4) {About the model};
+\node[c, fill=teal!20, text width=50mm, below=7mm of $(u3)!0.5!(u4)$] (core) {\B{Application core} (ptb/core.py)\\prepare() $\cdot$ score() $\cdot$ explain() $\cdot$ assess()\\exact TreeSHAP (ptb/tree\_shap.py)};
+\node[c, fill=orange!12, below=6mm of core, xshift=-18mm] (s1) {Storage\\SQLite (storage.py)};
+\node[c, fill=orange!12, right=3mm of s1] (s2) {Reports\\PDF (report.py)};
+\node[c, fill=orange!12, right=3mm of s2, text width=16mm] (s3) {Charts\\(charts.py)};
+\node[c, fill=yellow!25, below=6mm of s1] (db) {history.db};
+\node[c, fill=yellow!25, below=6mm of s2] (files) {CSV in / PDF, CSV out};
+\begin{scope}[on background layer]
+\node[layer=teal!3, fit=(u1)(u2)(u3)(u4), inner sep=5pt, label={[lab, yshift=3pt]north west:Presentation layer (PySide6 / Qt)}] (pl) {};
+\end{scope}
+\draw[arr] ($(u3.south)!0.5!(u4.south)$) -- (core);
+\draw[arr] (core) -- (s1); \draw[arr] (core) -- (s2); \draw[arr] (core.south east) -- (s3);
+\draw[arr] (s1) -- (db); \draw[arr] (s2) -- (files);
+\draw[arr, dashed] (mf.east) -| ([xshift=-6mm]core.west) -- node[pos=0.0, above, align=center, font=\tiny]{loaded at\\start-up} (core.west);
+\end{tikzpicture}
+\end{document}

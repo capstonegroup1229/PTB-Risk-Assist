@@ -1,0 +1,34 @@
+\documentclass[12pt,border=2pt,varwidth=17cm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{\usepackage{times}}
+\usepackage{xcolor,amsmath,amssymb,tikz,pgfgantt}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.multipart,fit,calc,backgrounds}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\begin{document}
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  uc/.style={draw, ellipse, fill=teal!7, align=center, minimum width=34mm, minimum height=7.5mm, inner sep=1pt},
+  dep/.style={-{Stealth[length=1.6mm]}, dashed}, st/.style={font=\tiny, fill=white, inner sep=1pt}]
+\draw[rounded corners=3pt, fill=gray!3] (-2.3,0.9) rectangle (7.3,-8.0);
+\node[font=\footnotesize\bfseries] at (2.5,0.55) {PTB Risk Assist};
+\foreach \i/\t in {0/Enter or edit protein values, 1/Load demo or typical profile, 2/Import patient CSV, 3/Assess risk, 4/Export PDF report, 5/Batch screening, 6/Search and reopen history, 7/View model information}
+  {\node[uc] (u\i) at (0,-\i*0.98) {\t};}
+\node[uc, fill=teal!18] at (u3) {Assess risk};
+\node[uc, fill=orange!12] (x1) at (5.0,-2.45) {Explain prediction (SHAP)};
+\node[uc, fill=orange!12] (x2) at (5.0,-3.55) {Save to history};
+\node[uc, fill=orange!12] (x3) at (5.0,-5.4) {Export results (CSV)};
+\draw[dep] (u3) -- node[st, above, sloped]{$\ll$include$\gg$} (x1);
+\draw[dep] (u3) -- node[st, below, sloped]{$\ll$include$\gg$} (x2);
+\draw[dep] (x3) -- node[st, above, sloped]{$\ll$extend$\gg$} (u5);
+\draw[dep] (u2) -- node[st, right]{$\ll$extend$\gg$} (u1);
+% actor
+\begin{scope}[shift={(-4.0,-3.5)}]
+\draw (0,0.75) circle (0.22); \draw (0,0.53) -- (0,-0.15); \draw (-0.35,0.3) -- (0.35,0.3); \draw (0,-0.15) -- (-0.3,-0.6); \draw (0,-0.15) -- (0.3,-0.6);
+\node[align=center] at (0,-0.95) {Researcher /\\lab user};
+\coordinate (act) at (0.4,0.2);
+\end{scope}
+\foreach \i in {0,...,7}{\draw (act) -- (u\i.west);}
+\end{tikzpicture}
+\end{document}

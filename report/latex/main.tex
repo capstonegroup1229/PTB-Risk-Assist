@@ -1,0 +1,299 @@
+%==============================================================
+% PTB Risk Assist - Capstone Project Report
+% Formatted to the TIET Capstone Report template (Dec 2025):
+% Letter paper, 12 pt Times, template margins, right-aligned page headings with a thick rule,
+% centred section headings, boxed tables with captions above, figure captions below.
+% Compile with pdfLaTeX three times (contents, lists, cover page positions).
+%==============================================================
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[letterpaper,left=95pt,right=72pt,top=60pt,bottom=72pt]{geometry}
+\usepackage{graphicx}\graphicspath{{figures/}}
+\usepackage{xcolor,array,tabularx,longtable,multirow,colortbl,tikz,amsmath,amssymb,float,adjustbox}
+\usepackage[none]{hyphenat}
+\usepackage[shortlabels]{enumitem}
+\usepackage{caption}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage[hyphens]{url}
+\usepackage{newunicodechar}
+\usepackage{catchfile}
+\usepackage{pdfpages}
+\usepackage[hidelinks]{hyperref}
+
+% ---- unicode characters used in the text
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≫}{\ensuremath{\gg}}
+\newunicodechar{≪}{\ensuremath{\ll}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{∑}{\ensuremath{\sum}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{∼}{\ensuremath{\sim}}
+
+% ---- template basics
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt plus 2pt minus 1pt}
+\linespread{1.04}
+\renewcommand{\arraystretch}{1.0}
+\definecolor{red}{RGB}{255,0,0}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\newcommand{\tablefont}{\fontsize{10}{12}\selectfont}
+\newcommand{\tsize}{\normalsize}
+\pagestyle{plain}
+\sloppy
+
+% ---- captions: TABLE n above the table, FIGURE n below the figure, 10 pt, centred
+\renewcommand{\tablename}{TABLE}
+\renewcommand{\figurename}{FIGURE}
+\captionsetup{font=footnotesize,labelfont=footnotesize,labelsep=colon,justification=centering,skip=6pt}
+\captionsetup[table]{position=above,skip=4pt}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=0pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+
+% ---- right-aligned bold heading + thick black rule (front-matter & chapter pages), as in the template
+\newlength{\ruleoff}\setlength{\ruleoff}{8pt}
+\newlength{\aftergap}\setlength{\aftergap}{24pt}
+\newcommand{\pghead}[1]{%
+  \vspace*{0pt}%
+  {\raggedleft\fontsize{16}{18}\selectfont\bfseries #1\par}%
+  \vspace{5pt}\noindent\hspace*{-\ruleoff}\rule{482pt}{3pt}\par\vspace{\aftergap}}
+
+\makeatletter
+\newif\if@firstsec
+\newcommand{\condbreak}[1]{\par\penalty\@M\begingroup\setlength{\dimen@}{#1}\dimen@ii\pagegoal\advance\dimen@ii-\pagetotal
+  \ifdim\dimen@ii>\z@\ifdim\dimen@>\dimen@ii\vfil\break\fi\fi\endgroup}
+% front-matter page (listed in the contents)
+\newcommand{\FrontHead}[1]{\clearpage\phantomsection\addcontentsline{toc}{front}{#1}\pghead{#1}\@afterheading}
+% chapter page: right-aligned title + rule; the contents shows "n - TITLE"
+\newcommand{\Chap}[2]{\clearpage\phantomsection\addcontentsline{toc}{chapter}{#1 - \protect\MakeUppercase{#2}}%
+  \pghead{\MakeUppercase{#2}}\vspace{-14pt}\global\@firstsectrue\@afterheading}
+% section: centred, bold, 14 pt (template \sech)
+\newcommand{\Sec}[2]{\if@firstsec\global\@firstsecfalse\par\else\condbreak{9\baselineskip}\vspace{12pt}\fi
+  \phantomsection\addcontentsline{toc}{section}{#1 #2}%
+  {\centering\fontsize{14}{16}\selectfont\bfseries #1 #2\par}\nopagebreak\vspace{-1pt}\@afterheading}
+\newcommand{\SubSec}[2]{\condbreak{7\baselineskip}\vspace{4pt}\phantomsection\addcontentsline{toc}{subsection}{#1 #2}%
+  {\noindent\fontsize{12}{14}\selectfont\bfseries #1\hspace{0.6em}#2\par}\nopagebreak\@afterheading}
+\newcommand{\SubSubSec}[2]{\condbreak{5\baselineskip}\vspace{2pt}\phantomsection\addcontentsline{toc}{subsubsection}{#1 #2}%
+  {\noindent\bfseries #1\hspace{0.6em}#2\par}\nopagebreak\@afterheading}
+\newcommand{\SubHead}[1]{\condbreak{4\baselineskip}%
+  {\noindent\bfseries\itshape #1\par}\nopagebreak\@afterheading}
+% appendix page: heading + thin rule, as the template's REFERENCES page
+\newcommand{\BackHead}[1]{\clearpage\phantomsection\addcontentsline{toc}{appendix}{#1}%
+  \noindent{\fontsize{16}{18}\selectfont\bfseries #1}\par\vspace{-2pt}\noindent\rule{\textwidth}{0.8pt}\par\vspace{10pt}\@afterheading}
+
+% ---- table of contents in the template style (11 pt, dot leaders)
+\newcommand{\tocentry}[4]{\par\begingroup\leftskip=#1\relax\rightskip=0pt\parfillskip=0pt\noindent\hspace*{-6pt}#4{#2}\nobreak\dotfill\nobreak#4{#3}\par\endgroup}
+\newcommand{\l@front}[2]{\tocentry{0pt}{#1}{#2}{\bfseries}}
+\newcommand{\l@chapter}[2]{\par\begingroup\leftskip=4pt\noindent\hspace*{-6pt}\textbf{#1}\par\endgroup}
+\renewcommand{\l@section}[2]{\tocentry{18pt}{#1}{#2}{}}
+\renewcommand{\l@subsection}[2]{\tocentry{32pt}{#1}{#2}{}}
+\renewcommand{\l@subsubsection}[2]{\tocentry{46pt}{#1}{#2}{}}
+\newcommand{\l@appendix}[2]{\tocentry{4pt}{#1}{#2}{\bfseries}}
+\newcommand{\tocchapterline}{\vspace{10pt}\par\tocentry{0pt}{CHAPTER}{Page No.}{\bfseries}\vspace{14pt}}
+\setcounter{tocdepth}{4}
+\renewcommand{\tableofcontents}{\clearpage\pghead{TABLE OF CONTENTS}\vspace{-7pt}%
+  {\fontsize{11}{14}\selectfont\setlength{\parskip}{0pt}\@starttoc{toc}}}
+
+% ---- list of tables / figures as a table (Table No. | Caption | Page No.), as in the template
+\newcommand{\captionlist}[3]{% #1 = file extension, #2 = heading, #3 = Table/Figure
+  \FrontHead{#2}\vspace{19pt}%
+  \IfFileExists{\jobname.#1}{\CatchFileDef{\@capitems}{\jobname.#1}{}}{\let\@capitems\@empty}%
+  \begingroup\renewcommand{\arraystretch}{1.5}\setlength{\LTpre}{0pt}%
+  \def\contentsline##1##2##3##4{##2&##3\\ \hline}%
+  \def\numberline##1{#3 ##1&}%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.95in}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-0.95in-0.8in-24pt\relax}>{\raggedleft\arraybackslash}p{0.8in}@{}}
+  \hline
+  \B{#3 No.} & \multicolumn{1}{c}{\B{Caption}} & \B{Page No.}\\ \hline
+  \endhead
+  \@capitems
+  \end{longtable}\endgroup
+  \expandafter\newwrite\csname tf@#1\endcsname
+  \immediate\openout\csname tf@#1\endcsname\jobname.#1\relax}
+\def\toclevel@front{0}\def\toclevel@appendix{0}
+\makeatother
+
+\begin{document}
+\renewcommand{\theHtable}{front.\arabic{table}}
+\pagenumbering{gobble}
+%================== COVER PAGE (absolute positioning, as in the template) ==================
+\thispagestyle{empty}
+\newgeometry{letterpaper,margin=1in}
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)}]
+ \def\cx{306pt}
+ \node[font=\bfseries\fontsize{18}{22}\selectfont,align=center] at (\cx,-132pt) {PTB RISK ASSIST: EXPLAINABLE MACHINE\\LEARNING FOR EARLY PREDICTION OF\\PRETERM BIRTH FROM MATERNAL\\MULTI-OMICS};
+ \node[font=\bfseries\fontsize{15}{17}\selectfont] at (\cx,-214pt) {Capstone Project Report};
+ \node[font=\bfseries\fontsize{15}{17}\selectfont] at (\cx,-243pt) {End-Semester Evaluation};
+ \node[font=\bfseries\fontsize{14}{16}\selectfont] at (\cx,-293pt) {Submitted by:};
+ \node[font=\bfseries\fontsize{12}{14}\selectfont] at (\cx,-320pt) {(102319115) Tanish Thakur};
+ \node[font=\bfseries\fontsize{12}{14}\selectfont] at (\cx,-345pt) {(102303517) Divyansh Kashyap};
+ \node[font=\bfseries\fontsize{12}{14}\selectfont] at (\cx,-370pt) {(102317124) Akshat Singh Rawat};
+ \node[font=\bfseries\fontsize{12}{14}\selectfont] at (\cx,-395pt) {(102306143) Samarveer Thakur};
+ \node[font=\bfseries\fontsize{12}{14}\selectfont] at (\cx,-420pt) {(102319056) Archisha Kalia};
+ \node[font=\bfseries\fontsize{14}{16}\selectfont] at (\cx,-448pt) {BE Fourth Year - BE CSE};
+ \node[font=\bfseries\fontsize{14}{16}\selectfont] at (\cx,-477pt) {CPG 2026-275};
+ \node[font=\fontsize{14}{16}\selectfont] at (\cx,-504pt) {Under the Mentorship of};
+ \node[font=\fontsize{14}{16}\selectfont] at (\cx,-531pt) {Dr. Ashima Singh};
+ \node[font=\fontsize{14}{16}\selectfont] at (\cx,-558pt) {Department of Computer Science and Engineering};
+ \node at (\cx,-630pt) {\IfFileExists{figures/tiet_logo.png}{\includegraphics[width=135pt,height=65pt,keepaspectratio]{tiet_logo.png}}{\fbox{\parbox[c][65pt][c]{135pt}{\centering\footnotesize tiet logo}}}};
+ \node[font=\bfseries\fontsize{13}{15}\selectfont,align=center] at (\cx,-698pt)
+   {Department of Computer Science and Engineering\\Thapar Institute of Engineering and Technology, Patiala\\December 2026};
+\end{tikzpicture}
+\restoregeometry
+\clearpage
+
+%================== FRONT MATTER ==================
+\pagenumbering{roman}
+\newgeometry{letterpaper,left=72pt,right=72pt,top=60pt,bottom=72pt}
+\setlength{\ruleoff}{8pt}\setlength{\aftergap}{24pt}
+
+%------------------ ABSTRACT (i) ------------------
+\FrontHead{ABSTRACT}
+Around 13.4 million babies were born prematurely (before completing 37 weeks of gestation) in 2020. This is the biggest killer of children under 5. Existing tests for preterm birth rely predominantly on clinical and cervical measurements and fail to detect the majority of preterm births. Research has shown that preterm birth can be predicted using “omics” data including proteins, cell free RNA, metabolites and lipids from maternal blood and urine – often several weeks prior to birth. However, research is often limited in sample size, only provides one measure of diagnostic performance and seldom details how individuals are classified. Furthermore, results do not typically translate into easily accessible computer programmes for healthcare professionals.
+
+Explainable machine learning models were developed and assessed for preterm birth prediction. The optimal model was then implemented as a desktop programme. Three previously published models were re-developed and analysed using the same rigorous, fully nested process as the original researchers: (1) Jehan et al. (2020): 81 women from 5 low/middle income countries had plasma proteomics, transcriptomics and urine metabolomics data; (2) Espinosa et al. (2023): 231 women had proteomic, metabolomic and lipidomic data. Models were trained to estimate gestational age at parturition from blood samples; and (3) Tarca et al. (2021): 101 women from the DREAM challenge Detroit cohort had plasma protein data (n=1125). Regularised linear, random forest, extra trees, gradient boosting, and deep sequence (GRU/LSTM) models were analysed in 24 separate experiments.
+
+All resulting models performed as well as or better than existing models. The combined multi-omics model had an AUROC of 0.864 compared to 0.83 in Jehan. The gestational age model achieved a Pearson correlation of 0.686 and mean absolute error of 2.74 weeks compared to 0.65 and 3.0 weeks respectively in Espinosa. A 50-protein ensemble performed better than the DREAM challenge winning model (same train/test data division) with an AUROC of 0.784 compared to 0.76 (Detroit). Key innovations include a normalised ensemble and a gestational clock stacking function. For the sample sizes analysed, deep learning models were outperformed by tree ensembles. Combining two studies into a single table (n=302) highlighted significant batch effects (AUROC 0.65).
+
+The Detroit model has been implemented in PTB Risk Assist - a multi-platform desktop programme (Python, PySide6/Qt). Features include single and batch analysis, individually generated SHAP values (calculated via our bespoke TreeSHAP code), an on-device database of women’s clinical information and PDF output. The programme successfully underwent 20 automated, full workflow tests. Further research is now needed to externally validate the programme in Indian populations, for instance GARBH-Ini.
+
+\noindent\textbf{Keywords:} preterm birth; multi-omics; proteomics; machine learning; ensemble; explainable artificial intelligence; SHAP; desktop programme.
+
+%------------------ DECLARATION (ii) ------------------
+\FrontHead{DECLARATION}
+\noindent We hereby declare that the design methodology and prototype developed for the project titled \textbf{“PTB Risk Assist: Explainable Machine Learning for Early Prediction of Preterm Birth from Maternal Multi-omics”} are a true reflection of our effort done in Computer Science and Engineering Department, TIET, Patiala, guided by Dr. Ashima Singh, during the academic year 2026.
+
+\vspace{35pt}
+Date: 5/12/2026
+
+\vspace{42pt}
+\noindent{\renewcommand{\arraystretch}{0.95}\begin{tabular}{|>{\centering\arraybackslash}p{150pt}|>{\raggedright\arraybackslash}p{150pt}|>{\centering\arraybackslash}p{150pt}|}
+\hline
+\B{Roll No.} & \centering\B{Name} & \B{Signature}\\ \hline
+102319115 & Tanish Thakur & \\ \hline
+102303517 & Divyansh Kashyap & \\ \hline
+102317124 & Akshat Singh Rawat & \\ \hline
+102306143 & Samarveer Thakur & \\ \hline
+102319056 & Archisha Kalia & \\ \hline
+\end{tabular}}
+
+\vspace{44pt}
+{\itshape Counter Signed By:}
+
+\vspace{14pt}
+\noindent\begin{tabular}{@{}p{3.1in}l@{}}
+Mentor: \\[26pt]
+Dr. Ashima Singh \\[8pt]
+Computer Science \& Engineering Department \\
+TIET, Patiala \\
+\end{tabular}
+
+%------------------ ACKNOWLEDGEMENT (iii) ------------------
+\FrontHead{ACKNOWLEDGEMENT}
+\noindent Firstly, we would like to thank our mentor for their advice on how to create an evaluation, and for prompting us to really consider what our data represented. Furthermore, they inspired us to successfully convert our experimental data into an application.
+
+\noindent We are extremely grateful to Dr. Neeraj Kumar, Head, Computer Science and Engineering Department, all the members of staff within this department, as well as our friends, for using their precious time in order to help us in every way possible so that we could successfully complete this project. We are also grateful to the research groups at the Stanford NALab which carried out the multi-omics investigation, as well as those at AMANHI and GAPPS who have created biorepositories and the DREAM Preterm Birth Prediction Challenge and NCBI GEO for freely sharing their data. Without these groups our project would not have been achievable.
+
+\noindent Finally, we would also like to thank our families. They have continuously loved and supported us and always aimed to provide us with the very best. We greatly respect their strong will and willingness to sacrifice for us..
+
+\vspace{30pt}
+Date: 5/12/2026
+
+\vspace{26pt}
+\noindent{\renewcommand{\arraystretch}{0.95}\begin{tabular}{|>{\centering\arraybackslash}p{150pt}|>{\raggedright\arraybackslash}p{150pt}|>{\centering\arraybackslash}p{150pt}|}
+\hline
+\B{Roll No.} & \centering\B{Name} & \B{Signature}\\ \hline
+102319115 & Tanish Thakur & \\ \hline
+102303517 & Divyansh Kashyap & \\ \hline
+102317124 & Akshat Singh Rawat & \\ \hline
+102306143 & Samarveer Thakur & \\ \hline
+102319056 & Archisha Kalia & \\ \hline
+\end{tabular}}
+
+%------------------ TABLE OF CONTENTS ------------------
+\tableofcontents
+
+%------------------ LIST OF TABLES ------------------
+\captionlist{lot}{LIST OF TABLES}{Table}
+
+%------------------ LIST OF FIGURES ------------------
+\captionlist{lof}{LIST OF FIGURES}{Figure}
+
+%------------------ LIST OF ABBREVIATIONS ------------------
+\FrontHead{LIST OF ABBREVIATIONS}\vspace{19pt}
+{\renewcommand{\arraystretch}{1.5}\setlength{\LTpre}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.75in}p{4in}}
+\hline
+\B{AUROC} & Area Under the Receiver Operating Characteristic curve\\ \hline
+\B{AUPRC} & Area Under the Precision–Recall Curve\\ \hline
+\B{cfRNA} & Cell-free ribonucleic acid (circulating RNA in maternal plasma)\\ \hline
+\B{CI} & Confidence Interval\\ \hline
+\B{CPM} & Counts Per Million (RNA-seq normalisation)\\ \hline
+\B{CSV} & Comma-Separated Values\\ \hline
+\B{CV} & Cross-Validation\\ \hline
+\B{DFD} & Data Flow Diagram\\ \hline
+\B{DL} & Deep Learning\\ \hline
+\B{DREAM} & Dialogue on Reverse Engineering Assessment and Methods (crowdsourced challenges)\\ \hline
+\B{ET} & Extra Trees (Extremely Randomised Trees)\\ \hline
+\B{FDR} & False Discovery Rate\\ \hline
+\B{GA} & Gestational Age (weeks of pregnancy)\\ \hline
+\B{GEO} & Gene Expression Omnibus (NCBI public data repository)\\ \hline
+\B{GRU} & Gated Recurrent Unit\\ \hline
+\B{GUI} & Graphical User Interface\\ \hline
+\B{LMIC} & Low- and Middle-Income Countries\\ \hline
+\B{LOO} & Leave-One-Out (cross-validation)\\ \hline
+\B{LOSO} & Leave-One-Site-Out (cross-validation)\\ \hline
+\B{LR} & Logistic Regression\\ \hline
+\B{LSTM} & Long Short-Term Memory\\ \hline
+\B{MAE} & Mean Absolute Error\\ \hline
+\B{ML} & Machine Learning\\ \hline
+\B{OOF} & Out-Of-Fold (predictions on data not used for training)\\ \hline
+\B{PDF} & Portable Document Format\\ \hline
+\B{PPROM} & Preterm Prelabour Rupture of Membranes\\ \hline
+\B{PTB} & Preterm Birth (delivery before 37 completed weeks)\\ \hline
+\B{QSS} & Qt Style Sheets\\ \hline
+\B{RF} & Random Forest\\ \hline
+\B{RMSE} & Root Mean Squared Error\\ \hline
+\B{SHAP} & SHapley Additive exPlanations\\ \hline
+\B{SO} & Student Outcome\\ \hline
+\B{sPTB / sPTD} & Spontaneous Preterm Birth / Delivery\\ \hline
+\B{SQL} & Structured Query Language\\ \hline
+\B{SRS} & Software Requirements Specification\\ \hline
+\B{SVM / SVR} & Support Vector Machine / Support Vector Regression\\ \hline
+\B{WBS} & Work Breakdown Structure\\ \hline
+\B{XAI} & Explainable Artificial Intelligence\\ \hline
+\B{XGBoost} & eXtreme Gradient Boosting\\ \hline
+\end{longtable}}
+\addtocontents{toc}{\protect\tocchapterline}
+
+%================== MAIN TEXT ==================
+\clearpage
+\newgeometry{letterpaper,left=95pt,right=72pt,top=60pt,bottom=72pt}
+\setlength{\ruleoff}{31pt}\setlength{\aftergap}{34pt}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\setcounter{table}{0}\renewcommand{\theHtable}{\arabic{table}}
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_requirements}
+\input{chapters/ch3_methodology}
+\input{chapters/ch4_design}
+\input{chapters/ch5_implementation}
+\input{chapters/ch6_conclusions}
+\input{chapters/ch7_metrics}
+\addtocontents{toc}{\protect\vspace{10pt}}
+\input{chapters/references}
+\input{chapters/appendix}
+
+%================== PROJECT MAPPING PAGES (as in the submitted report) ==================
+\includepdf[pages=-]{figures/mapping_pages.pdf}
+
+\end{document}

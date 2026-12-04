@@ -1,0 +1,272 @@
+%================== CHAPTER 2 ==================
+\Chap{2}{Requirement Analysis}
+\Sec{2.1}{Literature Survey}
+\SubSec{2.1.1}{Related Work}
+\SubHead{Background and burden of preterm birth}
+There were an estimated 13.4 million preterm births in 2020 (9.9\% of all births) [1]. There has been no detectable improvement globally since 2010 and the largest burden is in South Asia and sub-Saharan Africa. Previous global data has also highlighted this [37]. As described by Romero, Dey and Fisher [4], preterm labour is ‘a heterogeneous condition with diverse aetiologies’, including infections/inflammation, vascular pathology, cervical hyperdistension and stress for example. Goldenberg et al. [5] review both the epidemiology and poor discriminatory performance of clinical predictors. These reviews highlight why there is no ideal single biomarker for PTB and why multi-omic models may be beneficial.
+
+\SubHead{Clinical and single-omic predictive models}
+Whilst a shortened cervical length on mid-gestation ultrasound scan is associated with an increased risk of spontaneous preterm birth [6], the majority of preterm women do not have a shortened cervix. Saade et al. [7] developed and validated a high-throughput serum assay that determines the ratio of two proteins, IBP4 and SHBG. This had greater discriminatory performance for lower gestational ages, and so demonstrated the potential for a blood-based predictive model for asymptomatic women.
+
+\SubHead{Omics pregnancy clocks}
+A pregnancy immune clock was constructed by Aghaeepour et al. [13] using mass cytometry on maternal blood. This work highlighted how the maternal immune profile can be reliably associated with gestational age. Ngo et al. [14] also identified that a small number of cell free RNA transcripts can be used to estimate gestational age, performing similarly to ultrasound. Further transcripts were found to effectively discriminate between women who go on to pretermly deliver. Liang et al. [15] constructed a metabolic pregnancy clock using non-targeted metabolomic analysis to both determine gestational age and predict delivery date. Ghaemi et al. [12] combined immunome, transcriptome, microbiome, proteome and metabolome data using stacked generalisation. This multi-omic model outperformed each individual omic at gestational age prediction. Stelzer et al. [11] merged metabolome, proteome and immunome data to successfully predict labour date (with strong correlations (r = 0.85 and 0.81) in the training and independent test sets respectively).
+
+\SubHead{Multi-omics prediction of PTB in low and middle income countries.}
+Jehan et al. [8] analysed the plasma proteome, plasma cell free transcriptome and urine metabolome of 81 women from 5 LMICs (Matlab and Sylhet, Bangladesh; Karachi, Pakistan; Pemba, Tanzania and Lusaka, Zambia). Leave one out AUROCs were 0.75, 0.73 and 0.59 for plasma proteome, plasma cell free transcriptome and urine metabolome respectively. The multi-omic model had an AUROC of 0.83. Espinosa et al. [9] merged epidemiological data from 13,841 women with their plasma proteome, metabolome and lipidome data
+
+Data was collected for 231 women at these sites. Models were developed to predict PTB (AUROC 0.70) and time-to-delivery (r = 0.65). Fetal/placenta and immune related proteins (ALPP, AFP and PGF) were also highly correlated with outcomes.
+
+\textbf{Citizen science.} Longitudinal maternal transcriptomics and plasma proteomics data from a Detroit population were analysed in the DREAM Preterm Birth Prediction Challenge [10]. Gene expression data successfully estimated gestational age (r = 0.83). A random forest model trained on 50 proteins successfully predicted spontaneous preterm birth (AUROC 0.76) in 27-33 week asymptomatic women. This is the reference model used in Track 3 and is the model implemented in our application.
+
+\textbf{Beyond PTB prediction using cfRNA.} Moufarrej et al. [16] demonstrated that cfRNA can be used to identify preeclampsia prior to diagnosis, several months in advance. Camunas-Soler et al. [17] identified cfRNA profiles that can detect both early and very early spontaneous PTB. These studies illustrate the capacity for molecular data to indicate clinical issues weeks or even months in advance.
+
+\textbf{Asian/Indian data.} Pan et al. [18] developed iMOMdb, an open-access database containing multi-omics data for Chinese, Malay and Indian pregnant women in Singapore. Genotypic (N=1,079), methylosomic (N=915) and transcriptomic (N=238) data were included. Ethnicity was shown to be the biggest contributor to omics data variation. The GARBH-Ini cohort [3] is monitoring pregnant women in Gurugram, India. Women are subjected to repeated clinical, ultrasound and biosampling assessments. This has resulted in the development of gestational age prediction models specific to India [39] and a genome-wide investigation of spontaneous PTB [38]. Such data emphasises the importance of testing models in South Asian populations.
+
+\textbf{Machine learning.} Random forests [19] and extremely randomised trees [20] are ensemble models that generate an aggregate of many uncorrelated trees and are resilient to analysing small and/or noisy tabular data. XGBoost [21] is another tree-based model that uses a gradient boosting approach to iteratively train trees. Stacked generalisation [22] trains a model to optimally merge the outputs of different models. Picard et al. [23] provide an overview of the various ways multi-omics data can be integrated (early, hybrid, mid and late integration along with hierarchical integration). Varma and Simon [28] illustrated that models should be chosen outside of a cross-validation process to prevent error calculation skew, and so encourage the use of nested validation. For sequencing data, GRU [26] and LSTM [27] are commonly used recurrent units. Batch effects can be adjusted using empirical Bayes approaches such as ComBat [29]. However, this should be done with care.
+
+\textbf{Explainable AI.} Lundberg and Lee [24] developed SHAP, a framework that amalgamated diverse feature importance analysis techniques and was underpinned by Shapley values, a concept derived from game theory. Lundberg et al. [25] subsequently devised a TreeSHAP algorithm that precisely calculates feature importance for tree-based ensembles. They also illustrated how local model insights can be synthesised to provide overarching knowledge. We have implemented TreeSHAP in our application.
+
+\SubSec{2.1.2}{Research Gaps of Existing Literature}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-30pt\relax)*15610/35557\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-30pt\relax)*19947/35557\relax}|}
+\caption{Research gaps found in the literature and how this project addresses them}\label{tab:6}\\
+\hline
+\textbf{No.} & \textbf{Gap in existing work} & \textbf{How this project addresses it} \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{No.} & \textbf{Gap in existing work} & \textbf{How this project addresses it} \\
+\hline
+\endhead
+\endlastfoot
+1 & Small cohorts; improvements claimed against numbers copied from papers rather than re-run on the same splits [8--10, 28]. & Published methods re-run on identical splits (paired comparison); nested validation; confidence intervals and permutation tests. \\ \hline
+2 & AUROC-only reporting; no thresholds, sensitivity or specificity [8]. & Thresholds learned on training folds only (Youden's J [32]); full set of clinical metrics reported. \\ \hline
+3 & Global feature rankings only; no per-patient explanations [8--10]. & Exact SHAP explanations for every prediction, in notebooks and in the application [24, 25]. \\ \hline
+4 & Site and batch effects limit transfer to new cohorts [9, 29]. & Leave-one-site-out and leave-one-study-out tests; pooling experiment (Track 4) quantifies the problem. \\ \hline
+5 & Few South Asian or Indian validations [3, 18, 38]. & Benchmarks include Bangladesh and Pakistan sites; GARBH-Ini validation planned (Section 6.4). \\ \hline
+6 & Deep-learning roadmaps rarely tested against strong classical baselines at small \(n\). & GRU and LSTM compared with tree ensembles under the same nested protocol. \\ \hline
+7 & No usable software for clinicians or laboratories. & Packaged desktop application with history and reports. \\ \hline
+\end{longtable}}
+\SubSec{2.1.3}{Detailed Problem Analysis}
+There are three key findings from the literature.
+
+Despite being genuine, the signal is relatively weak. Published models can only predict PTB with an AUROC of between 0.76 and 0.83 [8, 10]. The associated 95\% confidence interval spans 80-230 women and is therefore approximately ±0.07-0.10. Thus, any improvements need to be analysed carefully. Cross-validation should be carried out on the same train and test sets and with uncertainty quantification. Further, all data-affected processes should occur within the cross-validation so that there is no noise or leakage.
+
+Further, there is strong association of the signal with gestational age. Omic data evolve continuously and significantly during pregnancy [12-15]. Within our Espinosa analysis, even a model using only true gestational age at sampling was able to predict time-to-delivery (r = 0.716), outperforming the published omics-only model. Therefore, it is beneficial to include an explicit gestational age modelling process (our gestational clock). Again, analysis must then be conducted with care.
+
+Finally, the data are high-dimensional, limited in size and diverse. Due to p>{}>n, highly adaptable models (such as deep networks) are prone to overfitting. Further, variation between sites and/or data platforms can become highly influential (Track 4). Consequently, highly regularised, decorrelated tree-ensemble and in-fold feature selection approaches are favoured. In addition, genuine multi-site generalisability testing is recommended.
+
+For end users, the system should be analysable, self-explanatory and provide audit trails. Compared to both notebooks and basic websites, a desktop application is more suitable. It can be used without internet access, stores confidential information locally and can be installed just like other software.
+
+Table 7 provides summaries of the literature analysed by each team member. (See how the papers have been divided between team members.)
+
+{\tablefont\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-56.0pt-3.2pt)*17/387\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-56.0pt-3.2pt)*46/387\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-56.0pt-3.2pt)*44/387\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-56.0pt-3.2pt)*72/387\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-56.0pt-3.2pt)*70/387\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-56.0pt-3.2pt)*76/387\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\linewidth-56.0pt-3.2pt)*62/387\relax}|}
+\caption{Literature survey by team member}\label{tab:7}\\
+\hline
+\textbf{S. No.} & \textbf{Roll Number} & \textbf{Name} & \textbf{Paper Title} & \textbf{Tools/ Technology} & \textbf{Findings} & \textbf{Citation} \\
+\hline
+\endfirsthead
+\multicolumn{7}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{S. No.} & \textbf{Roll Number} & \textbf{Name} & \textbf{Paper Title} & \textbf{Tools/ Technology} & \textbf{Findings} & \textbf{Citation} \\
+\hline
+\endhead
+\endlastfoot
+1 & 102319115 & Tanish Thakur & Multiomics characterization of preterm birth in low- and middle-income countries & cfRNA-seq, SomaLogic, urine metabolomics; random forest, LOO & 81 women, 5 LMIC sites; integrated AUROC 0.83 vs 0.73/0.75/0.59 for single omics; inflammatory module associated with PTB. & Jehan \textit{et al.} [8] \\ \hline
+2 & 102319115 & Tanish Thakur & Multiomic signals associated with maternal epidemiological factors contributing to preterm birth in LMICs & Olink proteome, untargeted metabolome, lipidome; XGBoost & 231 multi-omics women; PTB AUROC 0.70; time-to-delivery r = 0.65; fetal proteins (ALPP, AFP, PGF) among top correlates. & Espinosa \textit{et al.} [9] \\ \hline
+3 & 102319115 & Tanish Thakur & Crowdsourcing assessment of maternal blood multi-omics for predicting gestational age and preterm birth & Microarray transcriptomics, SomaLogic proteomics; DREAM challenge & Transcriptome predicts GA (r = 0.83); 50-protein random forest predicts sPTD at 27--33 wk (AUROC 0.76). & Tarca \textit{et al.} [10] \\ \hline
+4 & 102319115 & Tanish Thakur & Integrated trajectories of the maternal metabolome, proteome, and immunome predict labor onset & Mass spectrometry, SomaLogic, mass cytometry; stacked generalisation & Multi-omic model predicts time to spontaneous labour (r = 0.85 train, 0.81 test). & Stelzer \textit{et al.} [11] \\ \hline
+5 & 102319115 & Tanish Thakur & Multiomics modeling of the immunome, transcriptome, microbiome, proteome and metabolome adaptations during human pregnancy & Five omics; elastic net, stacked generalisation & Integrated model predicts gestational age better than any single omic; cross-omic correlation network. & Ghaemi \textit{et al.} [12] \\ \hline
+6 & 102303517 & Divyansh Kashyap & An immune clock of human pregnancy & Mass cytometry (CyTOF); elastic net & Immune features change predictably with gestational age, forming an ``immune clock''. & Aghaeepour \textit{et al.} [13] \\ \hline
+7 & 102303517 & Divyansh Kashyap & Noninvasive blood tests for fetal development predict gestational age and preterm delivery & Plasma cfRNA, qPCR; random forest & A few placental cfRNA transcripts estimate GA similar to ultrasound; other transcripts flag preterm delivery. & Ngo \textit{et al.} [14] \\ \hline
+8 & 102303517 & Divyansh Kashyap & Metabolic dynamics and prediction of gestational age and time to delivery in pregnant women & Untargeted LC-MS metabolomics; linear models & A metabolic clock from a few metabolites predicts GA and time to delivery. & Liang \textit{et al.} [15] \\ \hline
+9 & 102303517 & Divyansh Kashyap & Early prediction of preeclampsia in pregnancy with cell-free RNA & cfRNA-seq; logistic regression & cfRNA predicts preeclampsia months before clinical diagnosis. & Moufarrej \textit{et al.} [16] \\ \hline
+10 & 102303517 & Divyansh Kashyap & Predictive RNA profiles for early and very early spontaneous preterm birth & cfRNA-seq; machine-learning classifiers & cfRNA signatures predict early and very early spontaneous PTB. & Camunas-Soler \textit{et al.} [17] \\ \hline
+11 & 102317124 & Akshat Singh Rawat & Random forests & Bagged decision trees with random feature subsets & Averaging decorrelated trees reduces variance; out-of-bag error and feature importance. & Breiman [19] \\ \hline
+12 & 102317124 & Akshat Singh Rawat & Extremely randomized trees & Randomised split thresholds & More randomness lowers variance further and trains faster than random forests, with similar accuracy. & Geurts \textit{et al.} [20] \\ \hline
+13 & 102317124 & Akshat Singh Rawat & XGBoost: a scalable tree boosting system & Regularised gradient boosting & Fast, regularised boosting; strong results on tabular benchmarks. & Chen and Guestrin [21] \\ \hline
+14 & 102317124 & Akshat Singh Rawat & Stacked generalization & Meta-learning on cross-validated predictions & A second-level model trained on out-of-fold predictions can combine models better than voting. & Wolpert [22] \\ \hline
+15 & 102317124 & Akshat Singh Rawat & Integration strategies of multi-omics data for machine learning analysis & Review: early, mixed, intermediate, late, hierarchical integration & Late and ensemble integration suit small, heterogeneous omics; trade-offs of each strategy. & Picard \textit{et al.} [23] \\ \hline
+16 & 102306143 & Samarveer Thakur & A unified approach to interpreting model predictions & SHAP (Shapley values) & Unifies attribution methods; only additive explanation satisfying local accuracy, missingness and consistency. & Lundberg and Lee [24] \\ \hline
+17 & 102306143 & Samarveer Thakur & From local explanations to global understanding with explainable AI for trees & TreeSHAP & Exact SHAP for tree ensembles in polynomial time; global insight from local explanations. & Lundberg \textit{et al.} [25] \\ \hline
+18 & 102306143 & Samarveer Thakur & Learning phrase representations using RNN encoder-decoder for statistical machine translation & Gated recurrent unit (GRU) & Introduces the GRU, a simpler gated recurrent unit with performance comparable to LSTM. & Cho \textit{et al.} [26] \\ \hline
+19 & 102306143 & Samarveer Thakur & Long short-term memory & LSTM recurrent network & Gated memory cells solve vanishing gradients and learn long-range dependencies. & Hochreiter and Schmidhuber [27] \\ \hline
+20 & 102306143 & Samarveer Thakur & Bias in error estimation when using cross-validation for model selection & Nested cross-validation & Model selection outside the CV loop gives optimistic error; nested CV gives near-unbiased estimates. & Varma and Simon [28] \\ \hline
+21 & 102319056 & Archisha Kalia & National, regional, and global estimates of preterm birth in 2020, with trends from 2010 & Systematic analysis, Bayesian models & 13.4 million preterm births (9.9\%) in 2020; no progress since 2010; highest burden in South Asia and sub-Saharan Africa. & Ohuma \textit{et al.} [1] \\ \hline
+22 & 102319056 & Archisha Kalia & Preterm labor: one syndrome, many causes & Review & PTB has multiple pathological pathways (infection, vascular, stress, distension), so single markers are insufficient. & Romero \textit{et al.} [4] \\ \hline
+23 & 102319056 & Archisha Kalia & Development and validation of a spontaneous preterm delivery predictor in asymptomatic women & Serum MRM mass spectrometry; IBP4/SHBG ratio & Two-protein ratio validated in asymptomatic women; better for earlier preterm cut-offs. & Saade \textit{et al.} [7] \\ \hline
+24 & 102319056 & Archisha Kalia & A pregnancy cohort to study multidimensional correlates of preterm birth in India (GARBH-Ini) & Prospective cohort; clinical, ultrasound, biospecimens & India-specific PTB cohort; 3.6 million of 27 million Indian infants born preterm each year. & Bhatnagar \textit{et al.} [3] \\ \hline
+25 & 102319056 & Archisha Kalia & Integrative multi-omics database (iMOMdb) of Asian pregnant women & Genotyping, DNA methylation, transcriptome; QTL analysis & Ethnicity is the largest source of omics variation among Chinese, Malay and Indian mothers. & Pan \textit{et al.} [18] \\ \hline
+\end{longtable}}
+\SubSec{2.1.4}{Survey of Tools and Technologies Used}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*8311/36930\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*10624/36930\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*7661/36930\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*10335/36930\relax}|}
+\caption{Survey of tools and technologies considered}\label{tab:8}\\
+\hline
+\textbf{Need} & \textbf{Options considered} & \textbf{Chosen} & \textbf{Reason} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{Need} & \textbf{Options considered} & \textbf{Chosen} & \textbf{Reason} \\
+\hline
+\endhead
+\endlastfoot
+Programming language & Python, R & Python 3.12/3.13 & Rich ML ecosystem; same language for analysis and application. \\ \hline
+Compute environment & Local laptop, Google Colab, Kaggle & Kaggle notebooks & Free 4-CPU sessions, versioned runs, datasets attached directly. \\ \hline
+Classical ML & scikit-learn, caret (R) & scikit-learn [30] & Pipelines make nested validation easy and leak-free. \\ \hline
+Gradient boosting & XGBoost, LightGBM & XGBoost [21] (+ LightGBM in Track 4) & Strong regularised baseline for tabular data. \\ \hline
+Deep learning & PyTorch, TensorFlow & PyTorch [46] & Simple custom GRU/LSTM modules wrapped as scikit-learn estimators. \\ \hline
+Explainability & shap library, LIME, permutation importance & shap (analysis); own TreeSHAP (app) & Exact, additive attributions; own implementation avoids heavy dependencies in the app. \\ \hline
+Data handling & pandas, NumPy & pandas [49], NumPy [48] & Standard for tabular omics matrices. \\ \hline
+Plotting & Matplotlib, seaborn, plotly & Matplotlib [47], seaborn & Static figures for notebooks, reports and the application. \\ \hline
+Application UI & Streamlit (web), Flask + React, SwiftUI, PySide6 (Qt) & PySide6 [40] & Native desktop app in pure Python, cross-platform; Streamlit judged too basic. \\ \hline
+Local storage & CSV files, SQLite, cloud database & SQLite & Built into Python, single file, no server, works offline. \\ \hline
+PDF reports & ReportLab, Qt QPdfWriter & Qt QTextDocument + QPdfWriter & No extra dependency; HTML-style layout. \\ \hline
+Packaging & PyInstaller, cx\_Freeze, Briefcase & PyInstaller [41] & Mature, supports PySide6 and scikit-learn; one command for macOS and Windows. \\ \hline
+Version control & Git + GitHub & Git + GitHub & Collaboration and history. \\ \hline
+\end{longtable}}
+\SubSec{2.1.5}{Summary}
+It has been shown that maternal omics can be used to predict PTB and gestation [8-17]. Tree ensemble and stacking have also been shown to be good modelling approaches for omics data [19-23]. In addition, SHAP is an accurate method of interpreting tree models [24, 25]. Our work expands on prior knowledge in 4 key areas. (1) We re-analyse 3 separate benchmark studies in a head-to-head comparison. We apply the same methodology to the same data partitioning as the studies in question. (2) We develop straightforward innovations; scale adjusted ensembling and a gestation module. Both provide reliable additional benefits. (3) We provide novel quantitative outputs and individual level model interpretations which were not given in the original studies. (4) We convert our top-performing model into a validated and deployable software application. Within this, we describe unsuccessful modelling approaches including deep sequence modelling, local site normalisation and basic combination. These can then be avoided in future.
+
+\Sec{2.3}{Software Requirements Specification}
+\SubSec{2.3.1}{Introduction}
+\SubSubSec{2.3.1.1}{Purpose}
+This section defines the requirements for version 1.0 of PTB Risk Assist. The desktop computer software analyses an individual’s PTB risk based on 50 plasma proteins in maternal blood. Analysis is conducted using data collected between 27-33 weeks gestation. The software provides model justifications, records analysis results and generates reports. The software adheres to the suggested framework set out in ISO/IEC/IEEE 29148 [43].
+
+\SubSubSec{2.3.1.2}{Intended Audience and Reading Suggestions}
+(a) The project mentor and assessment panel should review the high level summary (2.3.2) and non-functional requirements (2.3.4). (b) Researchers and lab personnel should consult the product characteristics (2.3.2.2) and user interface (2.3.3.1) sections. (c) Software developers wishing to further develop the software should study all of this section alongside the design information in Chapter 4.
+
+\SubSubSec{2.3.1.3}{Project Scope}
+The software utilises a previously trained model. All analysis is undertaken locally on the user’s computer and does not require an internet link. The software facilitates individual analysis, whereby data can be input by hand:, demo patients, typical profiles, CSV import), batch screening of CSV files, per-patient SHAP explanations, a searchable patient history, PDF reports and an “About the model” page with performance and limitations. Training new models is done separately with the provided export script. The software is a research prototype and is not intended for clinical decision making.
+
+\SubSec{2.3.2}{Overall Description}
+\SubSubSec{2.3.2.1}{Product Perspective}
+\emph{PTB Risk Assist} is the final, user-facing layer of the project. The analysis notebooks produce and validate the model. A small export script (export\_model.py) re-trains the final Detroit model and saves it as a single file. The application then loads this file and offers a graphical interface around a separate prediction core (ptb/core.py). Because the core contains no user-interface code, it could later be reused behind a web API or a mobile front end. The application is self-contained: it does not depend on external services, and its only persistent data are a local SQLite database and the PDF/CSV files the user chooses to save.
+
+\SubSubSec{2.3.2.2}{Product Features}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*2963/35846\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*27246/35846\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*5637/35846\relax}|}
+\caption{Functional requirements}\label{tab:9}\\
+\hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\hline
+\endhead
+\endlastfoot
+FR1 & The system shall load the trained model, the protein list and the reference statistics at start-up, and report a clear error if they cannot be loaded. & High \\ \hline
+FR2 & The user shall be able to enter or edit the 50 protein values in a table, with the typical range (5th--95th percentile) shown for each protein. & High \\ \hline
+FR3 & The user shall be able to load a held-out demo patient, a typical term profile or a typical sPTD profile. & Medium \\ \hline
+FR4 & The user shall be able to import one patient from a CSV file whose columns are SomaLogic IDs or gene symbols; if the file has several rows, the user chooses one. & High \\ \hline
+FR5 & The system shall reject non-numeric values, highlight values outside the typical range, and warn when gestational age at sampling is outside 27--33 weeks. & High \\ \hline
+FR6 & On ``Assess risk'' the system shall show the risk category (higher/lower), the model probability, the risk score and the decision threshold. & High \\ \hline
+FR7 & The system shall show the proteins that contributed most to the prediction (SHAP), with direction and size, and the contributions shall add up exactly to the risk score. & High \\ \hline
+FR8 & Every assessment shall be saved automatically to a local history with date, patient ID, notes, result and input values. & High \\ \hline
+FR9 & The user shall be able to search, reopen, export (CSV) and delete history records. & Medium \\ \hline
+FR10 & The user shall be able to export a PDF report for any assessment. & Medium \\ \hline
+FR11 & The user shall be able to score a CSV of many women in one step, see the top three driver proteins per woman, export the results and save them to history. & High \\ \hline
+FR12 & Missing proteins in imported files shall be filled with the training median and reported to the user; unknown columns shall be ignored and reported. & Medium \\ \hline
+FR13 & An ``About the model'' page shall present benchmark performance, the method, the most important proteins and the limitations. & Medium \\ \hline
+FR14 & A self-test mode (\texttt{--selftest}) shall check model loading, prediction and window creation without user interaction. & Low \\ \hline
+\end{longtable}}
+\SubSec{2.3.3}{External Interface Requirements}
+\SubSubSec{2.3.3.1}{User Interfaces}
+This comprises a main window which includes a dark navigation panel (containing ‘New assessment’, ‘Patient history’, ‘Batch screening’ and ‘About the model’), a menu (including ‘File’ and ‘Help’) and associated keyboard commands. There is also a status line, which displays information about the model and the count of patient histories. The ‘New assessment’ interface has two sub-interfaces: an input section (with fields for patient information, loaders and a search-able protein table, together with a ‘Assess risk’ button) and output section (with risk flag, metrics, risk meter, SHAP graph and ‘Report’ and ‘Reveal’ buttons). The colour theme is uniform for all interfaces with red and blue denoting increased and reduced risk respectively. Further details of the interface designs can be found in Section 4.3 and images are shown in Section 5.3.4.
+
+\SubSubSec{2.3.3.2}{Hardware Interfaces}
+Apart from standard hardware, nothing further is needed. The software can be executed on a standard laptop or desktop computer (with 64-bit processor, minimum 4GB RAM, approx. 500MB storage for the installed software and a minimum screen resolution of 1180 x 760 pixels). Protein data is imported from laboratory files generated by a proteomics system. There is no hardware interface to analytical equipment.
+
+\SubSubSec{2.3.3.3}{Software Interfaces}
+Operating system – macOS 12 or newer, Windows 10/11 or Linux (64-bit).
+
+Runtime (source code) – Python 3.11-3.13, PySide6 6.12, scikit-learn 1.9, NumPy 2.5, pandas 3.0, Matplotlib 3.11 and joblib 1.6 (versions locked in requirements.txt). These are all included in the installed software.
+
+Input – CSV format using UTF-8 encoding. Each line represents a woman and proteins are labelled using either SomaLogic ID or gene symbol. Additional optional fields may include sample\_id and ga\_sample.
+
+Model – ptb\_detroit\_model.joblib, generated using export\_model.py.
+
+Output – SQLite database (history.db), PDF and CSV formats.
+
+\SubSec{2.3.4}{Other Non-functional Requirements}
+\SubSubSec{2.3.4.1}{Performance Requirements}
+The software should boot up and load the model within less than 5 seconds on a typical laptop.
+
+\begin{itemize}
+\item A single assessment, including SHAP explanation, in under 1 second (measured: about 0.1 s for the explanation of one woman).
+\item Batch screening of 100 women in under 30 seconds, with a progress dialog that can skip explanations.
+\item The interface must stay responsive; batch files are limited to 2,000 rows.
+\end{itemize}
+\SubSubSec{2.3.4.2}{Safety Requirements}
+\begin{itemize}
+\item Every screen, the PDF report and the About page must state that the software is a research prototype and not for clinical decisions.
+\item Predictions outside the model’s validated conditions (blood drawn outside 27–33 weeks, missing proteins, values outside the typical range) must be flagged to the user rather than silently accepted.
+\item The model probability must be labelled as relative to the study cohort, which is enriched for preterm births, and not presented as a population risk.
+\item Deleting a history record requires confirmation.
+\end{itemize}
+\SubSubSec{2.3.4.3}{Security Requirements}
+\begin{itemize}
+\item All processing is local. No patient data are sent over a network, and the application makes no network calls.
+\item The history database is stored in the user’s private application-data folder. Users are advised to use pseudonymous patient IDs rather than names.
+\item Input files are parsed as data only; formulas and scripts in CSV files are never executed.
+\item The application does not store passwords or credentials. Access control relies on the operating-system user account.
+\end{itemize}
+\Sec{2.4}{Cost Analysis}
+The project was developed entirely with free and open-source software and free compute. Table 10 lists the development costs and the costs that a real deployment would add.
+
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*13948/35918\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*15321/35918\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-36.0pt-1.6pt-0pt\relax)*6649/35918\relax}|}
+\caption{Cost analysis}\label{tab:10}\\
+\hline
+\textbf{Item} & \textbf{Details} & \textbf{Cost (INR)} \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{Item} & \textbf{Details} & \textbf{Cost (INR)} \\
+\hline
+\endhead
+\endlastfoot
+\multicolumn{3}{|l|}{\B{Development (incurred)}} \\ \hline
+Datasets & Public: Stanford NALab, Dryad, NCBI GEO & 0 \\ \hline
+Compute & Kaggle notebooks (free 4-CPU sessions) & 0 \\ \hline
+Software & Python, scikit-learn, XGBoost, PyTorch, PySide6 (LGPL), PyInstaller, SQLite, LaTeX & 0 \\ \hline
+Hardware & Team members' existing laptops & 0 (existing) \\ \hline
+Version control & GitHub (free tier) & 0 \\ \hline
+\B{Total development cost} & & \B{0} \\ \hline
+\multicolumn{3}{|l|}{\B{Optional / deployment (not incurred)}} \\ \hline
+Code signing & Apple Developer Program (to avoid the ``unidentified developer'' warning on macOS) & approx. 8,000--9,000 per year (USD 99) \\ \hline
+Proteomic assay & SomaLogic/Olink measurement of a patient sample by a laboratory & Vendor-dependent; the main running cost of any omics test \\ \hline
+External validation & Access to and analysis of an Indian cohort (e.g. GARBH-Ini) & Research collaboration \\ \hline
+\end{longtable}}
+The economic weight of the solution is therefore in the laboratory assay, not the software. Keeping the model to a fixed panel of 50 proteins, rather than about 1,000, is what would make a targeted, cheaper assay possible in future.
+
+\Sec{2.5}{Risk Analysis}
+{\tablefont\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*10335/35990\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*3686/35990\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*3686/35990\relax}|>{\raggedright\arraybackslash}p{\dimexpr(\dimexpr\linewidth-48.0pt-2.0pt-0pt\relax)*18284/35990\relax}|}
+\caption{Risk analysis}\label{tab:11}\\
+\hline
+\textbf{Risk} & \textbf{Prob.} & \textbf{Impact} & \textbf{Mitigation (applied)} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\footnotesize\itshape TABLE \thetable\ (continued)}\\
+\hline
+\textbf{Risk} & \textbf{Prob.} & \textbf{Impact} & \textbf{Mitigation (applied)} \\
+\hline
+\endhead
+\endlastfoot
+Overfitting / optimistic results due to \(p \gg n\) & High & High & Fully nested validation; in-fold feature selection; permutation tests; confidence intervals; reporting the published method re-run on the same splits. \\ \hline
+Data leakage (e.g. delivery week used as input) & Medium & High & Data audit in every track; leaky columns removed; gestational age used only as a training label in the clock layer. \\ \hline
+Batch / site effects & High & Medium & Leave-one-site-out and leave-one-study-out tests; per-site z-scoring compared (and rejected where it hurt). \\ \hline
+Model does not transfer to Indian women & High & High & Clearly stated limitation; external validation on GARBH-Ini planned. \\ \hline
+Misuse of prototype for clinical decisions & Medium & High & Disclaimers on every screen and report; cohort-relative probability labelled. \\ \hline
+Package version mismatch breaks the saved model & Medium & Medium & Pinned requirements; model stored as plain arrays and lists; \texttt{--selftest}; one-command re-export. \\ \hline
+Compute limits on free notebooks & Medium & Low & Efficient parallel code; fixed seeds; long runs split into stages. \\ \hline
+Schedule slip before final evaluation & Medium & High & Weekly milestones; application built on an already-tested prediction core; automated tests. \\ \hline
+Team-member unavailability & Low & Medium & Shared GitHub repository, handover document and README. \\ \hline
+\end{longtable}}

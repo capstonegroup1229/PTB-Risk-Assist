@@ -1,0 +1,39 @@
+\documentclass[12pt,border=2pt,varwidth=17cm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{\usepackage{times}}
+\usepackage{xcolor,amsmath,amssymb,tikz,pgfgantt}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.multipart,fit,calc,backgrounds}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\begin{document}
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  comp/.style={draw, fill=white, minimum height=9mm, text width=24mm, align=center},
+  arr/.style={-{Stealth[length=1.6mm]}}]
+\newcommand{\compicon}[1]{\draw ($(#1.north east)+(-3.2mm,-1.2mm)$) rectangle ++(2.4mm,-2.4mm); \draw ($(#1.north east)+(-3.8mm,-1.8mm)$) rectangle ++(1.2mm,-0.5mm); \draw ($(#1.north east)+(-3.8mm,-2.8mm)$) rectangle ++(1.2mm,-0.5mm);}
+\node[comp, fill=gray!10] (main) at (0,0) {main.py\\(bootstrap, self-test)};
+\node[comp, fill=teal!10] (mw) at (0,-1.6) {MainWindow\\(navigation, menus)};
+\node[comp, fill=teal!6] (ap) at (-4.2,-3.4) {AssessPage};
+\node[comp, fill=teal!6] (hp) at (-1.4,-3.4) {HistoryPage};
+\node[comp, fill=teal!6] (bp) at (1.4,-3.4) {BatchPage};
+\node[comp, fill=teal!6] (ab) at (4.2,-3.4) {AboutPage};
+\node[comp, fill=teal!18, text width=30mm] (core) at (-1.4,-5.4) {PTBModel (core)};
+\node[comp, fill=teal!18] (ts) at (2.4,-5.4) {TreeEnsemble-\\Explainer};
+\node[comp, fill=orange!10] (st) at (-4.6,-7.2) {HistoryStore\\(SQLite)};
+\node[comp, fill=orange!10] (rp) at (-1.4,-7.2) {Report writer\\(QPdfWriter)};
+\node[comp, fill=orange!10] (ch) at (1.8,-7.2) {Charts\\(Matplotlib)};
+\node[comp, fill=gray!10] (wd) at (4.8,-7.2) {Widgets\\(gauge, cards)};
+\foreach \n in {main,mw,ap,hp,bp,ab,core,ts,st,rp,ch,wd}{\compicon{\n}}
+\draw[arr] (main) -- (mw);
+\foreach \n in {ap,hp,bp,ab}{\draw[arr] (mw.south) -- ++(0,-0.35) -| (\n.north);}
+\draw[arr] (ap.south) -- ++(0,-0.4) -| ([xshift=-6mm]core.north);
+\draw[arr] (hp.south) -- (core.north);
+\draw[arr] (bp.south) -- ++(0,-0.4) -| ([xshift=6mm]core.north);
+\draw[arr] (core) -- node[above]{uses} (ts);
+\draw[arr] (ap.south west) to[bend right=20] (st.north);
+\draw[arr] (core.south) -- (rp.north);
+\draw[arr] (core.south east) -- (ch.north);
+\draw[arr] (ab.south) -- (wd.north);
+\end{tikzpicture}
+\end{document}

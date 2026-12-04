@@ -1,0 +1,38 @@
+\documentclass[12pt,border=2pt,varwidth=17cm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{\usepackage{times}}
+\usepackage{xcolor,amsmath,amssymb,tikz,pgfgantt}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.multipart,fit,calc,backgrounds}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\begin{document}
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm and 4mm,
+  b/.style={draw, rounded corners=2pt, align=center, minimum height=7mm, text width=#1, fill=white},
+  b/.default=21mm, h/.style={font=\footnotesize\bfseries, anchor=west},
+  arr/.style={-{Stealth[length=1.6mm]}, thin}]
+% Track 1
+\node[h] at (0,0) (t1) {Track 1 -- Jehan (classification)};
+\node[b=19mm, fill=blue!6, below=2mm of t1.south west, anchor=north west] (p1) {Proteomics\\RF, ET, XGB, LR};
+\node[b=19mm, fill=blue!6, right=of p1] (r1) {cfRNA\\LR};
+\node[b=19mm, fill=blue!6, right=of r1] (m1) {Metabolomics\\RF, LR};
+\node[b=26mm, fill=teal!12, right=6mm of r1, yshift=-11mm, xshift=10mm] (s1) {Scale-corrected\\omic scores};
+\node[b=26mm, fill=orange!15, right=of s1] (o1) {Weighted integration\\$\Rightarrow$ AUROC 0.864};
+\draw[arr] (p1.south) |- (s1.west); \draw[arr] (r1.south) |- (s1.west); \draw[arr] (m1.south) |- (s1.west); \draw[arr] (s1) -- (o1);
+% Track 2
+\node[h, below=17mm of p1.south west, anchor=west] (t2) {Track 2 -- Espinosa (time to delivery)};
+\node[b=25mm, fill=blue!6, below=2mm of t2.south west, anchor=north west] (e2) {5 learners per omic\\(target: weeks to delivery)};
+\node[b=25mm, fill=blue!6, right=of e2] (c2) {Gestational clock\\(target: GA at sampling)};
+\node[b=17mm, fill=blue!6, right=of c2] (g2) {Multi-task GRU\\(proteome)};
+\node[b=31mm, fill=orange!15, right=of g2] (s2) {Non-negative stacker\\$\Rightarrow$ r 0.686, MAE 2.74 wk};
+\draw[arr] (e2.east) -- (c2.west); \draw[arr] (c2) -- (g2); \draw[arr] (g2) -- (s2);
+% Track 3
+\node[h, below=6mm of e2.south west, anchor=west] (t3) {Track 3 -- Detroit (sPTD, deployed in the app)};
+\node[b=24mm, fill=blue!6, below=2mm of t3.south west, anchor=north west] (a3) {1,125 proteins\\(standardised)};
+\node[b=26mm, fill=blue!6, right=of a3] (f3) {Stable top-50\\(RF + ET importance)};
+\node[b=22mm, fill=blue!6, right=of f3] (m3) {RF (500) +\\Extra Trees (500)};
+\node[b=31mm, fill=orange!15, right=of m3] (o3) {Scale-corrected average\\$\Rightarrow$ AUROC 0.784};
+\draw[arr] (a3) -- (f3); \draw[arr] (f3) -- (m3); \draw[arr] (m3) -- (o3);
+\end{tikzpicture}
+\end{document}

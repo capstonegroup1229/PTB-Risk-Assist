@@ -1,0 +1,50 @@
+\documentclass[12pt,border=2pt,varwidth=17cm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{\usepackage{times}}
+\usepackage{xcolor,amsmath,amssymb,tikz,pgfgantt}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.multipart,fit,calc,backgrounds}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\begin{document}
+\centering
+\begin{tikzpicture}[font=\tiny, x=1mm, y=1mm]
+\draw[fill=gray!5] (0,0) rectangle (150,90);
+\draw[fill=black!80] (0,0) rectangle (28,90);
+\node[white, anchor=west, font=\scriptsize\bfseries] at (2,84) {PTB Risk Assist};
+\foreach \y/\t in {74/New assessment,67/Patient history,60/Batch screening,53/About the model}
+  {\node[white, anchor=west] at (3,\y) {\t};}
+\draw[fill=teal!60] (1.5,71.5) rectangle (26.5,76.5); \node[white, anchor=west] at (3,74) {\textbf{New assessment}};
+\node[anchor=west, font=\scriptsize\bfseries] at (31,85) {New assessment};
+\node[anchor=west] at (31,81) {instruction line};
+% input card
+\draw[fill=white, rounded corners=1mm] (31,4) rectangle (88,78);
+\node[anchor=west, font=\tiny\bfseries] at (33,75) {Patient and protein values};
+\draw (33,69) rectangle (58,72); \node[anchor=west] at (33.5,70.5) {Patient ID};
+\draw (62,69) rectangle (86,72); \node[anchor=west] at (62.5,70.5) {GA at blood draw};
+\draw (33,64) rectangle (86,67); \node[anchor=west] at (33.5,65.5) {Notes};
+\draw (33,59) rectangle (66,62); \node[anchor=west] at (33.5,60.5) {Demo patient \(\blacktriangledown\)};
+\draw (68,59) rectangle (86,62); \node at (77,60.5) {Load demo patient};
+\foreach \x/\t in {33/Typical term,46/Typical sPTD,59/Import CSV}{\draw (\x,54) rectangle ++(12,3); \node at (\x+6,55.5) {\t};}
+\draw (76,54) rectangle (86,57); \node at (81,55.5) {Reset};
+\draw (33,48) rectangle (86,51); \node[anchor=west, gray] at (33.5,49.5) {Search proteins...};
+\draw (33,12) rectangle (86,46);
+\node[anchor=west, font=\tiny\bfseries] at (34,44) {Protein}; \node[anchor=west, font=\tiny\bfseries] at (47,44) {Full name}; \node[anchor=west, font=\tiny\bfseries] at (68,44) {Value}; \node[anchor=west, font=\tiny\bfseries] at (76,44) {Range};
+\foreach \y in {41,38,...,15}{\draw[gray!40] (33,\y) -- (86,\y);}
+\draw[fill=yellow!40] (69,32) rectangle (76,35);
+\draw[fill=teal!70, rounded corners=0.5mm] (33,6) rectangle (86,10); \node[white, font=\tiny\bfseries] at (59.5,8) {Assess risk};
+% result card
+\draw[fill=white, rounded corners=1mm] (91,4) rectangle (148,78);
+\node[anchor=west, font=\tiny\bfseries] at (93,75) {Result};
+\draw[fill=red!12] (93,67) rectangle (146,72); \node[red!70!black, font=\tiny\bfseries] at (119.5,69.5) {HIGHER / LOWER RISK banner};
+\foreach \x/\t in {93/probability,111/risk score,129/threshold}{\draw[fill=gray!8] (\x,58) rectangle ++(17,7); \node at (\x+8.5,61.5) {\t};}
+\shade[left color=blue!50, right color=red!60] (93,50) rectangle (146,53); \draw (115,48.5) -- (115,54.5); \fill[red] (128,55) -- (126,57.5) -- (130,57.5) -- cycle;
+\node[anchor=west] at (93,46) {\textbf{Why?} SHAP chart};
+\foreach \y/\w in {41/18,35/14,29/10,26/8,20/5}{\draw[fill=red!50] (119,\y) rectangle ++(\w,2);}
+\foreach \y/\w in {38/-12,32/-9,23/-6}{\draw[fill=blue!50] (119,\y) rectangle ++(\w,2);}
+\draw (119,18) -- (119,44);
+\draw (93,7) rectangle (113,11); \node at (103,9) {Export PDF report};
+\draw (115,7) rectangle (135,11); \node at (125,9) {Reveal outcome};
+\draw[fill=white] (0,-5) rectangle (150,-1); \node[anchor=west] at (2,-3) {status bar: last action}; \node[anchor=east] at (148,-3) {model and history count};
+\end{tikzpicture}
+\end{document}

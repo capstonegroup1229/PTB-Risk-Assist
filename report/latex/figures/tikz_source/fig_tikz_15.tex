@@ -1,0 +1,43 @@
+\documentclass[12pt,border=2pt,varwidth=17cm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{\usepackage{times}}
+\usepackage{xcolor,amsmath,amssymb,tikz,pgfgantt}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.multipart,fit,calc,backgrounds}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\begin{document}
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=4.5mm,
+  st/.style={draw, rounded corners=2pt, fill=teal!8, text width=36mm, align=center, minimum height=7mm},
+  dc/.style={draw, diamond, aspect=2.2, fill=orange!12, text width=20mm, align=center, inner sep=0pt},
+  io/.style={draw, trapezium, trapezium left angle=72, trapezium right angle=108, fill=gray!12, text width=30mm, align=center, minimum height=7mm},
+  arr/.style={-{Stealth[length=1.6mm]}}]
+\node[io] (raw) {Public omics + clinical data};
+\node[st, below=of raw] (aud) {Leakage audit and cleaning};
+\node[st, below=of aud] (hyp) {Hypothesis: one design change};
+\node[st, below=of hyp] (split) {Fix outer splits (study protocol)};
+\node[st, below=of split] (inner) {Inner CV on training women: screen, fit, weights, threshold};
+\node[st, below=of inner] (pred) {Predict outer test women; save OOF predictions};
+\node[st, below=of pred] (cmp) {Compare with control on the same splits (CI, permutation)};
+\node[dc, below=6mm of cmp] (ok) {Consistent gain?};
+\node[st, right=14mm of ok, fill=red!8, text width=26mm] (rej) {Log as negative result};
+\node[st, below=7mm of ok, fill=teal!18] (acc) {Accept as final model};
+% delivery column
+\node[st, right=40mm of aud, fill=blue!6] (shap) {Explain with SHAP (global, per patient)};
+\node[st, below=of shap, fill=blue!6] (refit) {Refit on training women; hold out 10 demo women};
+\node[st, below=of refit, fill=blue!6] (exp) {\texttt{export\_model.py}: arrays, lists, threshold};
+\node[st, below=of exp, fill=blue!6] (core) {Desktop core: prepare $\rightarrow$ score $\rightarrow$ explain};
+\node[st, below=of core, fill=blue!6] (test) {Smoke test, self-test, test CSVs};
+\node[st, below=of test, fill=blue!6] (pack) {PyInstaller package};
+\node[io, below=of pack] (user) {User: risk, SHAP chart, history, PDF};
+\draw[arr] (raw) -- (aud); \draw[arr] (aud) -- (hyp); \draw[arr] (hyp) -- (split); \draw[arr] (split) -- (inner);
+\draw[arr] (inner) -- (pred); \draw[arr] (pred) -- (cmp); \draw[arr] (cmp) -- (ok);
+\draw[arr] (ok) -- node[above]{no} (rej); \draw[arr] (ok) -- node[right]{yes} (acc);
+\draw[arr] (rej.north) |- node[pos=0.75, above]{next experiment} (hyp.east);
+\draw[arr] (acc.east) -| ([xshift=6mm]rej.east) |- (shap.west);
+\draw[arr] (shap) -- (refit); \draw[arr] (refit) -- (exp); \draw[arr] (exp) -- (core); \draw[arr] (core) -- (test); \draw[arr] (test) -- (pack); \draw[arr] (pack) -- (user);
+\node[font=\footnotesize\bfseries, above=2mm of raw] {Experiment loop};
+\node[font=\footnotesize\bfseries] at (shap |- raw) {Delivery path};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[12pt,border=2pt,varwidth=17cm]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{\usepackage{times}}
+\usepackage{xcolor,amsmath,amssymb,tikz,pgfgantt}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.multipart,fit,calc,backgrounds}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\begin{document}
+\centering
+\begin{tikzpicture}[node distance=5mm and 5mm, font=\footnotesize,
+  box/.style={draw, rounded corners=3pt, align=center, minimum height=11mm, text width=24mm, fill=#1},
+  box/.default=white, arr/.style={-{Stealth[length=2.2mm]}, thick}]
+\node[box=blue!8] (a) {Public data\\(NALab, Dryad, GEO)};
+\node[box=blue!8, right=of a] (b) {Audit \&\\preprocess};
+\node[box=blue!8, right=of b] (c) {Reproduce\\published method};
+\node[box=teal!12, right=of c] (d) {Develop models\\(ML + DL)};
+\node[box=teal!12, below=9mm of d] (e) {Nested evaluation\\+ paired tests};
+\node[box=teal!12, left=of e] (f) {SHAP\\explanations};
+\node[box=orange!15, left=of f] (g) {Export final\\model};
+\node[box=orange!15, left=of g] (h) {Desktop app\\PTB Risk Assist};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e);
+\draw[arr] (e) -- (f); \draw[arr] (f) -- (g); \draw[arr] (g) -- (h);
+\draw[arr, dashed] (e.east) -- ++(4mm,0) |- node[pos=0.25, right, align=left]{iterate} (d.east);
+\end{tikzpicture}
+\end{document}
