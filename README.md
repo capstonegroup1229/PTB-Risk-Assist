@@ -24,7 +24,7 @@ Deep-learning models (GRU, LSTM) were also tested on every dataset and did not b
 PTB-Risk-Assist/
 ├── app/          Desktop application PTB Risk Assist (Python, PySide6) with the trained Detroit model
 ├── analysis/     Final analysis code for the four tracks (run on Kaggle)
-├── data/         Pooled 302-woman protein table used in Track 4
+├── data/         Jehan 2020 and Espinosa 2023 datasets and the pooled 302-woman table (Detroit data is in app/data)
 ├── test_data/    CSV files for testing and demonstrating the app
 └── report/       Final capstone report (PDF) and its LaTeX source
 ```
@@ -33,7 +33,7 @@ PTB-Risk-Assist/
 | --- | --- |
 | [`app/`](app/) | Source code, trained model (`model/ptb_detroit_model.joblib`), screenshots and the automated smoke test. See [`app/README.md`](app/README.md). |
 | [`analysis/`](analysis/) | `track1_jehan_multiomics_ptb.py`, `track2_espinosa_weeks_to_delivery.py`, `track3_detroit_proteomics_sptd.py`, `track4_pooled_302_women.py`. See [`analysis/README.md`](analysis/README.md). |
-| [`data/`](data/) | `combined_302_women_proteins.csv`. The Detroit data used by the app is in `app/data/`. |
+| [`data/`](data/) | `jehan2020/`, `espinosa2023/` and `combined_302_women_proteins.csv`. The Detroit data (GSE150167) is in `app/data/`. See [`data/README.md`](data/README.md). |
 | [`test_data/`](test_data/) | Real held-out patients, synthetic and faulty files. See [`test_data/HOW_TO_TEST.md`](test_data/HOW_TO_TEST.md). |
 | [`report/`](report/) | `PTB_Risk_Assist_Capstone_Report.pdf` and `latex/` (open `main.tex` in Overleaf, compile with pdfLaTeX). |
 
