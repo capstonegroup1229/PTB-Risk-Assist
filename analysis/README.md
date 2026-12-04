@@ -17,7 +17,7 @@ Each script looks for its input files under `/kaggle/input/` (on Kaggle) or in t
 | --- | --- |
 | Track 1 | `metadata.csv`, `Proteomics.csv`, `Metabolomics.csv`, `Transcriptomics.csv` (in `../data/jehan2020/`) |
 | Track 2 | `multiomics_feature_key.csv`, `feature_table.csv`, `clinical_targets.csv`, `feature_correlations.csv` (in `../data/espinosa2023/`) |
-| Track 3 | `GSE150167_proteomics.csv`, `GPL28509_annotation.csv` (included in `../app/data/`) |
+| Track 3 | `GSE150167_proteomics.csv`, `GPL28509_annotation.csv` (in `../data/detroit_gse150167/`) |
 | Track 4 | `combined_302_women_proteins.csv` (included in `../data/`) |
 
 All input data are in this repository.
@@ -30,6 +30,6 @@ The scripts were run as Kaggle notebooks with 4 CPU cores. They install `xgboost
 pip install numpy pandas scipy scikit-learn matplotlib seaborn xgboost torch shap joblib
 DATA_DIR=../data/jehan2020     python track1_jehan_multiomics_ptb.py
 DATA_DIR=../data/espinosa2023  python track2_espinosa_weeks_to_delivery.py
-DATA_DIR=../app/data           python track3_detroit_proteomics_sptd.py
+DATA_DIR=../data/detroit_gse150167 python track3_detroit_proteomics_sptd.py
 cd ../data && python ../analysis/track4_pooled_302_women.py   # finds the CSV in the current folder
 ```

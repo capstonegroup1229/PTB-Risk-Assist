@@ -30,7 +30,7 @@ The app also has a menu bar with keyboard shortcuts (⌘N new, ⌘O import, ⌘B
                         │  ptb/storage.py ── SQLite patient history        ptb/report.py ── PDF report (Qt)               │
                         │  ptb/charts.py  ── matplotlib charts (screens + PDF)                                           │
                         └──────────────────────────────── model/ptb_detroit_model.joblib ────────────────────────────────┘
-                                      ▲ created by export_model.py from data/GSE150167_proteomics.csv
+                                      ▲ created by export_model.py from ../data/detroit_gse150167/
 ```
 
 - **No `shap` package at runtime.** `ptb/tree_shap.py` is our own implementation of exact TreeSHAP (Lundberg et al. 2018). It matches `shap.TreeExplainer` to about 1e-16 and keeps the packaged app small and simple.
@@ -45,7 +45,6 @@ app/
 │   ├── core.py  tree_shap.py  storage.py  report.py  charts.py
 │   └── ui/  main_window.py  assess_page.py  history_page.py  batch_page.py  about_page.py  widgets.py  style.py
 ├── model/                  # trained model + demo patients + input template
-├── data/                   # Detroit proteomics data (only needed to retrain)
 ├── assets/icon.png         # app icon
 ├── export_model.py         # retrain / re-export the model
 ├── build_app.sh            # build the double-clickable app with PyInstaller

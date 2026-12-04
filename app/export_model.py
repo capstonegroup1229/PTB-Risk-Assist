@@ -8,7 +8,7 @@ Final model (same as detroit_ptb_gru_shap_final.py, headline "FINAL (no GRU)"):
               of its own out-of-fold training scores, then the two are averaged ("scale-corrected ensemble")
 
 Run once (about 1 minute):
-    python export_model.py --data data/GSE150167_proteomics.csv --annot data/GPL28509_annotation.csv
+    python export_model.py      # reads ../data/detroit_gse150167/ by default
 
 Outputs in model/:
     ptb_detroit_model.joblib   the model bundle the app loads
@@ -53,10 +53,13 @@ def shap_pos(model, X):
     return ex.shap_values(X), ex.expected_value
 
 
+DETROIT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "detroit_gse150167")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="data/GSE150167_proteomics.csv")
-    ap.add_argument("--annot", default="data/GPL28509_annotation.csv")
+    ap.add_argument("--data", default=os.path.join(DETROIT_DIR, "GSE150167_proteomics.csv"))
+    ap.add_argument("--annot", default=os.path.join(DETROIT_DIR, "GPL28509_annotation.csv"))
     ap.add_argument("--out", default="model")
     ap.add_argument("--holdout", type=int, default=10, help="women kept out of training for the demo (even number)")
     args = ap.parse_args()
